@@ -2,6 +2,7 @@ import os
 from collections.abc import AsyncGenerator
 from typing import Annotated
 
+from app.models.models import Base, OAuthAccount, User
 from dotenv import load_dotenv
 from fastapi import Depends
 from fastapi_users_db_sqlalchemy import (
@@ -12,8 +13,6 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     create_async_engine,
 )
-
-from app.models.models import Base, User
 
 load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
@@ -48,4 +47,4 @@ async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
 async def get_user_db(
     session: Annotated[AsyncSession, Depends(get_async_session)],
 ) -> SQLAlchemyUserDatabase:  # type: ignore
-    yield SQLAlchemyUserDatabase(session, User)
+    yield SQLAlchemyUserDatabase(session, User, OAuthAccount)

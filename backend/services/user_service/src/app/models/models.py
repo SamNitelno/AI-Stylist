@@ -1,6 +1,9 @@
 import enum
 
-from fastapi_users_db_sqlalchemy import SQLAlchemyBaseUserTableUUID
+from fastapi_users_db_sqlalchemy import (
+    SQLAlchemyBaseOAuthAccountTableUUID,
+    SQLAlchemyBaseUserTableUUID,
+)
 from sqlalchemy import (
     ARRAY,
     VARCHAR,
@@ -10,7 +13,7 @@ from sqlalchemy import (
     String,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Gender(enum.Enum):
@@ -21,14 +24,17 @@ class Gender(enum.Enum):
 class Base(DeclarativeBase):
     pass
 
+class OAuthAccount(SQLAlchemyBaseOAuthAccountTableUUID, Base):
+    pass
 
 class User(SQLAlchemyBaseUserTableUUID, Base):
     """
     Базовый класс пользователя, наследуется от таблицы пользователя
     из fastapi_users"""
 
-    __tablename__ = "users"
+    __tablename__ = "user"
 
+    oauth_accounts: Mapped[list[OAuthAccount]] = relationship("OAuthAccount", lazy="joined")
     type: Mapped[str] = mapped_column()
 
     __mapper_args__ = {
@@ -44,10 +50,10 @@ class Customer(User):
     """
     Класс клиента сервиса, наследуется от таблица пользователей"""
 
-    __tablename__ = "customers"
+    __tablename__ = "customer"
 
     id: Mapped[int] = mapped_column(
-        ForeignKey("users.id"), primary_key=True, index=True
+        ForeignKey("user.id"), primary_key=True, index=True
     )
     avatar_url: Mapped[str] = mapped_column(String, nullable=True)
     gender: Mapped[enum.Enum] = mapped_column(Enum(Gender))
@@ -72,10 +78,10 @@ class Admin(User):
     """
     Класс админа сервиса, наследуется от таблица пользователей"""
 
-    __tablename__ = "admins"
+    __tablename__ = "admin"
 
     id: Mapped[int] = mapped_column(
-        ForeignKey("users.id"), primary_key=True, index=True
+        ForeignKey("user.id"), primary_key=True, index=True
     )
     granted_access: Mapped[dict] = mapped_column(JSONB)
 
