@@ -2,7 +2,7 @@
 
 CI/CD Status:
 
-- MAIN: <img src="https://gitlab.com/ais83/ai-stylist/badges/main/pipeline.svg">
+- MAIN: <img src="https://codelab.tpu.ru/ais83/ai-stylist/badges/main/pipeline.svg">
 
 
 ## Getting started
