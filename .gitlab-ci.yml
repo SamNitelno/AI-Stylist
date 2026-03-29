@@ -1,8 +1,8 @@
 stages: 
-    -stage_build
-    -stage_lints
-    -stage_tests
-    -stage_deploy
+    - stage_build
+    - stage_lints
+    - stage_tests
+    - stage_deploy
 
 variables:
     LOG_FILE_NAME: log.txt
