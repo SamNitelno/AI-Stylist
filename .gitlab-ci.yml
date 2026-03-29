@@ -19,7 +19,7 @@ build_job:
         when: on_success
         access: all
         expire_in: 30 days
-        paths:
+        - paths:
             $LOG_FILE_NAME
 
 
@@ -34,7 +34,7 @@ unit_tests:
         when: on_success
         access: all
         expire_in: 30 days
-        paths:
+        - paths:
             $LOG_FILE_NAME
 
 e2e_tests:
@@ -48,7 +48,7 @@ e2e_tests:
         when: on_success
         access: all
         expire_in: 30 days
-        paths:
+        - paths:
             $LOG_FILE_NAME
 
 
