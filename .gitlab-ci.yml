@@ -1,10 +1,18 @@
 stages:
   - build
+  - lints
   - tests
-  - deploy
+  - deploy_dev
 
 variables:
-  LOG_FILE_NAME: log.txt
+  LOG_FILE_NAME: $CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt
+
+default:
+  artifacts:
+    when: on_success
+    expire_in: 30 days
+    paths:
+      - "$LOG_FILE_NAME"
 
 build_job:
   stage: build
@@ -12,11 +20,13 @@ build_job:
     - echo "Building Started"
     - echo "Building..." >> "$LOG_FILE_NAME"
     - echo "Building Completed"
-  artifacts:
-    when: on_success
-    expire_in: 30 days
-    paths:
-      - "$LOG_FILE_NAME"
+
+lints_job:
+  stage: lints
+  script:
+    - echo "Lints Started"
+    - echo "Lints in progress..." >> "$LOG_FILE_NAME"
+    - echo "Lints Completed"
 
 unit_tests:
   stage: tests
@@ -24,11 +34,6 @@ unit_tests:
     - echo "Unit tests Started"
     - echo "Unit tests in progress..." >> "$LOG_FILE_NAME"
     - echo "Unit tests Completed"
-  artifacts:
-    when: on_success
-    expire_in: 30 days
-    paths:
-      - "$LOG_FILE_NAME"
 
 e2e_tests:
   stage: tests
@@ -36,14 +41,9 @@ e2e_tests:
     - echo "E2E tests Started"
     - echo "E2E tests in progress..." >> "$LOG_FILE_NAME"
     - echo "E2E tests Completed"
-  artifacts:
-    when: on_success
-    expire_in: 30 days
-    paths:
-      - "$LOG_FILE_NAME"
 
 deploy_to_dev:
-  stage: deploy
+  stage: deploy_dev
   script:
     - echo "Deploy to DEV Started"
     - echo "Deploy to DEV in progress..." >> "$LOG_FILE_NAME"
