@@ -1,0 +1,43 @@
+stages: 
+    -stage_build
+    -stage_lints
+    -stage_tests
+    -stage_deploy
+
+variables:
+    LOG_FILE_NAME: log.txt
+
+
+build_job:
+    stage: stage_build
+    script: 
+        - echo "Building Started" 
+        - echo "Building..." >> LOG_FILE_NAME
+        - echo "Building Completed" 
+
+
+unit_tests:
+    stage: stage_tests
+    script: 
+        - echo "Unit tests Started" 
+        - echo "Unit tests in progress..." >> LOG_FILE_NAME
+        - echo "Unit tests Completed" 
+
+e2e_tests:
+    stage: stage_tests
+    script: 
+        - echo "E2E tests Started" 
+        - echo "E2E tests in progress..." >> LOG_FILE_NAME
+        - echo "E2E tests Completed" 
+
+
+deploy_to_dev:
+    stage: stage_deploy
+    script: 
+        - echo "Deploy to DEV Started" 
+        - echo "Deploy to DEV  in progress..." >> LOG_FILE_NAME
+        - echo "Deploy to DEV  Completed" 
+        - cat $LOG_FILE_NAME
+
+
+    
