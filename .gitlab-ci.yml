@@ -14,6 +14,13 @@ build_job:
         - echo "Building Started" 
         - echo "Building..." >> LOG_FILE_NAME
         - echo "Building Completed" 
+    artifacts:
+        untracked: false
+        when: on_success
+        access: all
+        expire_in: 30 days
+        paths:
+            $LOG_FILE_NAME
 
 
 unit_tests:
@@ -22,6 +29,13 @@ unit_tests:
         - echo "Unit tests Started" 
         - echo "Unit tests in progress..." >> LOG_FILE_NAME
         - echo "Unit tests Completed" 
+    artifacts:
+        untracked: false
+        when: on_success
+        access: all
+        expire_in: 30 days
+        paths:
+            $LOG_FILE_NAME
 
 e2e_tests:
     stage: stage_tests
@@ -29,6 +43,13 @@ e2e_tests:
         - echo "E2E tests Started" 
         - echo "E2E tests in progress..." >> LOG_FILE_NAME
         - echo "E2E tests Completed" 
+    artifacts:
+        untracked: false
+        when: on_success
+        access: all
+        expire_in: 30 days
+        paths:
+            $LOG_FILE_NAME
 
 
 deploy_to_dev:
