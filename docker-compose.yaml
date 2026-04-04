@@ -1,0 +1,5 @@
+services:
+  user-service:
+    build: ./backend/services/user_service
+    volumes: 
+      - ./backend/services/user_service/src:/user_service/src
