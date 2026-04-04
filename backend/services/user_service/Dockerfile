@@ -1,11 +1,11 @@
 FROM python:3.13
 
-WORKDIR /user_service
+WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY .env ./
-WORKDIR /user_service/src
+WORKDIR /app/src
 COPY src ./
 
 EXPOSE 8000
