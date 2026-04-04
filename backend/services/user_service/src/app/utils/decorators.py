@@ -2,7 +2,7 @@ import asyncio
 from functools import wraps
 
 
-class retry:
+class Retry:
     def __init__(
         self,
         repeat,

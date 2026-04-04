@@ -1,10 +1,10 @@
-import asyncio
 import os
 import uuid
 from typing import Annotated
 
 from app.core.db import User, get_user_db
-from app.services.email import sender
+from app.services.email.email import EmailSender
+from app.services.email.templates import RestoreTemplate, VerifyTemplate
 from dotenv import load_dotenv
 from fastapi import Depends, Request
 from fastapi_users import BaseUserManager, FastAPIUsers, UUIDIDMixin, models
@@ -19,29 +19,26 @@ load_dotenv()
 JWT_SECRET = os.getenv("JWT_SECRET")
 RESET_PASSWORD_SECRET = os.getenv("RESET_PASSWORD_SECRET")
 VERIFICATION_SECRET = os.getenv("VERIFICATION_SECRET")
-FRONTEND_URL = os.getenv("FRONTEND_URL", "https://localhost:3000")
-CONFIRM_URL = FRONTEND_URL + "/confrim?token="
 
 
 class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
     reset_password_token_secret = RESET_PASSWORD_SECRET
     verification_token_secret = VERIFICATION_SECRET
 
+    def __init__(self):
+        self.sender = EmailSender()
+
     async def on_after_register(
         self, user: User, request: Request | None = None
     ):
+        await self.request_verify(user)
+
         print(f"User {user.id} has registered.")
 
     async def on_after_forgot_password(
         self, user: User, token: str, request: Request | None = None
     ):
-        asyncio.create_task(
-            sender.send_email(
-                user.email,
-                subject="Восстановление аккаунта AI-стилист",
-                plain_text=f"Перейдите по ссылке ниже, чтобы восстановить аккаунт:\n{CONFIRM_URL}{token}",
-            )
-        )
+        await self.sender.send_email(user.email, template=RestoreTemplate(token))
 
         print(
             f"Пользователь {user.id} забыл свой пароль. Токен для сброса: {token}"
@@ -53,13 +50,7 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
         token: str,
         request: Request | None = None,
     ):
-        asyncio.create_task(
-            sender.send_email(
-                user.email,
-                subject="Подтверждение регистрации AI-стилист",
-                plain_text=f"Перейдите по ссылке ниже, чтобы подтвердить регистрацию:\n{CONFIRM_URL}{token}",
-            )
-        )
+        await self.sender.send_email(user.email, VerifyTemplate(token))
 
         print(
             f"Запрошена верификация для {user.id}. Токен верификации: {token}"

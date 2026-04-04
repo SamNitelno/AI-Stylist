@@ -1,9 +1,11 @@
+import asyncio
 import os
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 import aiosmtplib
-from app.utils.decorators import retry
+from app.services.email.templates import EmailTemplate
+from app.utils.decorators import Retry
 from dotenv import load_dotenv
 
 
@@ -29,10 +31,18 @@ class EmailSender:
                 f"В .env отсутствуют переменные окружения необходимые для отправки писем: {', '.join(missing)}"
             )
 
-    @retry(repeat=3, wait_time=3, exceptions=(ConnectionError, TimeoutError))
+    async def send_email_from_template(self, email: str, template: EmailTemplate):
+        await self.send_email(
+            email,
+            template.subject,
+            template.plain_text,
+            template.html,
+        )
+
+    @Retry(repeat=3, wait_time=3, exceptions=(ConnectionError, TimeoutError))
     async def send_email(
         self,
-        user_address: str,
+        user_email: str,
         /,
         subject: str,
         plain_text: str | None = None,
@@ -46,7 +56,7 @@ class EmailSender:
 
         message = MIMEMultipart("alternative")
         message["From"] = self.EMAIL_USERNAME
-        message["To"] = user_address
+        message["To"] = user_email
         message["Subject"] = subject
 
         plain_text_message = MIMEText(plain_text, "plain", "utf-8")
@@ -56,13 +66,15 @@ class EmailSender:
             html_message = MIMEText(html, "html", "utf-8")
             message.attach(html_message)
 
-        await aiosmtplib.send(
-            message,
-            hostname=self.EMAIL_HOSTNAME,
-            username=self.EMAIL_USERNAME,
-            password=self.EMAIL_PASSWORD,
-            port=587,
-            start_tls=True,
+        asyncio.create_task(
+            aiosmtplib.send(
+                message,
+                hostname=self.EMAIL_HOSTNAME,
+                username=self.EMAIL_USERNAME,
+                password=self.EMAIL_PASSWORD,
+                port=587,
+                start_tls=True,
+            )
         )
 
 
