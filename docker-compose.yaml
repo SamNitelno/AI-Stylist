@@ -1,5 +1,18 @@
 services:
+  user-db:
+    image: postgres:latest
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_DB=user
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+
   user-service:
     build: ./backend/services/user_service
+    ports:
+      - 8000:8000
     volumes: 
       - ./backend/services/user_service/src:/user_service/src
+    depends_on:
+      - user-db
