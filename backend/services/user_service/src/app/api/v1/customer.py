@@ -1,11 +1,10 @@
-import os
-from typing import Annotated, TYPE_CHECKING
+from typing import Annotated
 from uuid import UUID
 
-from app.core.config import avatars_path
 from app.core.db import User
 from app.schemas.customer import AvatarCreate, AvatarDelete
 from app.services.users import current_active_user
+from app.services.storage import LocalImageStorage, ImageStorage
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from PIL import Image
@@ -13,42 +12,13 @@ from PIL import Image
 customer_router = APIRouter()
 
 
-
-if TYPE_CHECKING:
-    from pathlib import Path
-    from PIL import ImageFile
-
-
-# TODO Пока храним локально, в будущем будет исправлено
-class LocalImageStorage:
-    def save(self, image: Image.Image, image_id: UUID | None = None) -> str:
-        image.save(avatars_path / f"{image_id}.jpg")
-        return f"/avatars/{image_id}.jpg"
-
-    def get(self, image_id: UUID) -> Path:
-        image_path = avatars_path / f"{image_id}.jpg"
-
-        if not image_path.exists():
-            image_path = avatars_path / "default.jpg"
-
-        return image_path
-
-    def delete(self, image_id: UUID) -> None:
-
-        image_path = avatars_path / f"{image_id}.jpg"
-
-        if os.path.exists(image_path):
-            os.remove(image_path)
-
-
-storage = LocalImageStorage()
+storage: ImageStorage = LocalImageStorage()
 
 
 # TODO Сделать асинхронным
 @customer_router.post("/avatars", status_code=201)
 async def upload_avatar(
-    upload: UploadFile,
-    user: Annotated[User, Depends(current_active_user)]
+    upload: UploadFile, user: Annotated[User, Depends(current_active_user)]
 ) -> AvatarCreate:
     """Изменяет аватар текущего авторизованного пользователя"""
 
