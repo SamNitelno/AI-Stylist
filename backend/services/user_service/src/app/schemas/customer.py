@@ -5,4 +5,7 @@ from pydantic import BaseModel
 
 class AvatarCreate(BaseModel):
     url: str
-    id: UUID
+    image_id: UUID
+
+class AvatarDelete(BaseModel):
+    image_id: UUID
