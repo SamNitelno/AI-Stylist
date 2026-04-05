@@ -31,12 +31,12 @@ class EmailSender:
                 f"В .env отсутствуют переменные окружения необходимые для отправки писем: {', '.join(missing)}"
             )
 
-    async def send_email_from_template(self, email: str, template: EmailTemplate):
+    async def send_email_template(self, email: str, template: EmailTemplate):
         await self.send_email(
             email,
-            template.subject,
-            template.plain_text,
-            template.html,
+            subject=template.subject,
+            plain_text=template.plain_text,
+            html=template.html,
         )
 
     @Retry(repeat=3, wait_time=3, exceptions=(ConnectionError, TimeoutError))

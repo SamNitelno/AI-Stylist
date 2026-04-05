@@ -13,7 +13,7 @@ services:
     ports:
       - 8000:8000
     volumes: 
-      - ./backend/services/user_service/src:/user_service/src
+      - ./backend/services/user_service/src:/app/src
     depends_on:
       - user-db
 
@@ -22,32 +22,32 @@ services:
     ports:
       - 8001:8000
     volumes:
-      - ./backend/services/wardrobe_service/src:/wardrobe_service
+      - ./backend/services/wardrobe_service/src:/app/src
 
   try-on-service:
     build: ./backend/services/try_on_service
     ports:
       - 8002:8000
     volumes:
-      - ./backend/services/try_on_service/src:/try_on_service
+      - ./backend/services/try_on_service/src:/app/src
 
   social-service:
     build: ./backend/services/social_service
     ports:
       - 8003:8000
     volumes:
-      - ./backend/services/social_service/src:/social_service
+      - ./backend/services/social_service/src:/app/src
 
   generation-service:
     build: ./backend/services/generation_service
     ports:
       - 8004:8000
     volumes:
-      - ./backend/services/generation_service/src:/generation_service
+      - ./backend/services/generation_service/src:/app/src
     
   catalog-service:
     build: ./backend/services/catalog_service
     ports:
       - 8005:8000
     volumes:
-      - ./backend/services/catalog_service/src:/catalog_service
+      - ./backend/services/catalog_service/src:/app/src

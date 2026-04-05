@@ -24,6 +24,7 @@ class RestoreTemplate:
         self.html = None
 
 
+@dataclass
 class VerifyTemplate:
     token: str
 

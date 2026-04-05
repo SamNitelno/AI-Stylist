@@ -24,8 +24,10 @@ class Gender(enum.Enum):
 class Base(DeclarativeBase):
     pass
 
+
 class OAuthAccount(SQLAlchemyBaseOAuthAccountTableUUID, Base):
     pass
+
 
 class User(SQLAlchemyBaseUserTableUUID, Base):
     """
@@ -34,7 +36,9 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
 
     __tablename__ = "user"
 
-    oauth_accounts: Mapped[list[OAuthAccount]] = relationship("OAuthAccount", lazy="joined")
+    oauth_accounts: Mapped[list[OAuthAccount]] = relationship(
+        "OAuthAccount", lazy="joined"
+    )
     type: Mapped[str] = mapped_column()
 
     __mapper_args__ = {
@@ -66,9 +70,7 @@ class Customer(User):
     )
     body_params: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
-    __mapper_args__ = {
-        "polymorphic_identity": "customer"
-    }
+    __mapper_args__ = {"polymorphic_identity": "customer"}
 
     def __str__(self):
         return f"{self.__class__.name}: {self.username}"
@@ -85,9 +87,7 @@ class Admin(User):
     )
     granted_access: Mapped[dict] = mapped_column(JSONB)
 
-    __mapper_args__ = {
-        "polymorphic_identity": "admin"
-    }
+    __mapper_args__ = {"polymorphic_identity": "admin"}
 
     def __str__(self):
         return f"{self.__class__.name}: {self.username}"

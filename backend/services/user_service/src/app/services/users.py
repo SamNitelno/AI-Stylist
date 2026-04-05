@@ -24,9 +24,7 @@ VERIFICATION_SECRET = os.getenv("VERIFICATION_SECRET")
 class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
     reset_password_token_secret = RESET_PASSWORD_SECRET
     verification_token_secret = VERIFICATION_SECRET
-
-    def __init__(self):
-        self.sender = EmailSender()
+    sender = EmailSender()
 
     async def on_after_register(
         self, user: User, request: Request | None = None
@@ -38,7 +36,9 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
     async def on_after_forgot_password(
         self, user: User, token: str, request: Request | None = None
     ):
-        await self.sender.send_email(user.email, template=RestoreTemplate(token))
+        await self.sender.send_email_template(
+            user.email, template=RestoreTemplate(token)
+        )
 
         print(
             f"Пользователь {user.id} забыл свой пароль. Токен для сброса: {token}"
@@ -50,7 +50,9 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
         token: str,
         request: Request | None = None,
     ):
-        await self.sender.send_email(user.email, VerifyTemplate(token))
+        await self.sender.send_email_template(
+            user.email, VerifyTemplate(token)
+        )
 
         print(
             f"Запрошена верификация для {user.id}. Токен верификации: {token}"
@@ -63,7 +65,7 @@ async def get_user_manager(
     yield UserManager(user_db)
 
 
-bearer_transport = BearerTransport(tokenUrl="auth/jwt/login")
+bearer_transport = BearerTransport(tokenUrl="/api/v1/auth/jwt/login")
 
 
 def get_jwt_strategy() -> JWTStrategy[models.UP, models.ID]:

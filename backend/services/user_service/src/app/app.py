@@ -1,6 +1,7 @@
 import os
 from contextlib import asynccontextmanager
 
+from app.api.v1.customer import customer_router
 from app.core.db import create_db_and_tables
 from app.schemas.user import UserCreate, UserRead, UserUpdate
 from app.services.users import auth_backend, fastapi_users
@@ -12,6 +13,7 @@ load_dotenv()
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
 GOOGLE_AUTH_SECRET = os.getenv("GOOGLE_AUTH_SECRET")
+
 
 app = FastAPI()
 
@@ -32,31 +34,36 @@ google_oauth_client = GoogleOAuth2(
 
 app.include_router(
     fastapi_users.get_auth_router(auth_backend, requires_verification=True),
-    prefix="/auth/jwt",
+    prefix="/api/v1/auth/jwt",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_register_router(UserRead, UserCreate),
-    prefix="/auth",
+    prefix="/api/v1/auth",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_reset_password_router(),
-    prefix="/auth",
+    prefix="/api/v1/auth",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_verify_router(UserRead),
-    prefix="/auth",
+    prefix="/api/v1/auth",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_users_router(UserRead, UserUpdate),
-    prefix="/users",
+    prefix="/api/v1/users",
     tags=["users"],
 )
 app.include_router(
-    fastapi_users.get_oauth_router(google_oauth_client, auth_backend, GOOGLE_AUTH_SECRET),
-    prefix="/auth/google",
+    fastapi_users.get_oauth_router(
+        google_oauth_client, auth_backend, GOOGLE_AUTH_SECRET
+    ),
+    prefix="/api/v1/auth/google",
     tags=["auth"],
+)
+app.include_router(
+    customer_router, prefix="/api/v1/customers", tags=["customers"]
 )
