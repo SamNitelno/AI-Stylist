@@ -17,10 +17,10 @@ if DATABASE_URL is None:
 
 engine = create_async_engine(
     DATABASE_URL,
-    echo=True,
-    # pool_size=5, max_overflow=10,
+    # echo=True,
+    pool_size=10, max_overflow=15,
 )
-async_session_maker = async_sessionmaker(engine, expire_on_commit=False)
+session_factory = async_sessionmaker(engine, expire_on_commit=False, autoflush=False,)
 
 
 async def create_db_and_tables() -> None:
@@ -29,5 +29,5 @@ async def create_db_and_tables() -> None:
 
 
 async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
-    async with async_session_maker() as session:
+    async with session_factory() as session:
         yield session

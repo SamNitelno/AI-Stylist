@@ -34,8 +34,7 @@ class Base(DeclarativeBase):
 class BaseItem(Base):
     __tablename__ = "base_items"
 
-    base_item_id: Mapped[int] = mapped_column(
-        "id",
+    id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
         index=True,
@@ -55,9 +54,10 @@ class BaseItem(Base):
     manufacturing_country: Mapped[int] = mapped_column(
         ForeignKey("countries.id"), nullable=True
     )
-    source_id: Mapped[int] = mapped_column(
-        ForeignKey("external_sources.id"),
-    )
+    original_id: Mapped[int] = mapped_column(Integer, unique=True)
+    # source_id: Mapped[int] = mapped_column(
+    #     ForeignKey("external_sources.id"),
+    # )
     meta_data: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
     variants: Mapped[list["ItemVariant"]] = relationship(
@@ -72,8 +72,7 @@ class BaseItem(Base):
 class ItemVariant(Base):
     __tablename__ = "marketplace_item_variants"
 
-    variant_item_id: Mapped[int] = mapped_column(
-        "id",
+    id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
         index=True,
@@ -107,3 +106,62 @@ class ItemVariant(Base):
 
     def __str__(self):
         return f"{self.__class__.name}: {self.name}"
+
+
+class Brand(Base):
+    __tablename__ = "brands"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True,
+    )
+    name: Mapped[str] = mapped_column(VARCHAR(50), unique=True)
+    logo_url: Mapped[str] = mapped_column(String, nullable=True)
+    description: Mapped[str] = mapped_column(String, nullable=True)
+
+    def __str__(self):
+        return f"{self.__class__.name}: {self.name}"
+
+
+class Category(Base):
+    __tablename__ = "categories"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True, index=True
+    )
+    name: Mapped[str] = mapped_column(VARCHAR(50))
+    name_ru: Mapped[str] = mapped_column(VARCHAR(50), nullable=True)
+    image_url: Mapped[str] = mapped_column(String, nullable=True)
+
+    def __str__(self):
+        return f"{self.__class__.name}: {self.name}"
+
+
+class Country(Base):
+    __tablename__ = "countries"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True,
+    )
+    name: Mapped[str] = mapped_column(VARCHAR(70))
+    name_ru: Mapped[str] = mapped_column(VARCHAR(70))
+    flag_url: Mapped[str] = mapped_column(String, nullable=True)
+
+    def __str__(self):
+        return f"{self.__class__.name}: {self.name}"
+
+
+# class ExternalSource(Base):
+#     __tablename__ = "external_sources"
+
+#     id: Mapped[int] = mapped_column(
+#         primary_key=True, index=True
+#     )
+#     name: Mapped[str] = mapped_column(VARCHAR(70))
+#     name_ru: Mapped[str] = mapped_column(VARCHAR(70))
+#     source_image_url: Mapped[str] = mapped_column(String)
+#     description: Mapped[str] = mapped_column(String, nullable=True)
+
+#     def __str__(self):
+#         return f"{self.__class__.name}: {self.name}"

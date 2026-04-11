@@ -1,25 +1,23 @@
-import asyncio
 import json
+from collections.abc import Generator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Annotated, Generator
+from typing import Annotated
 
 import requests
-from app.core.db import get_async_session
-from fastapi import Depends
 from loguru import logger
-from sqlalchemy.ext.asyncio import AsyncSession
 
 
 # TODO sizes, is_available
 @dataclass
 class WBProduct:
-    article: int
     root_id: int
-    name: str
-    colors: json
     brand: str
     category: str
+
+    article: int
+    name: str
+    colors: json
     price: int
     image_urls: list[str]
     is_available: bool
@@ -194,16 +192,6 @@ class WBParseCatalog:
                 for attr, value in product.__dict__.items():
                     file.write(f"{attr}: {value}\n")
 
-    def save(
-        self,
-        data: list[WBProduct],
-        db: Annotated[AsyncSession, Depends(get_async_session)],
-        range: int | None = None,
-        page: int | None = None,
-    ) -> None:
-        print(db.info)
-        
-
 
     def parse(self, ranges, page_start=1, page_end=61) -> Generator[list[WBProduct], None, None]:
         """Осуществляет парсинг по запросу
@@ -348,11 +336,8 @@ class WBParseCatalog:
             return "41"
 
 
-# if __name__ == "__main__":
-#     parser = WBParseCatalog("кроссовки мужские")
+if __name__ == "__main__":
+    parser = WBParseCatalog("кроссовки мужские")
+    for page in parser.parse(ranges=1, page_start=1, page_end=2):
+        parser.save_to_file(page)
 
-#     asyncio.run(create_db_and_tables())
-
-#     parser.save([])
-
-#     #parser.parse(ranges=1, page_start=1, page_end=2)
