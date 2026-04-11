@@ -233,41 +233,6 @@ class Admin(User):
 #         return f"{self.__class__.name}: {self.name}"
 
 
-# class MarketplaceItemVariant(BaseItem):
-#     __tablename__ = "markerplace_item_variants"
-
-#     markeplace_item_id: Mapped[int] = mapped_column(
-#         "id",
-#         Integer,
-#         primary_key=True,
-#         index=True,
-#     )
-#     item_variant_id: Mapped[int] = mapped_column(
-#         ForeignKey("base_items.id"),
-#         primary_key=True,
-#         index=True,
-#     )
-#     colors: Mapped[json] = mapped_column(JSONB)
-#     sizes: Mapped[json] = mapped_column(JSONB)
-#     price: Mapped[float] = mapped_column(Float)
-#     image_urls: Mapped[list[str]] = mapped_column(ARRAY(String))
-#     article: Mapped[int] = mapped_column(Integer)
-#     source_url: Mapped[str] = mapped_column(String)
-#     is_available: Mapped[bool] = mapped_column(default=True)
-#     meta_data: Mapped[json] = mapped_column(JSONB, nullable=True)
-
-#     __table_args__ = (
-#         Index(
-#             "idx_marketplace_items_variants_colors_gin",
-#             colors,
-#             postgresql_using="gin",
-#             postgresql_ops={"colors": "jsonb_path_ops"},
-#         ),
-#     )
-
-#     def __str__(self):
-#         return f"{self.__class__.name}: {self.name}"
-
 
 # class FeedbackComment(Base):
 #     __tablename__ = "feedback_comments"
