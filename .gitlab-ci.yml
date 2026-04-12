@@ -2,7 +2,8 @@ stages:
   - build
   - lints
   - tests
-  - deploy_dev
+  - allure_report
+  - deploy
 
 variables:
   LOG_FILE_NAME: $CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt
@@ -42,8 +43,8 @@ e2e_tests:
     - echo "E2E tests in progress..." >> "$LOG_FILE_NAME"
     - echo "E2E tests Completed"
 
-deploy_to_dev:
-  stage: deploy_dev
+deploy:
+  stage: deploy
   script:
     - echo "Deploy to DEV Started"
     - echo "Deploy to DEV in progress..." >> "$LOG_FILE_NAME"

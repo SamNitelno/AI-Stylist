@@ -7,6 +7,11 @@ services:
       - POSTGRES_DB=user
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d user"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
 
   user-service:
     build: ./backend/services/user_service
@@ -14,8 +19,11 @@ services:
       - 8000:8000
     volumes: 
       - ./backend/services/user_service/src:/app/src
+    environment:
+      DATABASE_URL: postgresql+asyncpg://admin:password@user-db:5432/user
     depends_on:
-      - user-db
+      user-db:
+        condition: service_healthy
 
   wardrobe-service:
     build: ./backend/services/wardrobe_service
