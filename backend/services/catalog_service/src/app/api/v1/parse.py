@@ -1,7 +1,8 @@
+from time import perf_counter
 from typing import Annotated
 
 from app.core.db import get_async_session
-from app.models.models import BaseItem, Brand, Category
+from app.models.models import BaseItem, Brand, Category, ItemVariant, Source
 from app.parser.catalog import WBParseCatalog, WBProduct
 from fastapi import APIRouter, Depends
 from loguru import logger
@@ -11,10 +12,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 parse_router = APIRouter()
 
+# logger.remove()
+
 
 async def get_or_create_brands_bulk(
     names: list[str], db: AsyncSession
 ) -> dict[str, int]:
+    logger.info("Начинаю получение брендов")
+    time_start = perf_counter()
+
     if not names:
         return {}
 
@@ -32,12 +38,19 @@ async def get_or_create_brands_bulk(
         for brand in new_brands:
             brands_map[brand.name] = brand.id
 
+    time_end = perf_counter()
+    logger.info(f"Завершил получение брендов {time_end - time_start}s")
+
     return brands_map
 
 
 async def get_or_create_categories_bulk(
     names: list[str], db: AsyncSession
 ) -> dict[str, int]:
+
+    logger.info("Начинаю получение категорий")
+    time_start = perf_counter()
+
     if not names:
         return {}
 
@@ -55,43 +68,177 @@ async def get_or_create_categories_bulk(
         for category in new_categories:
             categories_map[category.name] = category.id
 
+    time_end = perf_counter()
+    logger.info(f"Завершил получение категорий {time_end - time_start}s")
+
     return categories_map
 
 
-async def save_wb_products_in_db(products: list[WBProduct], db: AsyncSession):
-    brand_names = {p.brand for p in products if p.brand}
-    category_names = {p.category for p in products if p.category}
+async def create_source(name: str, db: AsyncSession):
+    source = (
+        await db.execute(select(Source).where(Source.name == name))
+    ).scalar_one_or_none()
+    if source:
+        return source.id
+
+    source = Source(name=name)
+    db.add(source)
+    await db.commit()
+    await db.refresh(source)
+    return source.id
+
+
+async def get_existing_base_items(
+    products: list[WBProduct], source_id: int, db: AsyncSession
+):
+    logger.info("Начали получение существующих карточек товаров")
+    time_start = perf_counter()
+
+    original_ids = [p.root_id for p in products]
+    select_existing = select(BaseItem.id, BaseItem.original_id).where(
+        BaseItem.original_id.in_(original_ids), BaseItem.source_id == source_id
+    )
+    existing_result = await db.execute(select_existing)
+
+    ids_map = {
+        original_id: base_item_id
+        for base_item_id, original_id in existing_result.fetchall()
+    }
+
+    logger.info(f"Всего существующих: {len(ids_map)}")
+
+    time_end = perf_counter()
+    logger.info(
+        f"Получение существующих карточек товаров завершено за {time_end - time_start}s"
+    )
+
+    return ids_map
+
+
+async def add_base_items(
+    new_products: list[WBProduct], source_id, db: AsyncSession
+):
+
+    logger.info("Начали сохранение карточек товаров")
+    time_start = perf_counter()
+
+    logger.info(f"Всего будет добавлено новых товары: {len(new_products)}")
+
+    logger.info("Получаем бренды и категории присутствующие в карточках")
+    brand_names = {p.brand for p in new_products if p.brand}
+    category_names = {p.category for p in new_products if p.category}
 
     brands_map = await get_or_create_brands_bulk(list(brand_names), db)
     categories_map = await get_or_create_categories_bulk(
         list(category_names), db
     )
 
-    base_items_to_add = []
-    for product in products:
-        new_item = BaseItem(
-            name=product.name,
-            original_id=product.root_id,
-            brand_id=brands_map.get(product.brand),
-            category_id=categories_map.get(product.category),
-        )
-        base_items_to_add.append(new_item)
-
-    if base_items_to_add:
-        stmt = insert(BaseItem).values(
+    stmt = (
+        insert(BaseItem)
+        .values(
             [
                 {
-                    "name": item.name,
-                    "original_id": item.original_id,
-                    "brand_id": item.brand_id,
-                    "category_id": item.category_id,
+                    "name": product.name,
+                    "original_id": product.root_id,
+                    "brand_id": brands_map.get(product.brand),
+                    "category_id": categories_map.get(product.category),
+                    "source_id": source_id,
                 }
-                for item in base_items_to_add
+                for product in new_products
             ]
         )
-        stmt = stmt.on_conflict_do_nothing(index_elements=["original_id"])
+        .on_conflict_do_nothing(index_elements=["original_id", "source_id"])
+        .returning(BaseItem.id, BaseItem.original_id)
+    )
+    result = await db.execute(stmt)
+
+    time_end = perf_counter()
+    logger.info(
+        f"Сохранение карточек товаров завершено за {time_end - time_start}s"
+    )
+    return result
+
+
+async def add_or_update_variants(
+    new_variants: list[WBProduct], ids_map, db: AsyncSession
+):
+
+    logger.info("Начали добавление вариантов товара")
+    time_start = perf_counter()
+
+    variants_values = []
+
+    for variant in new_variants:
+        base_item_id = ids_map.get(variant.root_id)
+        if base_item_id:  # Должно всегда быть True
+            variants_values.append(
+                {
+                    "base_item_id": base_item_id,
+                    "sizes": {},
+                    "article": variant.article,
+                    "colors": variant.colors,
+                    "price": variant.price,
+                    "image_urls": variant.image_urls,
+                    "is_available": variant.is_available,
+                }
+            )
+        else:
+            raise ValueError("base_item_id не должен быть None")
+
+    if variants_values:
+        stmt = insert(ItemVariant).values(variants_values)
+        stmt = stmt.on_conflict_do_update(
+            index_elements=["article", "base_item_id"],
+            set_={
+                "price": stmt.excluded.price,
+                "is_available": stmt.excluded.is_available,
+                "colors": stmt.excluded.colors,
+                "image_urls": stmt.excluded.image_urls,
+            },
+        )
         await db.execute(stmt)
-        await db.commit()
+
+    time_end = perf_counter()
+    logger.info(
+        f"Сохранение вариантов товаров завершено за {time_end - time_start}s"
+    )
+
+
+async def save_wb_products_in_db(
+    products: list[WBProduct], source_id: int, db: AsyncSession
+):
+    logger.info(f"Начинаю сохранение {len(products)} товаров")
+
+    # Получаем словарь {original_id:base_item_id} существующих в БД товары
+    ids_map = await get_existing_base_items(products, source_id, db)
+
+    # Определяем каких товаров еще нет в БД
+    existing_original_ids = set(ids_map.keys())
+    new_products = [
+        p for p in products if p.root_id not in existing_original_ids
+    ]
+
+    # Вставляем новые товары и получаем их ID
+    if new_products:
+        result = await add_base_items(
+            new_products=new_products,
+            source_id=source_id,
+            db=db,
+        )
+
+        # Добавляем новые ID в маппинг
+        for base_item_id, original_id in result.fetchall():
+            ids_map[original_id] = base_item_id
+
+    # Теперь все товары имеют ID в ids_map
+    # Вставляем или обновляем варианты товаров для всех товаров
+    await add_or_update_variants(
+        new_variants=products,
+        ids_map=ids_map,
+        db=db,
+    )
+
+    await db.commit()
 
 
 @parse_router.post("/wb")
@@ -101,12 +248,14 @@ async def parse(
     page_end: int,
     db: Annotated[AsyncSession, Depends(get_async_session)],
 ):
-    catalog = WBParseCatalog(search_phrase)
+    source_id = await create_source("Wildberries", db)
+
+    catalog = WBParseCatalog(search_phrase, price_descending=True)
 
     for products in catalog.parse(
         ranges=1, page_start=page_start, page_end=page_end
     ):
-        await save_wb_products_in_db(products, db)
+        await save_wb_products_in_db(products, source_id, db)
 
     return {"status": "Завершено"}
 

@@ -9,6 +9,7 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
+    UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -55,14 +56,21 @@ class BaseItem(Base):
         ForeignKey("countries.id"), nullable=True
     )
     original_id: Mapped[int] = mapped_column(Integer, unique=True)
-    # source_id: Mapped[int] = mapped_column(
-    #     ForeignKey("external_sources.id"),
-    # )
+    source_id: Mapped[int] = mapped_column(
+        ForeignKey("sources.id"),
+    )
     meta_data: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
     variants: Mapped[list["ItemVariant"]] = relationship(
-        back_populates="base_item",
-        cascade="all, delete-orphan"
+        back_populates="base_item", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "original_id",
+            "source_id",
+            name="uq_base_item_original_id_source",
+        ),
     )
 
     def __str__(self):
@@ -70,39 +78,41 @@ class BaseItem(Base):
 
 
 class ItemVariant(Base):
-    __tablename__ = "marketplace_item_variants"
+    __tablename__ = "item_variants"
 
     id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
         index=True,
     )
-    item_variant_id: Mapped[int] = mapped_column(
+    base_item_id: Mapped[int] = mapped_column(
         ForeignKey("base_items.id"),
-        primary_key=True,
         index=True,
     )
-    colors: Mapped[dict] = mapped_column(JSONB)
+    #colors: Mapped[dict] = mapped_column(JSONB)
+    colors: Mapped[list[str]] = mapped_column(ARRAY(String))
     sizes: Mapped[dict] = mapped_column(JSONB)
     price: Mapped[float] = mapped_column(Float)
     image_urls: Mapped[list[str]] = mapped_column(ARRAY(String))
     article: Mapped[int] = mapped_column(Integer)
-    source_url: Mapped[str] = mapped_column(String)
     is_available: Mapped[bool] = mapped_column(default=True)
     meta_data: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
     __table_args__ = (
-        Index(
-            "idx_items_variants_colors_gin",
-            colors,
-            postgresql_using="gin",
-            postgresql_ops={"colors": "jsonb_path_ops"},
+        # Index(
+        #     "idx_items_variants_colors_gin",
+        #     colors,
+        #     postgresql_using="gin",
+        #     postgresql_ops={"colors": "jsonb_path_ops"},
+        # ),
+        UniqueConstraint(
+            "article",
+            "base_item_id",
+            name="uq_variant_article_base_item_id",
         ),
     )
 
-    base_item: Mapped["BaseItem"] = relationship(
-        back_populates="variants"
-    )
+    base_item: Mapped["BaseItem"] = relationship(back_populates="variants")
 
     def __str__(self):
         return f"{self.__class__.name}: {self.name}"
@@ -126,9 +136,7 @@ class Brand(Base):
 class Category(Base):
     __tablename__ = "categories"
 
-    id: Mapped[int] = mapped_column(
-        primary_key=True, index=True
-    )
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
     name: Mapped[str] = mapped_column(VARCHAR(50))
     name_ru: Mapped[str] = mapped_column(VARCHAR(50), nullable=True)
     image_url: Mapped[str] = mapped_column(String, nullable=True)
@@ -152,16 +160,14 @@ class Country(Base):
         return f"{self.__class__.name}: {self.name}"
 
 
-# class ExternalSource(Base):
-#     __tablename__ = "external_sources"
+class Source(Base):
+    __tablename__ = "sources"
 
-#     id: Mapped[int] = mapped_column(
-#         primary_key=True, index=True
-#     )
-#     name: Mapped[str] = mapped_column(VARCHAR(70))
-#     name_ru: Mapped[str] = mapped_column(VARCHAR(70))
-#     source_image_url: Mapped[str] = mapped_column(String)
-#     description: Mapped[str] = mapped_column(String, nullable=True)
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    name: Mapped[str] = mapped_column(VARCHAR(70))
+    name_ru: Mapped[str] = mapped_column(VARCHAR(70), nullable=True)
+    source_image_url: Mapped[str] = mapped_column(String, nullable=True)
+    description: Mapped[str] = mapped_column(String, nullable=True)
 
-#     def __str__(self):
-#         return f"{self.__class__.name}: {self.name}"
+    def __str__(self):
+        return f"{self.__class__.name}: {self.name}"

@@ -14,13 +14,20 @@ class WBProduct:
     root_id: int
     brand: str
     category: str
-
-    article: int
     name: str
+    article: int
     colors: json
     price: int
     image_urls: list[str]
     is_available: bool
+
+    def __hash__(self):
+        return hash((self.root_id, self.article))
+    
+    def __eq__(self, other):
+        if not isinstance(other, WBProduct):
+            return False
+        return self.root_id == other.root_id and self.article == other.article
 
 
 class ExtractionError(Exception):
@@ -215,7 +222,7 @@ class WBParseCatalog:
 
             for page in range(page_start, page_end+1):
                 data = self._fetch(page, min_price, max_price)
-                products = self._extract(data)
+                products = set(self._extract(data))
 
                 logger.info(
                     f"Спарсил {len(products)} товаров со страницы {page}"
@@ -225,6 +232,7 @@ class WBParseCatalog:
                     break
 
                 logger.info("Сохраняю спаршенные товары...")
+                
                 yield products
 
                 if page == 60:
