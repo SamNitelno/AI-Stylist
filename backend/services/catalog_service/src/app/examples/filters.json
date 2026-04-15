@@ -1,0 +1,828 @@
+{
+    "metadata": {
+        "catalog_type": "preset",
+        "catalog_value": "preset=600000861",
+        "normquery": "кроссовки для мужчин",
+        "search_result": {},
+        "name": "кроссовки мужские",
+        "rmi": "1",
+        "title": "кроссовки мужские",
+        "rs": 100,
+        "context": [
+            "uv_reranking"
+        ],
+        "qv": "AQEFAQIAASwoJIizja7YL0-vxygYM60xjqnhMQUr2rHAKj-eqLIesAAuSCo_o8Qu06mCrzmpdKokqgCwNLBNoI2wK6zHL9Ktkq74r4Yw1jAPMCyxKixbrgIuHamPsNGoLCczLMOkjiOfLJ8w4CpLrEmrX6gqMMmvLi0Esq-ds6-vIJsm0qmXqrstWi0sKnOxFSlcrMYfs51WrBCl_K3kLu-cqCCzq6swManaK5CrmCnGKwMvNaEHJSUuWqHWLUMrKKuJrUSkOSz4Kp8cLKCSpyOocil3qTCs1S86KnYrNSt3ph8t2C0TJNStEyBjJcOW0KG1J2spDCwmL3AaLa8yLWKmEieOLHY",
+        "snippet": "sizes",
+        "kcl": "MiOsMelWsOZTVAEf5u4ZIcrcHbgWFEmJVwqWy6CPpXV9GvFKXuGqtt6UN/LfB6mwqXU",
+        "preset_normquery_map": {
+            "600000861": "кроссовки для мужчин"
+        }
+    },
+    "data": {
+        "filters": [
+            {
+                "name": "Распродажа",
+                "key": "faction",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 1030638,
+                        "name": "Распродажа"
+                    }
+                ],
+                "quickOrder": 1
+            },
+            {
+                "name": "Можно вернуть НДС",
+                "key": "fnds",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 18
+            },
+            {
+                "name": "Цена",
+                "key": "priceU",
+                "minPriceU": 11200,
+                "maxPriceU": 56316000,
+                "quickOrder": 2
+            },
+            {
+                "name": "Срок доставки",
+                "key": "fdlvr",
+                "minTime": 1,
+                "maxTime": 1005,
+                "quickOrder": 3
+            },
+            {
+                "name": "Категория",
+                "key": "xsubject",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 105,
+                        "name": "Кроссовки",
+                        "parentId": 2,
+                        "parentName": "Обувь",
+                        "pic": 1
+                    },
+                    {
+                        "id": 104,
+                        "name": "Кеды",
+                        "parentId": 2,
+                        "parentName": "Обувь",
+                        "pic": 1
+                    },
+                    {
+                        "id": 8592,
+                        "name": "Спецобувь",
+                        "parentId": 6119,
+                        "parentName": "Спецодежда и СИЗы",
+                        "pic": 1
+                    },
+                    {
+                        "id": 94,
+                        "name": "Ботинки",
+                        "parentId": 2,
+                        "parentName": "Обувь",
+                        "pic": 1
+                    },
+                    {
+                        "id": 2956,
+                        "name": "Полуботинки",
+                        "parentId": 2,
+                        "parentName": "Обувь",
+                        "pic": 1
+                    }
+                ],
+                "fullKey": "ffsubject",
+                "quickOrder": 8
+            },
+            {
+                "name": "Бренд",
+                "key": "fbrand",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 671,
+                        "name": "Nike",
+                        "logo": 1
+                    },
+                    {
+                        "id": 21,
+                        "name": "adidas",
+                        "logo": 1
+                    },
+                    {
+                        "id": 777,
+                        "name": "Reebok",
+                        "logo": 1
+                    },
+                    {
+                        "id": 758,
+                        "name": "puma",
+                        "logo": 1
+                    },
+                    {
+                        "id": 1616,
+                        "name": "New Balance",
+                        "logo": 1
+                    },
+                    {
+                        "id": 28826,
+                        "name": "X-Plode",
+                        "logo": 1
+                    },
+                    {
+                        "id": 18072,
+                        "name": "O`SHADE",
+                        "logo": 1
+                    },
+                    {
+                        "id": 4254,
+                        "name": "Kari"
+                    }
+                ],
+                "fullKey": "ffbrand",
+                "isTop": true,
+                "quickOrder": 22
+            },
+            {
+                "name": "С рейтингом от 4,7",
+                "key": "frating",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 0
+            },
+            {
+                "name": "Оригинал",
+                "key": "foriginal",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 5
+            },
+            {
+                "name": "Премиум-продавец",
+                "key": "fpremium",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 0
+            },
+            {
+                "name": "Баллы за отзыв",
+                "key": "ffeedbackpoints",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 0
+            },
+            {
+                "name": "Кешбэк",
+                "key": "fcashback",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 0
+            },
+            {
+                "name": "Скидки WB Клуба",
+                "key": "fpremiumuser",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 0
+            },
+            {
+                "name": "Ресейл",
+                "key": "fc2c",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 0
+            },
+            {
+                "name": "Есть видео",
+                "key": "fvideo",
+                "type": "toggle",
+                "items": [
+                    {
+                        "id": 1,
+                        "name": "Да"
+                    }
+                ],
+                "quickOrder": 0
+            },
+            {
+                "name": "Цвет",
+                "key": "f14177449",
+                "maxselect": 20,
+                "type": "color",
+                "items": [
+                    {
+                        "id": 20214644,
+                        "name": "бежевый",
+                        "color": "eee5cf"
+                    },
+                    {
+                        "id": 12065905,
+                        "name": "белый",
+                        "color": "ffffff"
+                    },
+                    {
+                        "id": 20214449,
+                        "name": "голубой",
+                        "color": "7bbbf5"
+                    },
+                    {
+                        "id": 14185777,
+                        "name": "желтый",
+                        "color": "fdc559"
+                    },
+                    {
+                        "id": 14835931,
+                        "name": "зеленый",
+                        "color": "439354"
+                    },
+                    {
+                        "id": 20214658,
+                        "name": "коричневый",
+                        "color": "864327"
+                    },
+                    {
+                        "id": 11807341,
+                        "name": "красный",
+                        "color": "eb392f"
+                    },
+                    {
+                        "id": 20214770,
+                        "name": "оранжевый",
+                        "color": "fd8541"
+                    },
+                    {
+                        "id": 11807342,
+                        "name": "розовый",
+                        "color": "ff9bf5"
+                    },
+                    {
+                        "id": 20214430,
+                        "name": "серый",
+                        "color": "8c8c8c"
+                    },
+                    {
+                        "id": 20214646,
+                        "name": "синий",
+                        "color": "3b2dd3"
+                    },
+                    {
+                        "id": 14185662,
+                        "name": "фиолетовый",
+                        "color": "7627c9"
+                    },
+                    {
+                        "id": 13600062,
+                        "name": "черный",
+                        "color": "303030"
+                    }
+                ],
+                "quickOrder": 6,
+                "flags": 1
+            },
+            {
+                "name": "Пол",
+                "key": "f204557",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 15001349,
+                        "name": "Женский"
+                    },
+                    {
+                        "id": 15000704,
+                        "name": "Мужской"
+                    },
+                    {
+                        "id": 15001159,
+                        "name": "Мальчики"
+                    },
+                    {
+                        "id": 15000709,
+                        "name": "Девочки"
+                    }
+                ],
+                "fullKey": "ff204557",
+                "quickOrder": 10
+            },
+            {
+                "name": "Размеры обуви",
+                "key": "f1000000003",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": -1000000072,
+                        "name": "38"
+                    },
+                    {
+                        "id": -1000000074,
+                        "name": "39"
+                    },
+                    {
+                        "id": -1000000076,
+                        "name": "40"
+                    },
+                    {
+                        "id": -1000000078,
+                        "name": "41"
+                    },
+                    {
+                        "id": -1000000080,
+                        "name": "42"
+                    },
+                    {
+                        "id": -1000000082,
+                        "name": "43"
+                    },
+                    {
+                        "id": -1000000084,
+                        "name": "44"
+                    },
+                    {
+                        "id": -1000000086,
+                        "name": "45"
+                    }
+                ],
+                "fullKey": "ff1000000003",
+                "isTop": true,
+                "quickOrder": 4,
+                "flags": 1
+            },
+            {
+                "name": "Состав",
+                "key": "f14177450",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 15000496,
+                        "name": "текстиль"
+                    },
+                    {
+                        "id": 15000413,
+                        "name": "натуральная кожа"
+                    },
+                    {
+                        "id": 15000535,
+                        "name": "резина"
+                    },
+                    {
+                        "id": 15000583,
+                        "name": "экокожа"
+                    },
+                    {
+                        "id": 15000485,
+                        "name": "замша натуральная"
+                    },
+                    {
+                        "id": 15000921,
+                        "name": "искусственная кожа"
+                    },
+                    {
+                        "id": 15000570,
+                        "name": "EVA"
+                    },
+                    {
+                        "id": 15000911,
+                        "name": "шерсть"
+                    }
+                ],
+                "fullKey": "ff14177450",
+                "isTop": true,
+                "quickOrder": 9
+            },
+            {
+                "name": "Вид застежки",
+                "key": "f4",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 10124,
+                        "name": "без застежки"
+                    },
+                    {
+                        "id": 9782,
+                        "name": "завязки"
+                    },
+                    {
+                        "id": 9780,
+                        "name": "шнуровка"
+                    },
+                    {
+                        "id": 88121,
+                        "name": "фиксатор"
+                    },
+                    {
+                        "id": 127392,
+                        "name": "застежка BOA"
+                    },
+                    {
+                        "id": 9844,
+                        "name": "молния"
+                    },
+                    {
+                        "id": 9781,
+                        "name": "липучка"
+                    }
+                ],
+                "fullKey": "ff4",
+                "quickOrder": 12
+            },
+            {
+                "name": "Полнота обуви (EUR)",
+                "key": "f2029",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 66259,
+                        "name": "C (3)"
+                    },
+                    {
+                        "id": 66261,
+                        "name": "E (5)"
+                    },
+                    {
+                        "id": 11474,
+                        "name": "F (6)"
+                    },
+                    {
+                        "id": 11475,
+                        "name": "G (7)"
+                    },
+                    {
+                        "id": 11476,
+                        "name": "H (8)"
+                    }
+                ],
+                "fullKey": "ff2029",
+                "quickOrder": 13
+            },
+            {
+                "name": "Материал подкладки обуви",
+                "key": "f40",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 10211,
+                        "name": "без подкладки"
+                    },
+                    {
+                        "id": 21930,
+                        "name": "натуральная кожа"
+                    },
+                    {
+                        "id": 9984,
+                        "name": "текстиль"
+                    },
+                    {
+                        "id": 3845895,
+                        "name": "ЭВА"
+                    },
+                    {
+                        "id": 9986,
+                        "name": "искусственная кожа"
+                    },
+                    {
+                        "id": 443307,
+                        "name": "натуральная замша"
+                    },
+                    {
+                        "id": 12686,
+                        "name": "полиуретан"
+                    },
+                    {
+                        "id": 9835,
+                        "name": "натуральный мех"
+                    }
+                ],
+                "fullKey": "ff40",
+                "isTop": true,
+                "quickOrder": 0
+            },
+            {
+                "name": "Материал стельки",
+                "key": "f1023",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 10514,
+                        "name": "текстиль"
+                    },
+                    {
+                        "id": 85291,
+                        "name": "ЭВА"
+                    },
+                    {
+                        "id": 10513,
+                        "name": "натуральная кожа"
+                    },
+                    {
+                        "id": 5010456,
+                        "name": "синтетический материал"
+                    },
+                    {
+                        "id": 3906192,
+                        "name": "эко-кожа"
+                    },
+                    {
+                        "id": 3910632,
+                        "name": "резина"
+                    },
+                    {
+                        "id": 11719325,
+                        "name": "композит"
+                    },
+                    {
+                        "id": 10517,
+                        "name": "натуральный мех"
+                    }
+                ],
+                "fullKey": "ff1023",
+                "isTop": true,
+                "quickOrder": 0
+            },
+            {
+                "name": "Материал подошвы обуви",
+                "key": "f1022",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 10500,
+                        "name": "резина"
+                    },
+                    {
+                        "id": 441526,
+                        "name": "ЭВА"
+                    },
+                    {
+                        "id": 11881,
+                        "name": "ТПР"
+                    },
+                    {
+                        "id": 10510,
+                        "name": "ПВХ"
+                    },
+                    {
+                        "id": 10508,
+                        "name": "полиуретан"
+                    },
+                    {
+                        "id": 413817,
+                        "name": "ТЭП"
+                    },
+                    {
+                        "id": 11483,
+                        "name": "ТПУ"
+                    },
+                    {
+                        "id": 140498,
+                        "name": "искусственная кожа"
+                    }
+                ],
+                "fullKey": "ff1022",
+                "isTop": true,
+                "quickOrder": 14
+            },
+            {
+                "name": "Тип покрытия",
+                "key": "f84590",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 166491,
+                        "name": "асфальт"
+                    },
+                    {
+                        "id": 713705939,
+                        "name": "универсальный"
+                    },
+                    {
+                        "id": 90707,
+                        "name": "зал"
+                    },
+                    {
+                        "id": 90706,
+                        "name": "твердый грунт"
+                    },
+                    {
+                        "id": 166492,
+                        "name": "пересеченная местность"
+                    },
+                    {
+                        "id": 90708,
+                        "name": "мягкий грунт"
+                    },
+                    {
+                        "id": 90705,
+                        "name": "искусственный газон"
+                    },
+                    {
+                        "id": 166493,
+                        "name": "паркет"
+                    }
+                ],
+                "fullKey": "ff84590",
+                "isTop": true,
+                "quickOrder": 15
+            },
+            {
+                "name": "Особенности обуви",
+                "key": "f15003203",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 2577055664,
+                        "name": "гибкая подошва"
+                    },
+                    {
+                        "id": 2577057792,
+                        "name": "нескользящая подошва"
+                    },
+                    {
+                        "id": 2577057997,
+                        "name": "облегченная подошва"
+                    },
+                    {
+                        "id": 2577062926,
+                        "name": "стелька съемная"
+                    },
+                    {
+                        "id": 2577062254,
+                        "name": "стелька анатомическая"
+                    },
+                    {
+                        "id": 2577058570,
+                        "name": "перфорация"
+                    },
+                    {
+                        "id": 2577064296,
+                        "name": "укрепленная пятка"
+                    },
+                    {
+                        "id": 2605666254,
+                        "name": "сетка"
+                    }
+                ],
+                "fullKey": "ff15003203",
+                "isTop": true,
+                "quickOrder": 0
+            },
+            {
+                "name": "Перепад с пятки на носок",
+                "key": "f165350",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 1622054188,
+                        "name": "до 3,9 мм"
+                    },
+                    {
+                        "id": 1053879127,
+                        "name": "от 4 до 9 мм"
+                    },
+                    {
+                        "id": 1622054823,
+                        "name": "от 9,1 мм"
+                    }
+                ],
+                "fullKey": "ff165350",
+                "quickOrder": 16
+            },
+            {
+                "name": "Сезон",
+                "key": "f1000000889",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": -1000025878,
+                        "name": "лето"
+                    },
+                    {
+                        "id": -1000025876,
+                        "name": "круглогодичный"
+                    },
+                    {
+                        "id": -1000025879,
+                        "name": "демисезон"
+                    },
+                    {
+                        "id": -1000025877,
+                        "name": "зима"
+                    }
+                ],
+                "fullKey": "ff1000000889",
+                "quickOrder": 21,
+                "flags": 1
+            },
+            {
+                "name": "Страна производства",
+                "key": "f14177451",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": 15000203,
+                        "name": "Россия"
+                    },
+                    {
+                        "id": 15000223,
+                        "name": "Вьетнам"
+                    },
+                    {
+                        "id": 15000170,
+                        "name": "Китай"
+                    },
+                    {
+                        "id": 15000096,
+                        "name": "Германия"
+                    }
+                ],
+                "fullKey": "ff14177451",
+                "quickOrder": 11
+            },
+            {
+                "name": "Продавец",
+                "key": "fsupplier",
+                "maxselect": 20,
+                "items": [
+                    {
+                        "id": -100,
+                        "name": "Wildberries"
+                    },
+                    {
+                        "id": 8475,
+                        "name": "KARI"
+                    },
+                    {
+                        "id": 49080,
+                        "name": "X-plode, Shuzzi"
+                    },
+                    {
+                        "id": 276,
+                        "name": "ООО Спортмастер"
+                    },
+                    {
+                        "id": 5359,
+                        "name": "ТВОЕ"
+                    },
+                    {
+                        "id": 42582,
+                        "name": "РПТ АО"
+                    },
+                    {
+                        "id": 29412,
+                        "name": "Интершуз"
+                    },
+                    {
+                        "id": 27600,
+                        "name": "MUNZ GROUP"
+                    }
+                ],
+                "fullKey": "ffsupplier",
+                "isTop": true,
+                "quickOrder": 0
+            }
+        ],
+        "total": 3555
+    }
+}

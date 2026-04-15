@@ -5,7 +5,6 @@ from uuid import UUID
 from app.core.config import avatars_path
 from PIL import Image
 
-
 if TYPE_CHECKING:
     from pathlib import Path
 
