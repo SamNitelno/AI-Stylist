@@ -15,6 +15,9 @@ default:
     paths:
       - "$LOG_FILE_NAME"
 
+# ---------------------------------------------------------------------------
+# Stage: build — сборка и push Docker-образов всех микросервисов
+# ---------------------------------------------------------------------------
 build_job:
   stage: build
   image: docker:24-cli
@@ -22,16 +25,31 @@ build_job:
     - docker:24-dind
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
+    IMAGE_TAG: $CI_COMMIT_SHORT_SHA
   before_script:
-    - docker compose version
     - until docker info >/dev/null 2>&1; do sleep 1; done
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
     - echo "Building Started"
-    - echo "docker compose build..." >> "$LOG_FILE_NAME"
+
+    # Собираем все сервисы через docker compose
     - docker compose -f docker-compose.yaml build
-    - echo "Building Completed"
     - echo "compose build OK" >> "$LOG_FILE_NAME"
 
+    # Пушим каждый образ в GitLab Container Registry
+    - docker push "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/social-service:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA"
+    - echo "push OK" >> "$LOG_FILE_NAME"
+
+    - echo "Building Completed"
+
+# ---------------------------------------------------------------------------
+# Stage: lints
+# ---------------------------------------------------------------------------
 lints_job:
   stage: lints
   script:
@@ -39,6 +57,9 @@ lints_job:
     - echo "Lints in progress..." >> "$LOG_FILE_NAME"
     - echo "Lints Completed"
 
+# ---------------------------------------------------------------------------
+# Stage: tests
+# ---------------------------------------------------------------------------
 unit_tests:
   stage: tests
   script:
@@ -53,6 +74,9 @@ e2e_tests:
     - echo "E2E tests in progress..." >> "$LOG_FILE_NAME"
     - echo "E2E tests Completed"
 
+# ---------------------------------------------------------------------------
+# Stage: deploy
+# ---------------------------------------------------------------------------
 deploy:
   stage: deploy
   script:

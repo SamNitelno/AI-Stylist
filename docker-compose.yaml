@@ -15,9 +15,10 @@ services:
 
   user-service:
     build: ./backend/services/user_service
+    image: ${CI_REGISTRY_IMAGE:-ai-stylist}/user-service:${IMAGE_TAG:-latest}
     ports:
       - 8000:8000
-    volumes: 
+    volumes:
       - ./backend/services/user_service/src:/app/src
     environment:
       DATABASE_URL: postgresql+asyncpg://admin:password@user-db:5432/user
@@ -27,6 +28,7 @@ services:
 
   wardrobe-service:
     build: ./backend/services/wardrobe_service
+    image: ${CI_REGISTRY_IMAGE:-ai-stylist}/wardrobe-service:${IMAGE_TAG:-latest}
     ports:
       - 8001:8000
     volumes:
@@ -34,6 +36,7 @@ services:
 
   try-on-service:
     build: ./backend/services/try_on_service
+    image: ${CI_REGISTRY_IMAGE:-ai-stylist}/try-on-service:${IMAGE_TAG:-latest}
     ports:
       - 8002:8000
     volumes:
@@ -41,6 +44,7 @@ services:
 
   social-service:
     build: ./backend/services/social_service
+    image: ${CI_REGISTRY_IMAGE:-ai-stylist}/social-service:${IMAGE_TAG:-latest}
     ports:
       - 8003:8000
     volumes:
@@ -48,13 +52,15 @@ services:
 
   generation-service:
     build: ./backend/services/generation_service
+    image: ${CI_REGISTRY_IMAGE:-ai-stylist}/generation-service:${IMAGE_TAG:-latest}
     ports:
       - 8004:8000
     volumes:
       - ./backend/services/generation_service/src:/app/src
-    
+
   catalog-service:
     build: ./backend/services/catalog_service
+    image: ${CI_REGISTRY_IMAGE:-ai-stylist}/catalog-service:${IMAGE_TAG:-latest}
     ports:
       - 8005:8000
     volumes:
