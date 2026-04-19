@@ -17,10 +17,20 @@ default:
 
 build_job:
   stage: build
+  image: docker:24-cli
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker compose version
+    - until docker info >/dev/null 2>&1; do sleep 1; done
   script:
     - echo "Building Started"
-    - echo "Building..." >> "$LOG_FILE_NAME"
+    - echo "docker compose build..." >> "$LOG_FILE_NAME"
+    - docker compose -f docker-compose.yaml build
     - echo "Building Completed"
+    - echo "compose build OK" >> "$LOG_FILE_NAME"
 
 lints_job:
   stage: lints
