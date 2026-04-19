@@ -20,6 +20,8 @@ default:
 # ---------------------------------------------------------------------------
 build_job:
   stage: build
+  tags:
+    - privileged
   image: docker:24-cli
   services:
     - docker:24-dind
