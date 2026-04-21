@@ -31,6 +31,15 @@ services:
     volumes:
       - ./backend/services/try_on_service/app:/app/app
 
+  try-on-db:
+    image: postgres:latest
+    ports:
+      - 5434:5432
+    environment:
+      - POSTGRES_DB=try_on
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+
   social-service:
     build: ./backend/services/social_service
     ports:

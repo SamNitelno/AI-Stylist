@@ -1,9 +1,10 @@
 import os
-import uuid
 from pathlib import Path
 from typing import Annotated
+from uuid import UUID
 
-from app.core.db import User, get_user_db
+from app.core.db import async_session_maker, get_user_db
+from app.models.models import Customer, User
 from app.services.email.email import EmailSender
 from app.services.email.templates import RestoreTemplate, VerifyTemplate
 from dotenv import load_dotenv
@@ -29,15 +30,22 @@ with open(current_dir / "public.pem", encoding="utf-8") as key:
     PUBLIC_KEY = key.read()
 
 
-class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
+class UserManager(UUIDIDMixin, BaseUserManager[User, UUID]):
     reset_password_token_secret = RESET_PASSWORD_SECRET
     verification_token_secret = VERIFICATION_SECRET
     sender = EmailSender()
+
+    @staticmethod
+    async def create_customer(user_id: UUID):
+        async with async_session_maker() as db:
+            db.add(Customer(id=user_id))
+            await db.commit()
 
     async def on_after_register(
         self, user: User, request: Request | None = None
     ):
         await self.request_verify(user)
+        await self.create_customer(user.id)
 
         print(f"User {user.id} has registered.")
 
@@ -91,6 +99,6 @@ auth_backend = AuthenticationBackend(
     get_strategy=get_jwt_strategy,
 )
 
-fastapi_users = FastAPIUsers[User, uuid.UUID](get_user_manager, [auth_backend])
+fastapi_users = FastAPIUsers[User, UUID](get_user_manager, [auth_backend])
 
 current_active_user = fastapi_users.current_user(active=True)
