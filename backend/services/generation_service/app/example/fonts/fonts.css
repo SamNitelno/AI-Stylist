@@ -1,0 +1,7 @@
+@font-face {
+    font-display: swap;
+    font-family: 'Merriweather-Variable';
+    src:
+        local('Merriweather-Variable'),
+        url('./Merriweather-Variable.ttf') format('truetype-variations')
+}

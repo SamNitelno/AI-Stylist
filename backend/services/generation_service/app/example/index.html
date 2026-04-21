@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stylist - Примерка одежды</title>
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./fonts/fonts.css">
+</head>
+
+<body class="page">
+    <header>
+        <h1>AI Stylist</h1>
+    </header>
+    <main class="main">
+        <section class="generation-section">
+            <h2>Тест генерации</h2>
+            <div class="input-images">
+                <div class="img-container">
+                    <p class="img-description">Первое изображение</p>
+                    <img alt="Первое изображение" class="img" id="img1"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl20Tuf0ZhpbNa24X1Kaw3NgZ1Rhy2bdbkGw&s"></img>
+                </div>
+                <div class="img-container">
+                    <p class="img-description">Второе изображение</p>
+                    <img alt="Второе изображение" class="img" id="img2"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl20Tuf0ZhpbNa24X1Kaw3NgZ1Rhy2bdbkGw&s"></img>
+                </div>
+            </div>
+            <form id="form" class="form">
+                <label for="prompt">Промпт:</label>
+                <textarea id="prompt" class="prompt" name="prompt" rows="4"
+                    required>Надень на человека на первой фотографии одежду со второй фотографии</textarea>
+                <label for="url1">Ссылка на первое изображение:</label>
+                <input id="url1"></input>
+                <label for="url2">Ссылка на второе изображение:</label>
+                <input id="url2"></input>
+                <button type="submit">Примерить</button>
+            </form>
+
+            <div id="result-container" class="result-container">
+                <h3>Результат генерации:</h3>
+                <div class="generated-image-wrapper">
+                    <img id="generated-image" class="generated-image" alt="Сгенерированное изображение">
+                    <div id="loading-spinner" class="spinner" style="display: none;"></div>
+                </div>
+                <div id="status-message" class="status-message"></div>
+                <div id="error-message" class="error-message"></div>
+            </div>
+        </section>
+    </main>
+    <script src="./scripts/script.js"></script>
+</body>

@@ -13,7 +13,7 @@ services:
     ports:
       - 8000:8000
     volumes: 
-      - ./backend/services/user_service/src:/app/src
+      - ./backend/services/user_service/app:/app/app
     depends_on:
       - user-db
 
@@ -22,32 +22,41 @@ services:
     ports:
       - 8001:8000
     volumes:
-      - ./backend/services/wardrobe_service/src:/app/src
+      - ./backend/services/wardrobe_service/app:/app/app
 
   try-on-service:
     build: ./backend/services/try_on_service
     ports:
       - 8002:8000
     volumes:
-      - ./backend/services/try_on_service/src:/app/src
+      - ./backend/services/try_on_service/app:/app/app
 
   social-service:
     build: ./backend/services/social_service
     ports:
       - 8003:8000
     volumes:
-      - ./backend/services/social_service/src:/app/src
+      - ./backend/services/social_service/app:/app/app
 
   generation-service:
     build: ./backend/services/generation_service
     ports:
       - 8004:8000
     volumes:
-      - ./backend/services/generation_service/src:/app/src
+      - ./backend/services/generation_service/app:/app/app
     
   catalog-service:
     build: ./backend/services/catalog_service
     ports:
       - 8005:8000
     volumes:
-      - ./backend/services/catalog_service/src:/app/src
+      - ./backend/services/catalog_service/app:/app/app
+
+  catalog-db:
+    image: postgres:latest
+    ports:
+      - 5433:5432
+    environment:
+      - POSTGRES_DB=catalog
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
