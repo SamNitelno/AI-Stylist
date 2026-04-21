@@ -15,9 +15,6 @@ GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
 GOOGLE_AUTH_SECRET = os.getenv("GOOGLE_AUTH_SECRET")
 
 
-app = FastAPI()
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await create_db_and_tables()
