@@ -1,0 +1,65 @@
+# Переменные окружения
+
+Все переменные являются обязательными
+
+## Ссылки 
+
+### DATABASE_URL
+
+Ссылка на базу данных в формате postgresql+asyncpg://\<username\>:\<password\>@\<database_container_name\>:\<port\>/\<database_name\>
+
+Пример:  
+postgresql+asyncpg://admin:password@user-db:5432/user
+
+### FRONTEND_URL
+
+Базовый URL фронтенд приложения  
+http://localhost:3000
+
+## Почта
+
+### EMAIL_HOSTNAME
+
+URL почтового сервера
+
+Пример:  
+smtp.gmail.com
+
+### EMAIL_USERNAME
+
+Почтовый адрес, с которого отправляются письма
+
+Пример:  
+example@mail.ru
+
+### EMAIL_PASSWORD
+
+Пароль от почты
+
+## Авторизация гугл
+
+GOOGLE_CLIENT_ID  
+ID гугл клиента, постоянный и не изменяется
+
+GOOGLE_CLIENT_SECRET  
+Секрет от гугл клиента, постоянный и не изменяется
+
+GOOGLE_AUTH_SECRET  
+Нужен для подписи состояния авторизации  
+Чтобы сгенерировать секрет необходимо ввести в консоли:
+
+python -c "import secrets;print(secrets.token_urlsafe(32))"
+`cmd`.
+
+# Секреты
+
+Генерируются командой:
+
+python -c "import secrets;print(secrets.token_urlsafe(32))"
+`cmd`.
+
+RESET_PASSWORD_SECRET  
+Секрет для сброса пароля
+
+VERIFICATION_SECRET  
+Секрет для верификации
