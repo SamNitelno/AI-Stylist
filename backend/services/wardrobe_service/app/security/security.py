@@ -1,16 +1,17 @@
-from os import getenv
+from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
 import jwt
-from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-load_dotenv()
-PUBLIC_KEY = getenv("PUBLIC_KEY")
-
 security = HTTPBearer()
+
+current_dir = Path(__file__).parent
+
+with open(current_dir / "public.pem") as key:
+    PUBLIC_KEY = key.read()
 
 
 async def decode_jwt_token(token: str):
