@@ -2,64 +2,77 @@
 
 Все переменные являются обязательными
 
-## Ссылки 
+Секреты, если это написано генерируются командой (cmd):
+```cmd
+python -c "import secrets;print(secrets.token_urlsafe(32))"
+```
 
-### DATABASE_URL
 
-Ссылка на базу данных в формате postgresql+asyncpg://\<username\>:\<password\>@\<database_container_name\>:\<port\>/\<database_name\>
+## Ссылки  
 
-Пример:  
-postgresql+asyncpg://admin:password@user-db:5432/user
+**DATABASE_URL**
 
-### FRONTEND_URL
+Ссылка на базу данных в формате:  
+postgresqz+asyncpg:\//<username\>:\<password\>@\<database_container_name\>:\<port\>/\<database_name\>
+
+**Пример:**  
+postgresql+asyncpg:\//admin:password@user-db:5432/user
+
+**FRONTEND_URL**
 
 Базовый URL фронтенд приложения  
 http://localhost:3000
 
 ## Почта
 
-### EMAIL_HOSTNAME
-
+**EMAIL_HOSTNAME**  
 URL почтового сервера
 
-Пример:  
+**Пример:**  
 smtp.gmail.com
 
-### EMAIL_USERNAME
-
+**EMAIL_USERNAME**  
 Почтовый адрес, с которого отправляются письма
 
-Пример:  
+**Пример:**  
 example@mail.ru
 
-### EMAIL_PASSWORD
-
+**EMAIL_PASSWORD**  
 Пароль от почты
 
 ## Авторизация гугл
 
-GOOGLE_CLIENT_ID  
+**GOOGLE_CLIENT_ID**  
 ID гугл клиента, постоянный и не изменяется
 
-GOOGLE_CLIENT_SECRET  
+**GOOGLE_CLIENT_SECRET**  
 Секрет от гугл клиента, постоянный и не изменяется
 
-GOOGLE_AUTH_SECRET  
-Нужен для подписи состояния авторизации  
-Чтобы сгенерировать секрет необходимо ввести в консоли:
+**GOOGLE_AUTH_SECRET**  
+Нужен для подписи состояния авторизации, генерируется командой выше
 
-python -c "import secrets;print(secrets.token_urlsafe(32))"
-`cmd`.
+# Секреты и ключи приложения
 
-# Секреты
+**Секреты:**  
+Генерируются командой выше
 
-Генерируются командой:
-
-python -c "import secrets;print(secrets.token_urlsafe(32))"
-`cmd`.
-
-RESET_PASSWORD_SECRET  
+- **RESET_PASSWORD_SECRET**  
 Секрет для сброса пароля
 
-VERIFICATION_SECRET  
+- **VERIFICATION_SECRET**  
 Секрет для верификации
+
+**Приватный и публичный ключи для JWT**:   
+Файлы private.pem и public.pem в формате .pem, помещаются в папку /services/user
+
+**Генерируются командой (bash)**  
+Для приватного ключа:
+```bash
+openssl genrsa -out private.pem 2048
+```
+Публичный ключ из приватного: 
+```bash 
+openssl rsa -in private.pem -pubout -out public.pem
+```
+
+
