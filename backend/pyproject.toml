@@ -32,6 +32,7 @@ ignore = [
     "E501",  # line too long
     "RUF001",
     "RUF002",
+    "RUF003",
     "RUF012",
     "RUF006"
 ]
