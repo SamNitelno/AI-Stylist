@@ -1,4 +1,4 @@
-import enum
+import uuid
 
 from fastapi_users_db_sqlalchemy import (
     SQLAlchemyBaseOAuthAccountTableUUID,
@@ -7,18 +7,13 @@ from fastapi_users_db_sqlalchemy import (
 from sqlalchemy import (
     ARRAY,
     VARCHAR,
-    Enum,
+    Boolean,
     ForeignKey,
     Integer,
     String,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
-
-
-class Gender(enum.Enum):
-    MALE = "Мужской"
-    FEMALE = "Женский"
 
 
 class Base(DeclarativeBase):
@@ -56,14 +51,14 @@ class Customer(User):
 
     __tablename__ = "customer"
 
-    id: Mapped[int] = mapped_column(
+    id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("user.id"), primary_key=True, index=True
     )
     avatar_url: Mapped[str] = mapped_column(String, nullable=True)
-    gender: Mapped[enum.Enum] = mapped_column(Enum(Gender))
-    age: Mapped[int] = mapped_column(Integer)
+    gender: Mapped[Boolean] = mapped_column(bool, nullable=True)
+    age: Mapped[int] = mapped_column(Integer, nullable=True)
     foot_size: Mapped[int] = mapped_column(Integer, nullable=True)
-    clothing_table: Mapped[int] = mapped_column(Integer, nullable=True)
+    clothing_size: Mapped[int] = mapped_column(Integer, nullable=True)
     hair_color: Mapped[str] = mapped_column(VARCHAR(30), nullable=True)
     style_preferencse: Mapped[list[str]] = mapped_column(
         ARRAY(VARCHAR(30)), nullable=True
@@ -82,7 +77,7 @@ class Admin(User):
 
     __tablename__ = "admin"
 
-    id: Mapped[int] = mapped_column(
+    id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("user.id"), primary_key=True, index=True
     )
     granted_access: Mapped[dict] = mapped_column(JSONB)
@@ -175,52 +170,6 @@ class Admin(User):
 #         on_delete="CASCADE",
 #         primary_key=True,
 #     )
-
-
-# class Generation(Base):
-#     __tablename__ = "generations"
-
-#     generation_id: Mapped[uuid.UUID] = mapped_column(
-#         "id",
-#         UUID,
-#         primary_key=True,
-#         index=True,
-#     )
-#     customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("customers.id"))
-#     result_image_url: Mapped[str] = mapped_column(String, nullable=True)
-#     items: Mapped[json] = mapped_column(JSONB)
-#     user_image_id: Mapped[uuid.UUID] = mapped_column(
-#         ForeignKey("user_photos.id")
-#     )
-#     model_id: Mapped[int] = mapped_column(ForeignKey("generation_models.id"))
-#     processing_item: Mapped[int] = mapped_column(Integer, nullable=True)
-#     created_at: Mapped[datetime] = mapped_column(DateTime)
-
-#     # TODO Додумать как отображать
-
-#     def __str__(self):
-#         return f"{self.__class__.name}: {self.age}"
-
-
-# # TODO Дополнить __str__
-
-
-# class GenerationModel(Base):
-#     __tablename__ = "generation_models"
-
-#     generation_model_id: Mapped[int] = mapped_column(
-#         "id",
-#         Integer,
-#         primary_key=True,
-#         index=True,
-#     )
-#     name: Mapped[str] = mapped_column(VARCHAR(30))
-#     version: Mapped[float] = mapped_column(Float, nullable=True)
-#     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-#     meta_data: Mapped[json] = mapped_column(JSONB, nullable=True)
-
-
-# # TODO Дополнить __str__
 
 
 # class UserPhoto(Base):

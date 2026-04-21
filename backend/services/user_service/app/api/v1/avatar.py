@@ -2,21 +2,19 @@ from typing import Annotated
 from uuid import UUID
 
 from app.core.db import User
-from app.schemas.customer import AvatarCreate, AvatarDelete
+from app.schemas.avatar import AvatarCreate, AvatarDelete
 from app.services.storage import ImageStorage, LocalImageStorage
 from app.services.user.user import current_active_user
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from PIL import Image
 
-customer_router = APIRouter()
-
-
+avatar_router = APIRouter()
 storage: ImageStorage = LocalImageStorage()
 
 
 # TODO Сделать асинхронным
-@customer_router.post("/avatars", status_code=201)
+@avatar_router.post("/avatar", status_code=201)
 async def upload_avatar(
     upload: UploadFile, user: Annotated[User, Depends(current_active_user)]
 ) -> AvatarCreate:
@@ -36,7 +34,7 @@ async def upload_avatar(
 
 
 # # TODO Заменить на раздачу Nginx
-@customer_router.get("/avatars/{customer_id}.jpg", status_code=200)
+@avatar_router.get("/avatar/{customer_id}.jpg", status_code=200)
 async def get_avatar(customer_id: UUID) -> FileResponse:
     """Возвращает аватар пользователя по его ID
     Если аватар не загружен, вернет аватар по умолчанию"""
@@ -51,7 +49,7 @@ async def get_avatar(customer_id: UUID) -> FileResponse:
     )
 
 
-@customer_router.delete("/avatars")
+@avatar_router.delete("/avatar")
 async def delete_avatar(
     user: Annotated[User, Depends(current_active_user)],
 ) -> AvatarDelete:

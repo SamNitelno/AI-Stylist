@@ -5,8 +5,6 @@ from fastapi import FastAPI
 from app.api.v1.parse import parse_router
 from app.core.db import create_db_and_tables
 
-app = FastAPI()
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
