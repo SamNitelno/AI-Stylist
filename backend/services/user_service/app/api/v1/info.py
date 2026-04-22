@@ -20,7 +20,7 @@ async def put_info(
     user: Annotated[User, Depends(current_active_user)],
     db: Annotated[AsyncSession, Depends(get_async_session)],
 ):
-    await save_info(user.id, info.model_dump(), db)
+    await save_info(user, info.model_dump(), db)
 
     return {"detail": "SUCCESS"}
 
@@ -35,7 +35,7 @@ async def patch_info(
         k: v for k, v in info.model_dump().items() if v is not None
     }
 
-    await save_info(user.id, updated_info, db)
+    await save_info(user, updated_info, db)
 
     return {"detail": "SUCCESS"}
 
@@ -45,7 +45,7 @@ async def get_info(
     user: Annotated[User, Depends(current_active_user)],
     db: Annotated[AsyncSession, Depends(get_async_session)],
 ):
-    customer = await get_customer_completed(user.id, db)
+    customer = await get_customer_completed(user, db)
 
     return Info(
         gender=customer.gender,
