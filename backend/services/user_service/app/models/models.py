@@ -1,4 +1,5 @@
 import uuid
+from typing import Optional
 
 from fastapi_users_db_sqlalchemy import (
     SQLAlchemyBaseOAuthAccountTableUUID,
@@ -25,80 +26,76 @@ class OAuthAccount(SQLAlchemyBaseOAuthAccountTableUUID, Base):
 
 
 class User(SQLAlchemyBaseUserTableUUID, Base):
-    """
-    Базовый класс пользователя, наследуется от таблицы пользователя
-    из fastapi_users"""
+    """Базовый пользователь для аутентификации"""
 
     __tablename__ = "user"
 
     oauth_accounts: Mapped[list[OAuthAccount]] = relationship(
         "OAuthAccount", lazy="joined"
     )
-    type: Mapped[str] = mapped_column()
+    role: Mapped[str] = mapped_column(String, default="customer")
 
-    __mapper_args__ = {
-        "polymorphic_on": "type",
-        "polymorphic_identity": "user",
-    }
+    customer_profile: Mapped[Optional["Customer"]] = relationship(
+        back_populates="user", uselist=False
+    )
+    admin_profile: Mapped[Optional["Admin"]] = relationship(
+        back_populates="user", uselist=False
+    )
 
-    def __str__(self):
-        return f"{self.__class__.__bases__[0].__name__}: {self.username}"
+    @property
+    def is_customer(self) -> bool:
+        return self.role == "customer"
+
+    @property
+    def is_admin(self) -> bool:
+        return self.role == "admin"
 
 
-class Customer(User):
-    """
-    Класс клиента сервиса, наследуется от таблица пользователей"""
+class Customer(Base):
+    """Профиль клиента"""
 
     __tablename__ = "customer"
 
-    id: Mapped[uuid.UUID] = mapped_column(
+    user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("user.id"), primary_key=True, index=True
     )
     avatar_url: Mapped[str] = mapped_column(String, nullable=True)
-    gender: Mapped[Boolean] = mapped_column(bool, nullable=True)
+    gender: Mapped[bool] = mapped_column(Boolean, nullable=True)
     age: Mapped[int] = mapped_column(Integer, nullable=True)
     foot_size: Mapped[int] = mapped_column(Integer, nullable=True)
     clothing_size: Mapped[int] = mapped_column(Integer, nullable=True)
     hair_color: Mapped[str] = mapped_column(VARCHAR(30), nullable=True)
-    style_preferencse: Mapped[list[str]] = mapped_column(
+    style_preferences: Mapped[list[str]] = mapped_column(
         ARRAY(VARCHAR(30)), nullable=True
     )
-    body_params: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
-    __mapper_args__ = {"polymorphic_identity": "customer"}
+    # Связь с пользователем
+    user: Mapped["User"] = relationship(back_populates="customer_profile")
 
-    def __str__(self):
-        return f"{self.__class__.name}: {self.username}"
+    @property
+    def is_completed(self) -> bool:
+        return all(
+            [
+                self.gender is not None,
+                self.age is not None,
+                self.foot_size is not None,
+                self.clothing_size is not None,
+            ]
+        )
 
 
-class Admin(User):
-    """
-    Класс админа сервиса, наследуется от таблица пользователей"""
+class Admin(Base):
+    """Профиль администратора"""
 
     __tablename__ = "admin"
 
-    id: Mapped[uuid.UUID] = mapped_column(
+    user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("user.id"), primary_key=True, index=True
     )
-    granted_access: Mapped[dict] = mapped_column(JSONB)
+    granted_access: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
-    __mapper_args__ = {"polymorphic_identity": "admin"}
+    user: Mapped["User"] = relationship(back_populates="admin_profile")
 
-    def __str__(self):
-        return f"{self.__class__.name}: {self.username}"
-
-
-# class GenderCaregory(enum.Enum):
-#     MALE = "Мужской"
-#     FEMALE = "Женский"
-#     UNISEX = "Унисекс"
-
-
-# class BodyPart(enum.Enum):
-#     HEAD = "Голова"
-#     TOP = "Вверх"
-#     BOTTOM = "Низ"
-#     SHOES = "Обувь"
 
 # class FeedbackComment(Base):
 #     __tablename__ = "feedback_comments"

@@ -2,6 +2,7 @@ import os
 from contextlib import asynccontextmanager
 
 from app.api.v1.avatar import avatar_router
+from app.api.v1.info import info_router
 from app.core.db import create_db_and_tables
 from app.schemas.user import UserCreate, UserRead, UserUpdate
 from app.services.user.user import auth_backend, fastapi_users
@@ -62,5 +63,12 @@ app.include_router(
     tags=["auth"],
 )
 app.include_router(
-    avatar_router, prefix="/api/v1/customers", tags=["customers"]
+    avatar_router,
+    prefix="/api/v1/customers",
+    tags=["customers"],
+)
+app.include_router(
+    info_router,
+    prefix="/api/v1/customers",
+    tags=["customers"],
 )
