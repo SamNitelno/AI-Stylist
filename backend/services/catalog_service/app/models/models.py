@@ -25,6 +25,8 @@ class BodyPart(enum.Enum):
     TOP = "Вверх"
     BOTTOM = "Низ"
     SHOES = "Обувь"
+    ACCESSORY = "Аксессуар"
+    OTHER = "Другое"
 
 
 class Base(DeclarativeBase):

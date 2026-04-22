@@ -1,3 +1,4 @@
+from enum import Enum
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -13,13 +14,20 @@ def validate_url(value: str) -> str:
 URL = Annotated[str, AfterValidator(validate_url)]
 
 
+class BodyPart(Enum):
+    HEAD = "Голова"
+    TOP = "Вверх"
+    BOTTOM = "Низ"
+    SHOES = "Обувь"
+    ACCESSORY = "Аксессуар"
+    OTHER = "Другое"
+
+
 class TryOnItem(BaseModel):
     id: UUID
     url: URL
     type: Literal["user", "external"]
-    body_part: Literal[
-        "top", "bottom", "headwear", "footwear", "accessory", "other"
-    ]
+    body_part: BodyPart
 
 
 class TryOnRequest(BaseModel):

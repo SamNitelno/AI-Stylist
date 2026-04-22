@@ -34,7 +34,7 @@ async def upload_avatar(
 
 
 # # TODO Заменить на раздачу Nginx
-@avatar_router.get("/avatar/{customer_id}.jpg", status_code=200)
+@avatar_router.get("/avatar/{customer_id}", status_code=200)
 async def get_avatar(customer_id: UUID) -> FileResponse:
     """Возвращает аватар пользователя по его ID
     Если аватар не загружен, вернет аватар по умолчанию"""

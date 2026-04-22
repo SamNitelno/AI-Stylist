@@ -38,7 +38,7 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, UUID]):
     @staticmethod
     async def create_customer(user_id: UUID):
         async with async_session_maker() as db:
-            db.add(Customer(id=user_id))
+            db.add(Customer(user_id=user_id))
             await db.commit()
 
     async def on_after_register(
