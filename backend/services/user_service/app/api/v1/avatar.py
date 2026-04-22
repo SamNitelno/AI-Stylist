@@ -23,6 +23,9 @@ async def upload_avatar(
     if upload.content_type not in ["image/jpeg", "image/png", "image/webp"]:
         raise HTTPException(status_code=400, detail="INVALID_IMAGE_FORMAT")
 
+    if upload.size / (1024 * 1024) > 1:
+        raise HTTPException(status_code=413, detail="IMAGE_LARGER_THAN_1MB")
+
     image: Image.Image = Image.open(upload.file)
 
     if image.mode in ("P", "RGBA", "LA", "PA"):
