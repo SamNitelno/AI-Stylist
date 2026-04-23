@@ -17,7 +17,7 @@ with open(current_dir / "public.pem") as key:
 
 async def decode_jwt_token(token: str):
     try:
-        payload = jwt.decode(token, PUBLIC_KEY, algorithms=["RS256"])
+        payload = jwt.decode(token, PUBLIC_KEY, algorithms=["ES256"])
         return payload
     except jwt.PyJWTError:
         return None

@@ -26,7 +26,7 @@ async def upload_avatar(
     if upload.size / (1024 * 1024) > 1:
         raise HTTPException(status_code=413, detail="IMAGE_LARGER_THAN_1MB")
 
-    image: Image.Image = Image.open(upload.file)
+    image = Image.open(upload.file)
 
     if image.mode in ("P", "RGBA", "LA", "PA"):
         image = image.convert("RGB")

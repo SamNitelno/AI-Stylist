@@ -1,3 +1,10 @@
+from sqlalchemy.orm import DeclarativeBase
+
+
+class Base(DeclarativeBase):
+    pass
+
+
 # class Outfit(Base):
 #     __tablename__ = "outfits"
 
