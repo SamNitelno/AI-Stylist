@@ -13,21 +13,22 @@ class Settings(BaseSettings):
 
     @property
     def DATABASE_URL(self) -> str:
-        self.DB_PASSWORD = quote_plus(self.DB_PASSWORD)
+        safe_password = quote_plus(self.DB_PASSWORD)
 
         return (
-            f"postgresql+asyncpg://{self.DB_USER}/{self.DB_PASSWORD}@"
+            f"postgresql+asyncpg://{self.DB_USER}:{safe_password}@"
             f"{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
         )
 
     # Yandex Object Storage (S3 совместимый)
+    REGION_NAME: str = "ru-central1"
     YANDEX_S3_ENDPOINT: str = "https://storage.yandexcloud.net"
+    YANDEX_S3_BUCKET: str = "my-media-bucket"
     YANDEX_S3_ACCESS_KEY: str = ""
     YANDEX_S3_SECRET_KEY: str = ""
-    YANDEX_S3_BUCKET: str = "my-media-bucket"
 
-    # CDN / Public URL
-    CDN_BASE_URL: str = "https://cdn.example.com"
+    # TODO заменить на CDN / Public URL, пока что дублирует YANDEX_S3_ENDPOINT
+    CDN_BASE_URL: str = "https://storage.yandexcloud.net"
 
     # App
     APP_ENV: str = "development"

@@ -13,11 +13,7 @@ class EntityType(str, Enum):
 # --- Схема загрузки медиа ---
 class MediaUploadResponse(BaseModel):
     id: int
-    s3_key: str
     url: str
-    entity_type: EntityType
-    entity_id: int
-    is_primary: bool
 
 
 # --- Схема ответа ---

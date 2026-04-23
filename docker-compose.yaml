@@ -69,3 +69,19 @@ services:
       - POSTGRES_DB=catalog
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=password
+
+  media-service:
+    build: ./backend/services/media
+    ports:
+      - 8006:8000
+    volumes:
+      - ./backend/services/media/app:/app/app
+
+  media-db:
+    image: postgres:latest
+    ports:
+      - 5435:5432
+    environment:
+      - POSTGRES_DB=media
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
