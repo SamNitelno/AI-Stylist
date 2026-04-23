@@ -88,7 +88,7 @@ def get_jwt_strategy() -> JWTStrategy[models.UP, models.ID]:
     return JWTStrategy(
         secret=PRIVATE_KEY,
         lifetime_seconds=3600,
-        algorithm="RS256",
+        algorithm="ES256",
         public_key=PUBLIC_KEY,
     )
 
