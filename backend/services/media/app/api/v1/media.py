@@ -16,7 +16,7 @@ media_router = APIRouter()
 
 
 # TODO когда будет API Gateway необходимо добавить проверку принадлежности
-@media_router.post("/upload/{entity_type}/{entity_id}")
+@media_router.post("/media/{entity_type}/{entity_id}")
 async def upload(
     entity_type: EntityType,
     entity_id: int,
@@ -40,7 +40,7 @@ async def upload(
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
-@media_router.get("/list/{entity_type}/{entity_id}")
+@media_router.get("/media/{entity_type}/{entity_id}")
 async def list_images(
     entity_type: EntityType,
     entity_id: int,
