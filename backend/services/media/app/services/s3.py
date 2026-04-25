@@ -1,5 +1,5 @@
 import aioboto3
-from app.core.config import settings
+from app.core.settings import settings
 
 
 class S3Service:
@@ -20,7 +20,7 @@ class S3Service:
         file_content: bytes,
         s3_key: str,
         content_type: str,
-        is_public: bool,
+        is_public: bool = True,
     ) -> str:
         prefix = "public" if is_public else "private"
         final_key = f"{prefix}/{s3_key}"
@@ -33,12 +33,13 @@ class S3Service:
                 Key=final_key,
                 Body=file_content,
                 ContentType=content_type,
+                ACL="public-read",
             )
 
         if is_public:
-            return f"{self.base_url}/{s3_key}"
+            return f"{self.bucket}/{final_key}"
 
-        return final_key
+        return f"{self.bucket}/{final_key}"
 
 
 s3_service = S3Service()

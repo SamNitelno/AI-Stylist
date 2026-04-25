@@ -14,6 +14,7 @@ class EntityType(str, Enum):
 class MediaUploadResponse(BaseModel):
     id: int
     url: str
+    mime_type: str | None = None
 
 
 # --- Схема ответа ---
@@ -21,7 +22,6 @@ class MediaOut(BaseModel):
     id: int
     url: str
     is_primary: bool
-    sort_order: int
     mime_type: str | None = None
 
     # Для правильной работы ORM моделей

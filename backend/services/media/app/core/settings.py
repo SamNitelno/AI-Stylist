@@ -1,6 +1,10 @@
+import os
 from urllib.parse import quote_plus
 
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
+
+load_dotenv()
 
 
 class Settings(BaseSettings):
@@ -23,9 +27,9 @@ class Settings(BaseSettings):
     # Yandex Object Storage (S3 совместимый)
     REGION_NAME: str = "ru-central1"
     YANDEX_S3_ENDPOINT: str = "https://storage.yandexcloud.net"
-    YANDEX_S3_BUCKET: str = "my-media-bucket"
-    YANDEX_S3_ACCESS_KEY: str = ""
-    YANDEX_S3_SECRET_KEY: str = ""
+    YANDEX_S3_BUCKET: str = "ai-stylist-2"
+    YANDEX_S3_ACCESS_KEY: str
+    YANDEX_S3_SECRET_KEY: str
 
     # TODO заменить на CDN / Public URL, пока что дублирует YANDEX_S3_ENDPOINT
     CDN_BASE_URL: str = "https://storage.yandexcloud.net"
