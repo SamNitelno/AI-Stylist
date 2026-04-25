@@ -4,7 +4,7 @@ from app.models.models import Media
 from app.schemas.media import EntityType
 from app.services.s3 import s3_service
 from fastapi import UploadFile
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
@@ -33,7 +33,9 @@ class MediaService:
             entity_type.value, entity_id, file.filename or "image"
         )
 
-        await s3_service.upload_file(content, s3_key, file.content_type)
+        full_s3_key = await s3_service.upload_file(
+            content, s3_key, file.content_type
+        )
 
         if is_primary:
             stmt = (
@@ -50,7 +52,7 @@ class MediaService:
         new_media = Media(
             entity_type=entity_type.value,
             entity_id=entity_id,
-            s3_key=s3_key,
+            s3_key=full_s3_key,
             mime_type=file.content_type,
             size_bytes=len(content),
             is_primary=is_primary,
@@ -58,9 +60,25 @@ class MediaService:
 
         db.add(new_media)
         await db.commit()
-        await db.refresh()
+        await db.refresh(new_media)
 
         return new_media
+
+    async def get_media_by_entity(
+        self, db: AsyncSession, entity_type: EntityType, entity_id: int
+    ):
+        stmt = (
+            select(Media)
+            .where(
+                Media.entity_type == entity_type,
+                Media.entity_id == entity_id,
+            )
+            .order_by(Media.is_primary.desc(), Media.id)
+        )
+
+        result = await db.execute(stmt)
+
+        return result.scalars().all()
 
 
 media_service = MediaService()
