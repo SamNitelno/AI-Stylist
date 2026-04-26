@@ -9,6 +9,7 @@ variables:
   LOG_FILE_NAME: $CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt
   GIT_DEPTH: "1"
   GET_SOURCES_ATTEMPTS: "5"
+  REGISTRY_IP: "198.18.0.12"
 
 default:
   artifacts:
@@ -28,6 +29,9 @@ build_job:
     name: gcr.io/kaniko-project/executor:v1.23.2-debug
     entrypoint: [""]
   before_script:
+    - REGISTRY_HOST="${CI_REGISTRY%%:*}"
+    - printf '%s %s\n' "$REGISTRY_IP" "$REGISTRY_HOST" >> /etc/hosts
+    - wget -q --spider --timeout=10 "https://$CI_REGISTRY/v2/" || (echo "Registry $CI_REGISTRY is unreachable from runner"; exit 1)
     - mkdir -p /kaniko/.docker
     - printf '{"auths":{"%s":{"username":"%s","password":"%s"}}}' "$CI_REGISTRY" "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" > /kaniko/.docker/config.json
   script:
