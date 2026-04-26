@@ -24,12 +24,15 @@ build_job:
     - privileged
   image: docker:24-cli
   services:
-    - docker:24-dind
+    - name: docker:24-dind
+      command: ["--tls=false"]
   variables:
-    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
     IMAGE_TAG: $CI_COMMIT_SHORT_SHA
   before_script:
-    - until docker info >/dev/null 2>&1; do sleep 1; done
+    - i=0; until docker info >/dev/null 2>&1; do i=$((i+1)); if [ "$i" -ge 60 ]; then echo "Docker daemon not ready in 60s"; exit 1; fi; sleep 1; done
+    - docker info
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
     - echo "Building Started"
