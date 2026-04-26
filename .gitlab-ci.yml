@@ -22,7 +22,7 @@ default:
 build_job:
   stage: build
   tags:
-    - privileged
+    - codelab-runner
   image: docker:24-cli
   services:
     - name: docker:24-dind
