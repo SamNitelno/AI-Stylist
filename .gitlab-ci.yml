@@ -7,7 +7,8 @@ stages:
 
 variables:
   LOG_FILE_NAME: $CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt
-  GIT_SSL_NO_VERIFY: "true"
+  GIT_DEPTH: "1"
+  GET_SOURCES_ATTEMPTS: "5"
 
 default:
   artifacts:
@@ -23,32 +24,22 @@ build_job:
   stage: build
   tags:
     - codelab-runner
-  image: docker:24-cli
-  services:
-    - name: docker:24-dind
-      command: ["--tls=false"]
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-    IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+  image:
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
+    entrypoint: [""]
   before_script:
-    - i=0; until docker info >/dev/null 2>&1; do i=$((i+1)); if [ "$i" -ge 60 ]; then echo "Docker daemon not ready in 60s"; exit 1; fi; sleep 1; done
-    - docker info
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - mkdir -p /kaniko/.docker
+    - printf '{"auths":{"%s":{"username":"%s","password":"%s"}}}' "$CI_REGISTRY" "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" > /kaniko/.docker/config.json
   script:
     - echo "Building Started"
 
-    # Собираем все сервисы через docker compose
-    - docker compose -f docker-compose.yaml build
-    - echo "compose build OK" >> "$LOG_FILE_NAME"
-
-    # Пушим каждый образ в GitLab Container Registry
-    - docker push "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA"
-    - docker push "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA"
-    - docker push "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA"
-    - docker push "$CI_REGISTRY_IMAGE/social-service:$CI_COMMIT_SHORT_SHA"
-    - docker push "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA"
-    - docker push "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA"
+    # Сборка и push образов без docker:dind (через kaniko)
+    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/user_service" --dockerfile "$CI_PROJECT_DIR/backend/services/user_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA" --cache=true
+    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/wardrobe_service" --dockerfile "$CI_PROJECT_DIR/backend/services/wardrobe_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA" --cache=true
+    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/try_on_service" --dockerfile "$CI_PROJECT_DIR/backend/services/try_on_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA" --cache=true
+    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/social_service" --dockerfile "$CI_PROJECT_DIR/backend/services/social_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/social-service:$CI_COMMIT_SHORT_SHA" --cache=true
+    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/generation_service" --dockerfile "$CI_PROJECT_DIR/backend/services/generation_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA" --cache=true
+    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/catalog_service" --dockerfile "$CI_PROJECT_DIR/backend/services/catalog_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA" --cache=true
     - echo "push OK" >> "$LOG_FILE_NAME"
 
     - echo "Building Completed"
