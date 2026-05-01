@@ -1,21 +1,19 @@
 import asyncio
-import os
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 import aiosmtplib
+from app.core.settings import settings
 from app.services.email.templates import EmailTemplate
 from app.utils.decorators import Retry
-from dotenv import load_dotenv
 
 
 class EmailSender:
     def __init__(self):
 
-        load_dotenv()
-        self.EMAIL_HOSTNAME = os.getenv("EMAIL_HOSTNAME")
-        self.EMAIL_USERNAME = os.getenv("EMAIL_USERNAME")
-        self.EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
+        self.EMAIL_HOSTNAME = settings.EMAIL_HOSTNAME
+        self.EMAIL_USERNAME = settings.EMAIL_USERNAME
+        self.EMAIL_PASSWORD = settings.EMAIL_PASSWORD
 
         missing = []
 
