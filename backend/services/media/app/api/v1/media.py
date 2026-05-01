@@ -2,7 +2,7 @@ from typing import Annotated
 
 from app.api.dependencies import validate_image, verify_user
 from app.core.db import get_async_session
-from app.core.security import get_current_active_user
+from app.core.security.security import get_current_active_user
 from app.core.settings import settings
 from app.schemas.media import EntityType, MediaOut, MediaUploadResponse
 from app.schemas.users import User

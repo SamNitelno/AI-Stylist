@@ -1,6 +1,9 @@
 from urllib.parse import quote_plus
 
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
+
+load_dotenv()
 
 
 class Settings(BaseSettings):
@@ -36,6 +39,9 @@ class Settings(BaseSettings):
     VERIFICATION_SECRET: str
 
     JWT_SIGNING_ALGORITHM: str = "ES256"
+
+    class Config:
+        env_file = ".env"
 
 
 settings = Settings()

@@ -40,13 +40,6 @@ services:
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=password
 
-  social-service:
-    build: ./backend/services/social_service
-    ports:
-      - 8003:8000
-    volumes:
-      - ./backend/services/social_service/app:/app/app
-
   generation-service:
     build: ./backend/services/generation_service
     ports:
