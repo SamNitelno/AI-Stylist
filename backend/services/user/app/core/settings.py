@@ -22,7 +22,7 @@ class Settings(BaseSettings):
             f"{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
         )
 
-    FRONTEND_PORT = 3000
+    FRONTEND_PORT: int = 3000
     FRONTEND_URL: str = f"http://localhost:{FRONTEND_PORT}"
 
     # Отправка писем (smtp)

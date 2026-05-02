@@ -38,7 +38,7 @@ class OutfitTryOn(Base):
     )
     processing_time: Mapped[int] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime, DateTime(timezone=True), server_default=func.now()
+        DateTime(timezone=True), server_default=func.now()
     )
 
     def __str__(self):

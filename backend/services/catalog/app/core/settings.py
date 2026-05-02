@@ -19,7 +19,7 @@ class Settings(BaseSettings):
         self.DB_PASSWORD = quote_plus(self.DB_PASSWORD)
 
         return (
-            f"postgresql+asyncpg://{self.DB_USER}/{self.DB_PASSWORD}@"
+            f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}@"
             f"{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
         )
 

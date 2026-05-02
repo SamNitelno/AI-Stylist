@@ -1,6 +1,5 @@
 from contextlib import asynccontextmanager
 
-from app.api.v1.avatar import avatar_router
 from app.api.v1.info import info_router
 from app.core.db import create_db_and_tables
 from app.core.settings import settings
@@ -55,11 +54,6 @@ app.include_router(
     ),
     prefix="/api/v1/auth/google",
     tags=["auth"],
-)
-app.include_router(
-    avatar_router,
-    prefix="/api/v1/customers",
-    tags=["customers"],
 )
 app.include_router(
     info_router,

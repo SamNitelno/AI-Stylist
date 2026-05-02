@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import (
 
 engine = create_async_engine(
     settings.DATABASE_URL,
-    echo=True,
+    # echo=True,
     # pool_size=5, max_overflow=10,
 )
 async_session_maker = async_sessionmaker(engine, expire_on_commit=False)

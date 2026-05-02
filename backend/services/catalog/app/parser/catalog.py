@@ -3,7 +3,7 @@ from collections.abc import Generator
 from dataclasses import dataclass
 from pathlib import Path
 
-import requests
+import httpx
 from loguru import logger
 
 
@@ -75,7 +75,7 @@ class WBParseCatalog:
 
         params.update({"resultset": "filters"})
 
-        response = requests.get(
+        response = httpx.get(
             self.api_url,
             params=params,
             cookies=self.cookies,
@@ -117,7 +117,7 @@ class WBParseCatalog:
             }
         )
 
-        response = requests.get(
+        response = httpx.get(
             self.api_url,
             params=params,
             cookies=self.cookies,
