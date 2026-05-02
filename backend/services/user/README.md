@@ -86,11 +86,11 @@ ID гугл клиента, постоянный и не изменяется
 **Генерируются командой (bash)**  
 Для приватного ключа:
 ```bash
-openssl genrsa -out private.pem 2048
+openssl ecparam -name prime256v1 -genkey -noout -out private.pem
 ```
 Публичный ключ из приватного: 
 ```bash 
-openssl rsa -in private.pem -pubout -out public.pem
+openssl ec -in private.pem -pubout -out public.pem
 ```
 
 
