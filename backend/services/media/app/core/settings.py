@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     # App
     APP_ENV: str = "development"
 
+    JWT_SIGNING_ALGORITHM: str = "ES256"
+
     class Config:
         env_file = ".env"
 

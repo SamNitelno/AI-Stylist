@@ -1,3 +1,20 @@
+# Зависимости
+
+```cmd
+pip install aiosmtplib \
+asyncpg \
+fastapi \
+fastapi-users \
+fastapi-users-db-sqlalchemy \
+pydantic \
+pydantic-settings \
+pyjwt\[crypto\] \
+dotenv \
+ruff \
+sqlalchemy \
+uvicorn
+```
+
 # Переменные окружения
 
 Все переменные являются обязательными

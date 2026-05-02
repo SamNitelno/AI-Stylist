@@ -1,4 +1,13 @@
 services:
+  user-service:
+    build: ./backend/services/user
+    ports:
+      - 8000:8000
+    volumes: 
+      - ./backend/services/user/app:/app/app
+    depends_on:
+      - user-db
+
   user-db:
     image: postgres:latest
     ports:
@@ -8,28 +17,28 @@ services:
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=password
 
-  user-service:
-    build: ./backend/services/user_service
-    ports:
-      - 8000:8000
-    volumes: 
-      - ./backend/services/user_service/app:/app/app
-    depends_on:
-      - user-db
-
   wardrobe-service:
-    build: ./backend/services/wardrobe_service
+    build: ./backend/services/wardrobe
     ports:
       - 8001:8000
     volumes:
-      - ./backend/services/wardrobe_service/app:/app/app
+      - ./backend/services/wardrobe/app:/app/app
+
+  wardrobe-db:
+    image: postgres:latest
+    ports:
+      - 5433:5432
+    environment:
+      - POSTGRES_DB=wardrobe
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
 
   try-on-service:
-    build: ./backend/services/try_on_service
+    build: ./backend/services/try_on
     ports:
       - 8002:8000
     volumes:
-      - ./backend/services/try_on_service/app:/app/app
+      - ./backend/services/try_on/app:/app/app
 
   try-on-db:
     image: postgres:latest
@@ -40,31 +49,24 @@ services:
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=password
 
-  social-service:
-    build: ./backend/services/social_service
-    ports:
-      - 8003:8000
-    volumes:
-      - ./backend/services/social_service/app:/app/app
-
   generation-service:
-    build: ./backend/services/generation_service
+    build: ./backend/services/generation
     ports:
       - 8004:8000
     volumes:
-      - ./backend/services/generation_service/app:/app/app
+      - ./backend/services/generation/app:/app/app
     
   catalog-service:
-    build: ./backend/services/catalog_service
+    build: ./backend/services/catalog
     ports:
       - 8005:8000
     volumes:
-      - ./backend/services/catalog_service/app:/app/app
+      - ./backend/services/catalog/app:/app/app
 
   catalog-db:
     image: postgres:latest
     ports:
-      - 5433:5432
+      - 5435:5432
     environment:
       - POSTGRES_DB=catalog
       - POSTGRES_USER=admin
@@ -80,7 +82,7 @@ services:
   media-db:
     image: postgres:latest
     ports:
-      - 5435:5432
+      - 5436:5432
     environment:
       - POSTGRES_DB=media
       - POSTGRES_USER=admin

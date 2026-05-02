@@ -1,13 +1,11 @@
 from typing import Annotated
 
-from app.api.dependencies import validate_image
+from app.api.dependencies import validate_image, verify_user
 from app.core.db import get_async_session
+from app.core.security.security import get_current_active_user
 from app.core.settings import settings
-
-# from app.core.security import get_current_active_user
 from app.schemas.media import EntityType, MediaOut, MediaUploadResponse
-
-# from app.schemas.users import User
+from app.schemas.users import User
 from app.services.media import media_service
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -45,7 +43,10 @@ async def list_images(
     entity_type: EntityType,
     entity_id: int,
     db: Annotated[AsyncSession, Depends(get_async_session)],
+    user: Annotated[User, Depends(get_current_active_user)],
 ):
+    if entity_type in [EntityType.USER_PHOTO, EntityType.ITEM_IMAGE]:
+        await verify_user(user.id, db, entity_type, entity_id)
 
     images = await media_service.get_media_by_entity(
         db, entity_type, entity_id

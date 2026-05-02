@@ -1,13 +1,12 @@
-import os
 from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
 from app.core.db import async_session_maker, get_user_db
+from app.core.settings import settings
 from app.models.models import Customer, User
 from app.services.email.email import EmailSender
 from app.services.email.templates import RestoreTemplate, VerifyTemplate
-from dotenv import load_dotenv
 from fastapi import Depends, Request
 from fastapi_users import BaseUserManager, FastAPIUsers, UUIDIDMixin, models
 from fastapi_users.authentication import (
@@ -16,10 +15,6 @@ from fastapi_users.authentication import (
     JWTStrategy,
 )
 from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase
-
-load_dotenv()
-RESET_PASSWORD_SECRET = os.getenv("RESET_PASSWORD_SECRET")
-VERIFICATION_SECRET = os.getenv("VERIFICATION_SECRET")
 
 current_dir = Path(__file__).parent
 
@@ -31,8 +26,8 @@ with open(current_dir / "public.pem", encoding="utf-8") as key:
 
 
 class UserManager(UUIDIDMixin, BaseUserManager[User, UUID]):
-    reset_password_token_secret = RESET_PASSWORD_SECRET
-    verification_token_secret = VERIFICATION_SECRET
+    reset_password_token_secret = settings.RESET_PASSWORD_SECRET
+    verification_token_secret = settings.VERIFICATION_SECRET
     sender = EmailSender()
 
     @staticmethod
@@ -88,7 +83,7 @@ def get_jwt_strategy() -> JWTStrategy[models.UP, models.ID]:
     return JWTStrategy(
         secret=PRIVATE_KEY,
         lifetime_seconds=3600,
-        algorithm="ES256",
+        algorithm=settings.JWT_SIGNING_ALGORITHM,
         public_key=PUBLIC_KEY,
     )
 

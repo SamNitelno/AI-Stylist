@@ -1,9 +1,8 @@
-import os
 from collections.abc import AsyncGenerator
 from typing import Annotated
 
+from app.core.settings import settings
 from app.models.models import Base, OAuthAccount, User
-from dotenv import load_dotenv
 from fastapi import Depends
 from fastapi_users_db_sqlalchemy import (
     SQLAlchemyUserDatabase,
@@ -14,15 +13,9 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-load_dotenv()
-DATABASE_URL = os.getenv("DATABASE_URL")
-
-if DATABASE_URL is None:
-    raise ValueError("Не указан адрес базы данных")
-
 engine = create_async_engine(
-    DATABASE_URL,
-    echo=True,
+    settings.DATABASE_URL,
+    # echo=True,
     # pool_size=5, max_overflow=10,
 )
 async_session_maker = async_sessionmaker(engine, expire_on_commit=False)

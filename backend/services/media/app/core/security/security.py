@@ -3,6 +3,7 @@ from typing import Annotated
 from uuid import UUID
 
 import jwt
+from app.core.settings import settings
 from app.schemas.users import User
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -17,7 +18,9 @@ with open(current_dir / "public.pem") as key:
 
 async def decode_jwt_token(token: str):
     try:
-        payload = jwt.decode(token, PUBLIC_KEY, algorithms=["ES256"])
+        payload = jwt.decode(
+            token, PUBLIC_KEY, algorithms=[settings.JWT_SIGNING_ALGORITHM]
+        )
         return payload
     except jwt.PyJWTError:
         return None
