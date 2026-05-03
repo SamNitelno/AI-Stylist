@@ -12,5 +12,6 @@ ruff \
 fastapi \
 sqlalchemy \
 uvicorn \
-loguru
+loguru \
+httpx
 ```

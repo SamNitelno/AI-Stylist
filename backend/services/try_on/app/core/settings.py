@@ -7,12 +7,13 @@ load_dotenv()
 
 
 class Settings(BaseSettings):
-    DB_USER: str = "admin"
-    DB_PASSWORD: str = "password"
+    DB_USER: str
+    DB_PASSWORD: str
     DB_NAME: str = "try_on"
     DB_HOST: str = "try-on-db"
     DB_PORT: int = 5432
     JWT_SIGNING_ALGORITHM: str = "ES256"
+    GENERATIONS_URL: str = "generation-service:"
 
     @property
     def DATABASE_URL(self) -> str:
