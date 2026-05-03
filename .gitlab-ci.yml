@@ -9,12 +9,10 @@ variables:
   LOG_FILE_NAME: "$CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt"
   GIT_DEPTH: "1"
   GET_SOURCES_ATTEMPTS: "5"
-
-  # Docker-in-Dind без TLS (упрощает связность внутри runner)
+  # Docker-in-Dind без TLS
   DOCKER_TLS_CERTDIR: ""
   DOCKER_DRIVER: overlay2
-
-  # Отключаем BuildKit — legacy builder стабильнее при ограниченной памяти
+  # Отключаем BuildKit (стабильнее при ООМ в dind)
   DOCKER_BUILDKIT: "0"
 
 default:
@@ -25,7 +23,7 @@ default:
       - "$LOG_FILE_NAME"
 
 # ---------------------------------------------------------------------------
-# Stage: build
+# Stage: build — сборка и push Docker-образов через docker+dind
 # ---------------------------------------------------------------------------
 build_job:
   stage: build
@@ -36,46 +34,36 @@ build_job:
     - docker:dind
   before_script:
     - docker info
+    # Логин в codelab registry через CI-переменные
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Building Started"
 
-    - docker build
-      -f backend/build_config/.dockerfile
-      --target user_service
-      -t user-service:"$CI_COMMIT_SHORT_SHA"
-      backend/
+    - docker build -f backend/build_config/.dockerfile --target user_service
+      -t "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA" backend/
+    - docker push "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA"
 
-    - docker build
-      -f backend/build_config/.dockerfile
-      --target wardrobe_service
-      -t wardrobe-service:"$CI_COMMIT_SHORT_SHA"
-      backend/
+    - docker build -f backend/build_config/.dockerfile --target wardrobe_service
+      -t "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA" backend/
+    - docker push "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA"
 
-    - docker build
-      -f backend/build_config/.dockerfile
-      --target try_on_service
-      -t try-on-service:"$CI_COMMIT_SHORT_SHA"
-      backend/
+    - docker build -f backend/build_config/.dockerfile --target try_on_service
+      -t "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA" backend/
+    - docker push "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA"
 
-    - docker build
-      -f backend/build_config/.dockerfile
-      --target generation_service
-      -t generation-service:"$CI_COMMIT_SHORT_SHA"
-      backend/
+    - docker build -f backend/build_config/.dockerfile --target generation_service
+      -t "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA" backend/
+    - docker push "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA"
 
-    - docker build
-      -f backend/build_config/.dockerfile
-      --target catalog_service
-      -t catalog-service:"$CI_COMMIT_SHORT_SHA"
-      backend/
+    - docker build -f backend/build_config/.dockerfile --target catalog_service
+      -t "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA" backend/
+    - docker push "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA"
 
-    - docker build
-      -f backend/build_config/.dockerfile
-      --target media_service
-      -t media-service:"$CI_COMMIT_SHORT_SHA"
-      backend/
+    - docker build -f backend/build_config/.dockerfile --target media_service
+      -t "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA" backend/
+    - docker push "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA"
 
-    - echo "build OK" >> "$LOG_FILE_NAME"
+    - echo "push OK" >> "$LOG_FILE_NAME"
     - echo "Building Completed"
 
 # ---------------------------------------------------------------------------
@@ -85,6 +73,12 @@ lints_job:
   stage: lints
   tags:
     - codelab-runner
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker info
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Lints Started"
     - echo "Lints in progress..." >> "$LOG_FILE_NAME"
@@ -97,6 +91,12 @@ unit_tests:
   stage: tests
   tags:
     - codelab-runner
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker info
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Unit tests Started"
     - echo "Unit tests in progress..." >> "$LOG_FILE_NAME"
@@ -106,13 +106,19 @@ e2e_tests:
   stage: tests
   tags:
     - codelab-runner
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker info
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "E2E tests Started"
     - echo "E2E tests in progress..." >> "$LOG_FILE_NAME"
     - echo "E2E tests Completed"
 
 # ---------------------------------------------------------------------------
-# Stage: deploy — docker-compose с --build
+# Stage: deploy
 # ---------------------------------------------------------------------------
 deploy:
   stage: deploy
@@ -127,8 +133,22 @@ deploy:
     DOCKER_BUILDKIT: "0"
   before_script:
     - docker info
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Deploy to DEV Started"
-    - docker-compose -f "$CI_PROJECT_DIR/docker-compose.yaml" up -d --build
+    # Создаём .env с тегом образов для docker-compose.deploy.yaml
+    - echo "TAG=$CI_COMMIT_SHORT_SHA" > "$CI_PROJECT_DIR/.env"
+    - echo "REGISTRY=$CI_REGISTRY_IMAGE" >> "$CI_PROJECT_DIR/.env"
+    - cat "$CI_PROJECT_DIR/.env"
+
+    # Pull образов из registry
+    - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" pull
+
+    # Запуск сервисов
+    - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" up -d
+
+    # Очистка хвостов
+    - docker image prune -f || true
+
     - echo "Deploy to DEV Completed"
     - cat "$LOG_FILE_NAME"
