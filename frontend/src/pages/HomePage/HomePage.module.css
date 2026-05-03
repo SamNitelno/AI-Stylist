@@ -1,0 +1,458 @@
+/* Hero */
+.hero {
+    display: flex;
+    padding: 200px 48px;
+    overflow: hidden;
+    gap: 10px;
+    width: 100%;
+}
+
+.heroMedia {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.heroBlurCircle {
+    width: 256px;
+    height: 256px;
+    position: absolute;
+    left: -48px;
+    top: 373.67px;
+    background: rgba(95, 45, 251, 0.10);
+    box-shadow: 64px 64px 64px;
+    border-radius: 9999px;
+    filter: blur(32px);
+    z-index: 0;
+}
+
+.heroImageWrapper {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    box-shadow: 0px 25px 50px -12px rgba(0,0,0,0.25);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.heroImage {
+    display: block;
+    width: 465px;
+    height: 581.67px;
+    object-fit: cover;
+}
+
+.heroText {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    flex: 1;
+    justify-content: center;
+    padding-left: 48px;
+}
+
+.heroTitle {
+    display: flex;
+    flex-direction: column;
+}
+
+.heroTitleLine {
+    color: #0E0E0E;
+    font-size: 100px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 128px;
+}
+
+.heroTitleAccent {
+    color: var(--Purple-blue);
+    font-size: 100px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.heroSubtitle {
+    color: #5F5F5F;
+    font-size: 20px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 28px;
+    max-width: 512px;
+}
+
+.heroActions {
+    display: flex;
+    align-items: center;
+    padding-top: 8px;
+}
+
+.heroCta {
+    padding: 20px 40px;
+    position: relative;
+    background: #5F2DFB;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0px 8px 10px -6px rgba(95, 45, 251, 0.10), 0px 20px 25px -5px rgba(95, 45, 251, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heroCtaText {
+    color: #FBF6FF;
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: center;
+}
+
+.heroLink {
+    margin-left: 24px;
+    color: #5F2DFB;
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+    text-decoration: none;
+}
+
+/* Методология */
+.methodology {
+    width: 100%;
+    padding: 0 48px;
+    background: var(--Backgrounds-Secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.methodologyHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.methodologyLabel {
+    color: #5F2DFB;
+    font-size: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 15px;
+    letter-spacing: 3px;
+}
+
+.methodologyTitle {
+    color: #0E0E0E;
+    font-size: 60px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 60px;
+}
+
+.methodologyCards {
+    display: flex;
+    gap: 20px;
+    align-self: stretch;
+}
+
+.methodologyCard {
+    flex: 1;
+    padding: 48px;
+    background: white;
+    border-radius: 12px;
+    outline: 1px solid rgba(178, 178, 177, 0.10);
+    outline-offset: -1px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.methodologyCardIcon {
+    width: 48px;
+    height: 48px;
+    background: #E6DEFF;
+    border-radius: 9999px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.methodologyCardIconShape {
+    background: #520FEF;
+}
+.upload {
+    width: 22px;
+    height: 16px;
+}
+.digital {
+    width: 20px;
+    height: 16px;
+}
+.neural {
+    width: 22px;
+    height: 22px;
+}
+
+.methodologyCardTitle {
+    padding-top: 16px;
+    color: #0E0E0E;
+    font-size: 20px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.methodologyCardText {
+    color: #5F5F5F;
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 26px;
+}
+
+/* Галерея */
+.gallery {
+    width: 100%;
+    padding: 128px 48px;
+    background: var(--Backgrounds-Secondary);
+}
+
+.galleryGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+    min-height: 800px;
+}
+
+.galleryItem {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #EAE8E7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.galleryItemTall {
+    grid-row: span 2;
+    position: relative;
+}
+
+.galleryImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    opacity: 0.8;
+}
+
+.galleryItemTall .galleryImage {
+    opacity: 1;
+    height: 800px;
+    object-fit: cover;
+}
+
+.galleryOverlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    padding: 48px;
+    background: linear-gradient(0deg, rgba(14, 14, 14, 0.60) 0%, rgba(14, 14, 14, 0) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.galleryOverlayTitle {
+    color: #FBF6FF;
+    font-size: 36px;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 40px;
+}
+
+.galleryOverlaySub {
+    padding-top: 8px;
+    color: rgba(251, 246, 255, 0.80);
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.galleryQuote {
+    padding: 48px;
+    background: rgba(230, 222, 255, 0.20);
+    border-radius: 12px;
+    outline: 1px solid rgba(95, 45, 251, 0.05);
+    outline-offset: -1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 23.5px;
+}
+
+.galleryQuoteText {
+    text-align: center;
+    color: #0E0E0E;
+    font-size: 48px;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 48px;
+}
+
+.galleryQuoteSource {
+    color: #5F2DFB;
+    font-size: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    font-style: normal;
+}
+
+/* Отзывы */
+.testimonials {
+    width: 100%;
+    padding: 0 48px 128px;
+    background: var(--Backgrounds-Secondary);
+}
+
+.testimonialsHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.testimonialsTitle {
+    color: #0E0E0E;
+    font-size: 72px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 72px;
+    text-align: center;
+}
+
+.testimonialsSubtitle {
+    color: #5F5F5F;
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: center;
+}
+
+.testimonialsList {
+    display: flex;
+    gap: 30px;
+}
+
+.testimonialCard {
+    flex: 1;
+    padding: 20px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.testimonialAvatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.testimonialAvatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.testimonialText {
+    color: #0E0E0E;
+    font-size: 24px;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 33px;
+}
+
+.testimonialAuthor {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.testimonialName {
+    color: #0E0E0E;
+    font-size: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+}
+
+.testimonialRole {
+    color: #5F5F5F;
+    font-size: 11px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+}
+
+/* CTA */
+.cta {
+    width: 100%;
+    padding: 128px 48px;
+    background: #0E0E0E;
+}
+
+.ctaInner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+}
+
+.ctaTitle {
+    color: #FCF9F8;
+    font-size: 96px;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 96px;
+    text-align: center;
+}
+
+.ctaButton {
+    padding: 24px 48px;
+    background: #5F2DFB;
+    border-radius: 12px;
+    border: none;
+    color: #FBF6FF;
+    font-size: 24px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    line-height: 28px;
+    cursor: pointer;
+}
