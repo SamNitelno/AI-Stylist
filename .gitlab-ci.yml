@@ -6,12 +6,18 @@ stages:
   - deploy
 
 variables:
-  LOG_FILE_NAME: $CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt
+  LOG_FILE_NAME: "$CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt"
   GIT_DEPTH: "1"
   GET_SOURCES_ATTEMPTS: "5"
-  REGISTRY_IP: "198.18.0.12"
+  DOCKER_HOST: tcp://docker:2376
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_DRIVER: overlay2
+  BACKEND_DF: "backend/build_config/.dockerfile"
 
 default:
+  image: docker:latest
+  services:
+    - docker:dind
   artifacts:
     when: on_success
     expire_in: 30 days
@@ -19,33 +25,41 @@ default:
       - "$LOG_FILE_NAME"
 
 # ---------------------------------------------------------------------------
-# Stage: build — сборка и push Docker-образов всех микросервисов
+# Stage: build
 # ---------------------------------------------------------------------------
 build_job:
   stage: build
-  tags:
-    - codelab-runner
-  image:
-    name: gcr.io/kaniko-project/executor:v1.23.2-debug
-    entrypoint: [""]
   before_script:
-    - REGISTRY_HOST="${CI_REGISTRY%%:*}"
-    - printf '%s %s\n' "$REGISTRY_IP" "$REGISTRY_HOST" >> /etc/hosts
-    - wget -q --spider --timeout=10 "https://$CI_REGISTRY/v2/" || (echo "Registry $CI_REGISTRY is unreachable from runner"; exit 1)
-    - mkdir -p /kaniko/.docker
-    - printf '{"auths":{"%s":{"username":"%s","password":"%s"}}}' "$CI_REGISTRY" "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" > /kaniko/.docker/config.json
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
     - echo "Building Started"
+    - echo "Building..." >> "$LOG_FILE_NAME"
 
-    # Сборка и push образов без docker:dind (через kaniko)
-    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/user_service" --dockerfile "$CI_PROJECT_DIR/backend/services/user_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA" --cache=true
-    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/wardrobe_service" --dockerfile "$CI_PROJECT_DIR/backend/services/wardrobe_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA" --cache=true
-    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/try_on_service" --dockerfile "$CI_PROJECT_DIR/backend/services/try_on_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA" --cache=true
-    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/social_service" --dockerfile "$CI_PROJECT_DIR/backend/services/social_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/social-service:$CI_COMMIT_SHORT_SHA" --cache=true
-    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/generation_service" --dockerfile "$CI_PROJECT_DIR/backend/services/generation_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA" --cache=true
-    - /kaniko/executor --context "$CI_PROJECT_DIR/backend/services/catalog_service" --dockerfile "$CI_PROJECT_DIR/backend/services/catalog_service/Dockerfile" --destination "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA" --cache=true
+    # user-service
+    - docker build -f "$CI_PROJECT_DIR/$BACKEND_DF" --target user_service -t "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA" "$CI_PROJECT_DIR/backend"
+    - docker push "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA"
+
+    # wardrobe-service
+    - docker build -f "$CI_PROJECT_DIR/$BACKEND_DF" --target wardrobe_service -t "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA" "$CI_PROJECT_DIR/backend"
+    - docker push "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA"
+
+    # try-on-service
+    - docker build -f "$CI_PROJECT_DIR/$BACKEND_DF" --target try_on_service -t "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA" "$CI_PROJECT_DIR/backend"
+    - docker push "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA"
+
+    # generation-service
+    - docker build -f "$CI_PROJECT_DIR/$BACKEND_DF" --target generation_service -t "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA" "$CI_PROJECT_DIR/backend"
+    - docker push "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA"
+
+    # catalog-service
+    - docker build -f "$CI_PROJECT_DIR/$BACKEND_DF" --target catalog_service -t "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA" "$CI_PROJECT_DIR/backend"
+    - docker push "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA"
+
+    # media-service
+    - docker build -f "$CI_PROJECT_DIR/$BACKEND_DF" --target media_service -t "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA" "$CI_PROJECT_DIR/backend"
+    - docker push "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA"
+
     - echo "push OK" >> "$LOG_FILE_NAME"
-
     - echo "Building Completed"
 
 # ---------------------------------------------------------------------------
@@ -80,8 +94,13 @@ e2e_tests:
 # ---------------------------------------------------------------------------
 deploy:
   stage: deploy
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
     - echo "Deploy to DEV Started"
     - echo "Deploy to DEV in progress..." >> "$LOG_FILE_NAME"
+    - export IMAGE_TAG="$CI_COMMIT_SHORT_SHA"
+    - docker-compose -f docker-compose.yaml pull
+    - docker-compose -f docker-compose.yaml up -d
     - echo "Deploy to DEV Completed"
     - cat "$LOG_FILE_NAME"
