@@ -1,0 +1,286 @@
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+.pageContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 80px;
+    gap: 40px;
+}
+
+/* ===== КНОПКА НАЗАД ===== */
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    background: var(--White, #ffffff);
+    border-radius: 10px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    cursor: pointer;
+    color: var(--Grays-Black, #000000);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.backButtonIcon {
+    width: 15px;
+    height: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.backButtonIcon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ===== ЗАГОЛОВОК СТРАНИЦЫ ===== */
+.pageHeading {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pageTitle {
+    color: var(--Grays-Black, #000000);
+    font-size: 32px;
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.pageSubtitle {
+    color: var(--Grays-Black, #000000);
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* ===== КОНСТРУКТОР ОБРАЗА ===== */
+.outfitBuilder {
+    width: 100%;
+    max-width: 1200px;
+    padding: 30px 60px;
+    background: var(--White, #ffffff);
+    border-radius: 20px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* ===== СЛОТ ОДЕЖДЫ ===== */
+.outfitSlot {
+    width: 123px;
+    height: 164px;
+    background: rgba(255, 255, 255, 0.80);
+    border-radius: 20px;
+    border: 2px solid var(--Corners, #A4A4A4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    padding: 0;
+    background-color: rgba(255,255,255,0.8);
+}
+
+.outfitSlot:hover {
+    border-color: var(--Purple-blue, #5F2DFB);
+    background: rgba(255, 255, 255, 1);
+}
+
+.slotIcon {
+    width: 30px;
+    height: 30px;
+    position: relative;
+    display: block;
+}
+
+.slotIcon::before,
+.slotIcon::after {
+    content: '';
+    position: absolute;
+    background: var(--Black, #000000);
+}
+
+.slotIcon::before {
+    width: 40px;
+    height: 2px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.slotIcon::after {
+    width: 2px;
+    height: 40px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.slotLabel {
+    color: var(--Black, #000000);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* ===== РЯДЫ СЛОТОВ ===== */
+.slotRow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.slotRowBottoms {
+    width: 286px;
+    justify-content: space-between;
+}
+
+/* ===== КНОПКА СОЗДАТЬ КОМПЛЕКТ ===== */
+.createButton {
+    padding: 5px 25px;
+    background: var(--Black, #000000);
+    border-radius: 10px;
+    border: none;
+    color: var(--Grays-White, #ffffff);
+    font-size: 14px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.createButton:hover {
+    background: #333;
+}
+
+/* ===== ИСТОРИЯ КОМПЛЕКТОВ ===== */
+.historySection {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.historyTitle {
+    color: var(--Grays-Black, #000000);
+    font-size: 24px;
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+}
+
+.historyCarousel {
+    position: relative;
+    overflow: hidden;
+}
+
+.historyList {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+/* ===== КАРТОЧКА КОМПЛЕКТА ===== */
+.historyCard {
+    flex: 0 0 240px;
+    height: 320px;
+    position: relative;
+    border-radius: 20px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: #f0f0f0;
+}
+
+.historyCardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.historyCardTag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 1px 5px;
+    background: var(--Backgrounds-Primary, #ffffff);
+    border-radius: 10px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    font-size: 10px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    color: var(--Grays-Black, #000000);
+}
+
+/* ===== СТРЕЛКИ КАРУСЕЛИ ===== */
+.historyArrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: var(--Backgrounds-Primary, #ffffff);
+    border-radius: 100px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;
+}
+
+.historyArrow::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid var(--Grays-Black, #000000);
+    border-top: 2px solid var(--Grays-Black, #000000);
+}
+
+.arrowLeft {
+    left: 10px;
+}
+
+.arrowLeft::before {
+    transform: rotate(-135deg);
+}
+
+.arrowRight {
+    right: 10px;
+}
+
+.arrowRight::before {
+    transform: rotate(45deg);
+}
