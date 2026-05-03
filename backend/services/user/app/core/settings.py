@@ -7,8 +7,8 @@ load_dotenv()
 
 
 class Settings(BaseSettings):
-    DB_USER: str = "admin"
-    DB_PASSWORD: str = "password"
+    DB_USER: str
+    DB_PASSWORD: str
     DB_NAME: str = "user"
     DB_HOST: str = "user-db"
     DB_PORT: int = 5432

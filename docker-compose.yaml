@@ -1,89 +1,137 @@
+x-db-common-env: &db-common-env
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: password
+
+x-backend-common-env: &backend-common-env
+  DB_USER: postgres
+  DB_PASSWORD: password
+
+x-health-check: &health-check
+  test: ["CMD-SHELL", "if [ -f /tmp/healthy; then exit 0; else curl -f http://localhost:$${PORT}/health && touch /tmp/healthy; fi"]
+  interval: 2s
+  timeout: 10s
+  retries: 3
+
+x-backend-common: &backend-common
+  build: &backend-build
+    context: backend
+    dockerfile: build_config/.dockerfile
+  restart: unless-stopped
+
 services:
+  # ------ БАЗЫ ДАННЫХ ------
+
+  user-db:
+    image: postgres:latest
+    ports: ["5432:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: user
+
+  wardrobe-db:
+    image: postgres:latest
+    ports: ["5433:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: wardrobe
+
+  try-on-db:
+    image: postgres:latest
+    ports: ["5434:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: try_on
+  
+  catalog-db:
+    image: postgres:latest
+    ports: ["5435:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: catalog
+  
+  media-db:
+    image: postgres:latest
+    ports: ["5436:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: media
+
+  # ------ СЕРВИСЫ БЭКЕНДА ------
+
   user-service:
-    build: ./backend/services/user
-    ports:
-      - 8000:8000
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: user_service
+    ports: ["8000:8000"]
+    environment:
+      <<: *backend-common-env
     volumes: 
       - ./backend/services/user/app:/app/app
     depends_on:
       - user-db
 
-  user-db:
-    image: postgres:latest
-    ports:
-      - 5432:5432
-    environment:
-      - POSTGRES_DB=user
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
-
   wardrobe-service:
-    build: ./backend/services/wardrobe
-    ports:
-      - 8001:8000
+    <<: *backend-common
+    build: 
+      <<: *backend-build
+      target: wardrobe_service
+    ports: ["8001:8000"]
+    environment:
+      <<: *backend-common-env
     volumes:
       - ./backend/services/wardrobe/app:/app/app
-
-  wardrobe-db:
-    image: postgres:latest
-    ports:
-      - 5433:5432
-    environment:
-      - POSTGRES_DB=wardrobe
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+    depends_on:
+      - wardrobe-db
 
   try-on-service:
-    build: ./backend/services/try_on
-    ports:
-      - 8002:8000
+    <<: *backend-common
+    build: 
+      <<: *backend-build
+      target: try_on_service
+    ports: ["8002:8000"]
+    environment:
+      <<: *backend-common-env
+      GENERATION_SERVICE_URL: "generation-service:8004"
     volumes:
       - ./backend/services/try_on/app:/app/app
-
-  try-on-db:
-    image: postgres:latest
-    ports:
-      - 5434:5432
-    environment:
-      - POSTGRES_DB=try_on
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+    depends_on:
+      - try-on-db
+      - generation-service
 
   generation-service:
-    build: ./backend/services/generation
-    ports:
-      - 8004:8000
+    <<: *backend-common
+    build: 
+      <<: *backend-build
+      target: generation_service
+    ports: ["8004:8000"]
+    environment:
+      <<: *backend-common-env
     volumes:
       - ./backend/services/generation/app:/app/app
     
   catalog-service:
-    build: ./backend/services/catalog
-    ports:
-      - 8005:8000
+    <<: *backend-common
+    build: 
+      <<: *backend-build
+      target: catalog_service
+    ports: ["8005:8000"]
+    environment:
+      <<: *backend-common-env
     volumes:
       - ./backend/services/catalog/app:/app/app
-
-  catalog-db:
-    image: postgres:latest
-    ports:
-      - 5435:5432
-    environment:
-      - POSTGRES_DB=catalog
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+    depends_on:
+      - catalog-db
 
   media-service:
-    build: ./backend/services/media
-    ports:
-      - 8006:8000
+    <<: *backend-common
+    build: 
+      <<: *backend-build
+      target: media_service
+    ports: ["8006:8000"]
+    environment:
+      <<: *backend-common-env
     volumes:
       - ./backend/services/media/app:/app/app
-
-  media-db:
-    image: postgres:latest
-    ports:
-      - 5436:5432
-    environment:
-      - POSTGRES_DB=media
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+    depends_on:
+      - media-db

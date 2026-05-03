@@ -7,8 +7,8 @@ load_dotenv()
 
 
 class Settings(BaseSettings):
-    DB_USER: str = "admin"
-    DB_PASSWORD: str = "password"
+    DB_USER: str
+    DB_PASSWORD: str
     DB_NAME: str = "wardrobe"
     DB_HOST: str = "wardrobe-db"
     DB_PORT: int = 5432
