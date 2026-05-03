@@ -8,8 +8,8 @@ load_dotenv()
 
 class Settings(BaseSettings):
     # Database
-    DB_USER: str = "admin"
-    DB_PASSWORD: str = "password"
+    DB_USER: str
+    DB_PASSWORD: str
     DB_NAME: str = "media"
     DB_HOST: str = "media-db"
     DB_PORT: int = 5432

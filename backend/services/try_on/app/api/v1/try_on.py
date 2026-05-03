@@ -1,5 +1,6 @@
 from typing import Annotated
 
+import httpx
 from app.core.db import get_async_session
 from app.core.security.security import get_current_active_user
 from app.models.models import OutfitTryOn
@@ -19,6 +20,8 @@ async def try_on(
 ):
     user_image_url = try_on_request.user_image_url
     items = try_on_request.items
+
+    await httpx.post()
 
     try_on = OutfitTryOn(
         customer_id=user.id,
