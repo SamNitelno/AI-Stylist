@@ -18,15 +18,16 @@ default:
       - "$LOG_FILE_NAME"
 
 # ---------------------------------------------------------------------------
-# Stage: build — shell executor: docker login + build + push
+# Stage: build — docker executor без dind (проверяем /var/run/docker.sock)
 # ---------------------------------------------------------------------------
 build_job:
   stage: build
   tags:
     - codelab-runner
-  # shell executor — без image/services, docker на хосте runner
+  image: docker:latest
+  # НЕТ services: docker:dind — используем хостовый docker.sock (если смонтирован)
   before_script:
-    - docker info
+    - docker info || (echo "Docker daemon unavailable"; exit 1)
     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Building Started"
@@ -65,6 +66,9 @@ lints_job:
   stage: lints
   tags:
     - codelab-runner
+  image: docker:latest
+  before_script:
+    - docker info || true
   script:
     - echo "Lints Started"
     - echo "Lints in progress..." >> "$LOG_FILE_NAME"
@@ -77,6 +81,9 @@ unit_tests:
   stage: tests
   tags:
     - codelab-runner
+  image: docker:latest
+  before_script:
+    - docker info || true
   script:
     - echo "Unit tests Started"
     - echo "Unit tests in progress..." >> "$LOG_FILE_NAME"
@@ -86,35 +93,37 @@ e2e_tests:
   stage: tests
   tags:
     - codelab-runner
+  image: docker:latest
+  before_script:
+    - docker info || true
   script:
     - echo "E2E tests Started"
     - echo "E2E tests in progress..." >> "$LOG_FILE_NAME"
     - echo "E2E tests Completed"
 
 # ---------------------------------------------------------------------------
-# Stage: deploy — shell executor: docker login + pull из registry + compose up
+# Stage: deploy — docker executor без dind
 # ---------------------------------------------------------------------------
 deploy:
   stage: deploy
   tags:
     - codelab-runner
-  # shell executor — без image/services, docker-compose на хосте runner
+  image: docker:latest
   before_script:
-    - docker info
+    - docker info || (echo "Docker daemon unavailable"; exit 1)
     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Deploy to DEV Started"
 
-    # Создаём .env с тегом образов для docker-compose.deploy.yaml
+    # Создаём .env с тегом
     - echo "TAG=$CI_COMMIT_SHORT_SHA" > "$CI_PROJECT_DIR/.env"
     - echo "REGISTRY=$CI_REGISTRY_IMAGE" >> "$CI_PROJECT_DIR/.env"
     - cat "$CI_PROJECT_DIR/.env"
 
-    # Pull образов из registry и запуск
+    # Pull и запуск
     - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" pull
     - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" up -d
 
-    # Очистка хвостов
     - docker image prune -f || true
 
     - echo "Deploy to DEV Completed"
