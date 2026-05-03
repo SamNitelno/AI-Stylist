@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './HomePage.module.css'
 
 export default function HeroSection() {
@@ -21,9 +22,9 @@ export default function HeroSection() {
                     гардероб, созданный ИИ специально для вас.
                 </p>
                 <div className={styles.heroActions}>
-                    <button className={styles.heroCta}>
+                    <Link to="/create-outfit" className={styles.heroCta}>
                         <span className={styles.heroCtaText}>Создать комплект</span>
-                    </button>
+                    </Link>
                     <a href="#" className={styles.heroLink}>Смотреть отзывы</a>
                 </div>
             </div>

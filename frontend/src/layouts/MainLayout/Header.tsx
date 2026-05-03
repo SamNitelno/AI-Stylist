@@ -20,9 +20,9 @@ export default function Header() {
                 <div className={styles.headerIcon}>
                     <div className={styles.headerIconShapeMenu}></div>
                 </div>
-                <div className={styles.headerIcon}>
+                <Link to="/dashboard" className={`${styles.headerIcon} ${styles.profileIcon}`}>
                     <div className={styles.headerIconShapeProfile}></div>
-                </div>
+                </Link>
             </div>
         </header>
     )

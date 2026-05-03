@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './HomePage.module.css'
 
 export default function CTASection() {
@@ -5,7 +6,9 @@ export default function CTASection() {
         <section className={styles.cta}>
             <div className={styles.ctaInner}>
                 <h2 className={styles.ctaTitle}>Готовы к примерке?</h2>
-                <button className={styles.ctaButton}>Перейти к примерке</button>
+                <Link to="/create-outfit" className={styles.ctaButton}>
+                    Перейти к примерке
+                </Link>
             </div>
         </section>
     )
