@@ -1,0 +1,2000 @@
+===[None]=====[None]===
+root_id: 1204670156
+brand: PHILIPP PLEIN
+category: кроссовки
+article: 909111181
+name: Кроссовки Stones Runner на низком ходу
+colors: ['черный']
+price: 121963.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9091/part909111/909111181/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9091/part909111/909111181/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9091/part909111/909111181/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9091/part909111/909111181/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1334694953
+brand: VERSACE
+category: кроссовки
+article: 925550568
+name: Кожаные кроссовки Trigreca
+colors: ['белый']
+price: 117473.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9255/part925550/925550568/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9255/part925550/925550568/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9255/part925550/925550568/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9255/part925550/925550568/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1072342053
+brand: Gucci
+category: кроссовки
+article: 894430072
+name: Белые низкие кроссовки с эмбоссированным веб-дизайном
+colors: ['белый']
+price: 99692.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8944/part894430/894430072/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8944/part894430/894430072/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8944/part894430/894430072/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8944/part894430/894430072/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1196103775
+brand: PHILIPP PLEIN
+category: кроссовки
+article: 908443614
+name: Кожаные кроссовки с кристаллами
+colors: ['черный']
+price: 97799.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9084/part908443/908443614/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9084/part908443/908443614/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9084/part908443/908443614/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9084/part908443/908443614/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1198008995
+brand: DOLCE & GABBANA
+category: кроссовки
+article: 908600098
+name: Кроссовки Airmaster
+colors: ['черный']
+price: 95202.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9086/part908600/908600098/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9086/part908600/908600098/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9086/part908600/908600098/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9086/part908600/908600098/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 699896453
+brand: DOLCE & GABBANA
+category: кроссовки
+article: 684164544
+name: Кроссовки кожаные
+colors: ['коричневый']
+price: 95087.0
+image_urls: ['https://basket-33.wbbasket.ru/vol6841/part684164/684164544/images/big/1.webp', 'https://basket-33.wbbasket.ru/vol6841/part684164/684164544/images/big/2.webp', 'https://basket-33.wbbasket.ru/vol6841/part684164/684164544/images/big/3.webp', 'https://basket-33.wbbasket.ru/vol6841/part684164/684164544/images/big/4.webp', 'https://basket-33.wbbasket.ru/vol6841/part684164/684164544/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1353618381
+brand: VERSACE
+category: кроссовки
+article: 927637774
+name: Кроссовки Mercury M_VS_01
+colors: ['синий']
+price: 93398.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9276/part927637/927637774/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9276/part927637/927637774/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9276/part927637/927637774/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9276/part927637/927637774/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9276/part927637/927637774/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1072342103
+brand: Valentino Garavani
+category: кроссовки
+article: 894430093
+name: Мультиколорные низкие кроссовки с VLogo
+colors: ['розовый']
+price: 89964.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8944/part894430/894430093/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8944/part894430/894430093/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8944/part894430/894430093/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8944/part894430/894430093/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1351897428
+brand: New Balance
+category: кроссовки
+article: 927456105
+name: Кроссовки 2002R "Eclipse"
+colors: ['синий']
+price: 82944.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9274/part927456/927456105/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9274/part927456/927456105/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9274/part927456/927456105/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9274/part927456/927456105/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 874707868
+brand: balenciaga
+category: кроссовки
+article: 804083154
+name: Кроссовки из нейлона и сетки
+colors: ['черный']
+price: 79951.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8040/part804083/804083154/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8040/part804083/804083154/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8040/part804083/804083154/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8040/part804083/804083154/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8040/part804083/804083154/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8040/part804083/804083154/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 874744204
+brand: balenciaga
+category: кроссовки
+article: 804130716
+name: Кроссовки Monday
+colors: ['черный']
+price: 78059.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8041/part804130/804130716/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8041/part804130/804130716/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8041/part804130/804130716/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8041/part804130/804130716/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 874705042
+brand: balenciaga
+category: кроссовки
+article: 804079824
+name: Кожаные кроссовки Monday
+colors: ['черный']
+price: 75440.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8040/part804079/804079824/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8040/part804079/804079824/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8040/part804079/804079824/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8040/part804079/804079824/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8040/part804079/804079824/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8040/part804079/804079824/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1088928164
+brand: balenciaga
+category: кроссовки
+article: 896302618
+name: Белые низкие кроссовки с логотипом
+colors: ['белый']
+price: 74560.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8963/part896302/896302618/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8963/part896302/896302618/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8963/part896302/896302618/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8963/part896302/896302618/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1088915193
+brand: balenciaga
+category: кроссовки
+article: 896295662
+name: Черные низкие кроссовки с логотипом
+colors: ['черный']
+price: 74560.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8962/part896295/896295662/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8962/part896295/896295662/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8962/part896295/896295662/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8962/part896295/896295662/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 883562508
+brand: Gucci
+category: кроссовки
+article: 809841633
+name: Кожаные кроссовки
+colors: ['черный']
+price: 72469.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8098/part809841/809841633/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8098/part809841/809841633/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8098/part809841/809841633/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8098/part809841/809841633/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8098/part809841/809841633/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1328848455
+brand: prada
+category: кроссовки
+article: 924994554
+name: Кроссовки Montecarlo Re-Edition Черные
+colors: ['черный']
+price: 71346.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9249/part924994/924994554/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9249/part924994/924994554/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9249/part924994/924994554/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9249/part924994/924994554/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 469938195
+brand: Nike
+category: кроссовки
+article: 467989443
+name: Air Force 1 Ma Low-Top Скейтборд Кроссовки Мужские
+colors: ['черный']
+price: 68231.0
+image_urls: ['https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/1.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/2.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/3.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/4.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/5.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/6.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/7.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/8.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/9.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/10.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/11.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/12.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/13.webp', 'https://basket-26.wbbasket.ru/vol4679/part467989/467989443/images/big/14.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 874875295
+brand: DOLCE & GABBANA
+category: кроссовки
+article: 804282976
+name: Кроссовки
+colors: ['белый']
+price: 67913.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8042/part804282/804282976/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8042/part804282/804282976/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8042/part804282/804282976/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8042/part804282/804282976/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8042/part804282/804282976/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8042/part804282/804282976/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1071033250
+brand: Gucci
+category: кроссовки
+article: 894333952
+name: Черные низкие кроссовки с языком из веб-материала
+colors: ['черный']
+price: 66769.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8943/part894333/894333952/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8943/part894333/894333952/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8943/part894333/894333952/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8943/part894333/894333952/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 422508543
+brand: Burberry
+category: кроссовки
+article: 430955892
+name: Кроссовки шерстяные
+colors: ['бежевый']
+price: 59844.0
+image_urls: ['https://basket-24.wbbasket.ru/vol4309/part430955/430955892/images/big/1.webp', 'https://basket-24.wbbasket.ru/vol4309/part430955/430955892/images/big/2.webp', 'https://basket-24.wbbasket.ru/vol4309/part430955/430955892/images/big/3.webp', 'https://basket-24.wbbasket.ru/vol4309/part430955/430955892/images/big/4.webp', 'https://basket-24.wbbasket.ru/vol4309/part430955/430955892/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 874876439
+brand: DOLCE & GABBANA
+category: кроссовки
+article: 804284536
+name: Кроссовки с логотипом
+colors: ['черный']
+price: 55677.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8042/part804284/804284536/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8042/part804284/804284536/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8042/part804284/804284536/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8042/part804284/804284536/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 713270838
+brand: New Balance
+category: кроссовки
+article: 698215156
+name: STONE ISLAND x NB 574 Running Shoes Unisex Gray
+colors: ['серый']
+price: 61484.0
+image_urls: ['https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/1.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/2.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/3.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/4.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/5.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/6.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/7.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/8.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/9.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/10.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/11.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/12.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/13.webp', 'https://basket-33.wbbasket.ru/vol6982/part698215/698215156/images/big/14.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1352772704
+brand: Off-White
+category: кроссовки
+article: 927578886
+name: Кеды Be Right Back Черный
+colors: ['черный']
+price: 54929.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9275/part927578/927578886/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9275/part927578/927578886/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9275/part927578/927578886/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9275/part927578/927578886/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9275/part927578/927578886/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1352788398
+brand: DOLCE & GABBANA
+category: кроссовки
+article: 927581923
+name: Переплетенные кроссовки
+colors: ['черный']
+price: 54775.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9275/part927581/927581923/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9275/part927581/927581923/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9275/part927581/927581923/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9275/part927581/927581923/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 791958178
+brand: adidas
+category: кроссовки
+article: 768296465
+name: Кроссовки S-Gendo
+colors: ['красный']
+price: 52574.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7682/part768296/768296465/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7682/part768296/768296465/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7682/part768296/768296465/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7682/part768296/768296465/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 170175893
+brand: FABI
+category: кроссовки
+article: 516147175
+name: Кроссовки из натуральной кожи
+colors: ['черный']
+price: 52146.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5161/part516147/516147175/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5161/part516147/516147175/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5161/part516147/516147175/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5161/part516147/516147175/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5161/part516147/516147175/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5161/part516147/516147175/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463950393
+brand: Nike
+category: кроссовки
+article: 844432577
+name: Кроссовки с неровной подошвой для бега
+colors: ['коричневый']
+price: 49515.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432577/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463950398
+brand: adidas
+category: кроссовки
+article: 844432583
+name: Комфортные кроссовки для бега
+colors: ['синий']
+price: 49515.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432583/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463950387
+brand: Nike
+category: кроссовки
+article: 844432571
+name: Кроссовки для повседневного бега
+colors: ['синий']
+price: 49515.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432571/images/big/12.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463950385
+brand: adidas
+category: кроссовки
+article: 844432568
+name: Кроссовки с амортизацией для уличных пробежек
+colors: ['черный']
+price: 49515.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432568/images/big/12.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463950391
+brand: Nike
+category: кроссовки
+article: 844432575
+name: Кроссовки специально для бега и фитнеса
+colors: ['зеленый']
+price: 49515.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432575/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463950394
+brand: adidas
+category: кроссовки
+article: 844432578
+name: Кроссовки для офф-роуд бега на природе
+colors: ['черный']
+price: 49515.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8444/part844432/844432578/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1503000172
+brand: 
+category: кроссовки
+article: 955190497
+name: Кроссовки W REVOLUTION 7, черные
+colors: ['черный']
+price: 47459.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/9.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/10.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/11.webp', 'https://basket-40.wbbasket.ru/vol9551/part955190/955190497/images/big/12.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1201117850
+brand: AMIRI
+category: кроссовки
+article: 908869233
+name: Кроссовки SKEL TOP LOW
+colors: ['черный']
+price: 46390.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9088/part908869/908869233/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9088/part908869/908869233/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9088/part908869/908869233/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9088/part908869/908869233/images/big/4.webp', 'https://basket-39.wbbasket.ru/vol9088/part908869/908869233/images/big/5.webp', 'https://basket-39.wbbasket.ru/vol9088/part908869/908869233/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1353481512
+brand: DOLCE & GABBANA
+category: кроссовки
+article: 927615209
+name: Кроссовки Athletic чёрные
+colors: ['черный']
+price: 46126.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9276/part927615/927615209/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9276/part927615/927615209/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9276/part927615/927615209/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9276/part927615/927615209/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 509238195
+brand: FABI
+category: кроссовки
+article: 516145425
+name: Кроссовки из натуральной кожи
+colors: ['черный']
+price: 44541.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5161/part516145/516145425/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145425/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145425/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145425/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145425/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145425/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 893228764
+brand: puma
+category: кроссовки
+article: 815665297
+name: Кроссовки Levitation
+colors: ['черный']
+price: 44190.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8156/part815665/815665297/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8156/part815665/815665297/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8156/part815665/815665297/images/big/3.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 798226583
+brand: ECCO
+category: кроссовки
+article: 370716331
+name: Golf S3 Коровья кожа Комфортная и Дышащая Низкий Верх
+colors: ['белый']
+price: 43980.0
+image_urls: ['https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/1.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/2.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/3.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/4.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/5.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/6.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/7.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/8.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/9.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/10.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/11.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/12.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/13.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/14.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/15.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/16.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/17.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/18.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/19.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/20.webp', 'https://basket-22.wbbasket.ru/vol3707/part370716/370716331/images/big/21.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958605
+brand: Nike
+category: кроссовки
+article: 817125966
+name: Кроссовки с амортизационной средней подошвой для бега
+colors: ['фиолетовый']
+price: 43466.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/10.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/11.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125966/images/big/12.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958589
+brand: Nike
+category: кроссовки
+article: 817125950
+name: Кроссовки с неровной подошвой для бега
+colors: ['коричневый']
+price: 43466.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125950/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958590
+brand: Nike
+category: кроссовки
+article: 817125951
+name: Комфортные кроссовки для бега
+colors: ['синий']
+price: 43466.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125951/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958601
+brand: Nike
+category: кроссовки
+article: 817125962
+name: Кроссовки для повседневного бега
+colors: ['синий']
+price: 43466.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/10.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/11.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/12.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125962/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958609
+brand: Nike
+category: кроссовки
+article: 817125970
+name: Кроссовки специально для бега и фитнеса
+colors: ['зеленый']
+price: 43466.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8171/part817125/817125970/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 294344876
+brand: FABI
+category: кеды
+article: 317770069
+name: Кеды из натуральной кожи
+colors: ['белый']
+price: 42741.0
+image_urls: ['https://basket-19.wbbasket.ru/vol3177/part317770/317770069/images/big/1.webp', 'https://basket-19.wbbasket.ru/vol3177/part317770/317770069/images/big/2.webp', 'https://basket-19.wbbasket.ru/vol3177/part317770/317770069/images/big/3.webp', 'https://basket-19.wbbasket.ru/vol3177/part317770/317770069/images/big/4.webp', 'https://basket-19.wbbasket.ru/vol3177/part317770/317770069/images/big/5.webp', 'https://basket-19.wbbasket.ru/vol3177/part317770/317770069/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 773550690
+brand: adidas
+category: кроссовки
+article: 754865704
+name: Кроссовки Megaride Moonrubber
+colors: ['серый']
+price: 42671.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7548/part754865/754865704/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7548/part754865/754865704/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7548/part754865/754865704/images/big/3.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 704530178
+brand: New Balance
+category: кроссовки
+article: 689896867
+name: Comme Des Garçons Homme x NB 130 Low Топ Унисекс
+colors: ['черный']
+price: 41725.0
+image_urls: ['https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/1.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/2.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/3.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/4.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/5.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/6.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/7.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/8.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/9.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/10.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/11.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/12.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/13.webp', 'https://basket-33.wbbasket.ru/vol6898/part689896/689896867/images/big/14.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 798226630
+brand: ECCO
+category: кроссовки
+article: 370103115
+name: Дышащий Низкий Топ Спортивная Повседневная Обувь
+colors: ['синий']
+price: 47677.0
+image_urls: ['https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/1.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/2.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/3.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/4.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/5.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/6.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/7.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/8.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/9.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/10.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/11.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/12.webp', 'https://basket-21.wbbasket.ru/vol3701/part370103/370103115/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 585144532
+brand: New Balance
+category: кроссовки
+article: 570580394
+name: Teddy Santis X 998 Made In Usa
+colors: ['коричневый']
+price: 40332.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/6.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/7.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/8.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/9.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/10.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/11.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/12.webp', 'https://basket-29.wbbasket.ru/vol5705/part570580/570580394/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 798223273
+brand: ECCO
+category: кроссовки
+article: 363020374
+name: Striding C Low Top Trail Беговые кроссовки Мужские
+colors: ['зеленый']
+price: 50335.0
+image_urls: ['https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/1.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/2.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/3.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/4.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/5.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/6.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/7.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/8.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/9.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/10.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/11.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/12.webp', 'https://basket-21.wbbasket.ru/vol3630/part363020/363020374/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 798221978
+brand: ECCO
+category: кроссовки
+article: 360852808
+name: Striding C Cow Leather Cushioning Low top Casual
+colors: ['серый']
+price: 51668.0
+image_urls: ['https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/1.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/2.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/3.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/4.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/5.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/6.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/7.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/8.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/9.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/10.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/11.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/12.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/13.webp', 'https://basket-21.wbbasket.ru/vol3608/part360852/360852808/images/big/14.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1330324269
+brand: adidas
+category: кроссовки
+article: 925124775
+name: Вязаные низкие кроссовки
+colors: ['черный']
+price: 38644.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9251/part925124/925124775/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9251/part925124/925124775/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9251/part925124/925124775/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9251/part925124/925124775/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 811653553
+brand: adidas
+category: кроссовки
+article: 784020632
+name: Спортивные кроссовки
+colors: ['серый']
+price: 38094.0
+image_urls: ['https://basket-36.wbbasket.ru/vol7840/part784020/784020632/images/big/1.webp', 'https://basket-36.wbbasket.ru/vol7840/part784020/784020632/images/big/2.webp', 'https://basket-36.wbbasket.ru/vol7840/part784020/784020632/images/big/3.webp', 'https://basket-36.wbbasket.ru/vol7840/part784020/784020632/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 798220534
+brand: New Balance
+category: кроссовки
+article: 307787363
+name: JJJJound X 990v3 Made In Usa 'Brown'
+colors: ['коричневый']
+price: 37655.0
+image_urls: ['https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/1.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/2.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/3.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/4.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/5.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/6.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/7.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/8.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/9.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/10.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/11.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/12.webp', 'https://basket-19.wbbasket.ru/vol3077/part307787/307787363/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 571210526
+brand: BARRACUDA
+category: кеды
+article: 558269149
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 37611.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5582/part558269/558269149/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269149/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269149/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269149/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269149/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269149/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1230385590
+brand: BARRACUDA
+category: кроссовки
+article: 913177081
+name: Кроссовки
+colors: ['зеленый']
+price: 37611.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9131/part913177/913177081/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9131/part913177/913177081/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9131/part913177/913177081/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9131/part913177/913177081/images/big/4.webp', 'https://basket-39.wbbasket.ru/vol9131/part913177/913177081/images/big/5.webp', 'https://basket-39.wbbasket.ru/vol9131/part913177/913177081/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1230385467
+brand: BARRACUDA
+category: кроссовки
+article: 913176488
+name: Кроссовки
+colors: ['черный']
+price: 37611.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9131/part913176/913176488/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9131/part913176/913176488/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9131/part913176/913176488/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9131/part913176/913176488/images/big/4.webp', 'https://basket-39.wbbasket.ru/vol9131/part913176/913176488/images/big/5.webp', 'https://basket-39.wbbasket.ru/vol9131/part913176/913176488/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1230487157
+brand: BARRACUDA
+category: кроссовки
+article: 877182937
+name: Кроссовки
+colors: ['синий']
+price: 37611.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8771/part877182/877182937/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182937/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182937/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182937/images/big/4.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182937/images/big/5.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182937/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1003115491
+brand: BARRACUDA
+category: кроссовки
+article: 877182736
+name: Кроссовки
+colors: ['синий']
+price: 37611.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8771/part877182/877182736/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182736/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182736/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182736/images/big/4.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182736/images/big/5.webp', 'https://basket-39.wbbasket.ru/vol8771/part877182/877182736/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1230487157
+brand: BARRACUDA
+category: кроссовки
+article: 913226840
+name: Кроссовки
+colors: ['коричневый']
+price: 37611.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9132/part913226/913226840/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9132/part913226/913226840/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9132/part913226/913226840/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9132/part913226/913226840/images/big/4.webp', 'https://basket-39.wbbasket.ru/vol9132/part913226/913226840/images/big/5.webp', 'https://basket-39.wbbasket.ru/vol9132/part913226/913226840/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 917979565
+brand: PHILIPP PLEIN
+category: кроссовки
+article: 832558760
+name: Черно-золотые кроссовки The Thunder Stroke Gen X 02
+colors: ['черный']
+price: 37522.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8325/part832558/832558760/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8325/part832558/832558760/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8325/part832558/832558760/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8325/part832558/832558760/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 900969951
+brand: PHILIPP PLEIN
+category: кроссовки
+article: 816828375
+name: Кроссовки с трикотажным верхом
+colors: ['черный']
+price: 36817.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8168/part816828/816828375/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8168/part816828/816828375/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8168/part816828/816828375/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8168/part816828/816828375/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463951547
+brand: Nike
+category: кроссовки
+article: 823068048
+name: Кроссовки с мягким эластичным стелькой для бега
+colors: ['фиолетовый']
+price: 36365.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8230/part823068/823068048/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 882684731
+brand: Boss
+category: кроссовки
+article: 809621481
+name: Кроссовки TTNM Evo
+colors: ['серый']
+price: 35695.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8096/part809621/809621481/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8096/part809621/809621481/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8096/part809621/809621481/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8096/part809621/809621481/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 523077447
+brand: Baldinini
+category: кроссовки
+article: 515995274
+name: Кроссовки из натуральной кожи
+colors: ['бежевый']
+price: 35632.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5159/part515995/515995274/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5159/part515995/515995274/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5159/part515995/515995274/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5159/part515995/515995274/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5159/part515995/515995274/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5159/part515995/515995274/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 751868681
+brand: adidas
+category: кроссовки
+article: 734583536
+name: Кроссовки Nizza
+colors: ['бежевый']
+price: 35497.0
+image_urls: ['https://basket-34.wbbasket.ru/vol7345/part734583/734583536/images/big/1.webp', 'https://basket-34.wbbasket.ru/vol7345/part734583/734583536/images/big/2.webp', 'https://basket-34.wbbasket.ru/vol7345/part734583/734583536/images/big/3.webp', 'https://basket-34.wbbasket.ru/vol7345/part734583/734583536/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965201
+brand: adidas
+category: кроссовки
+article: 856617244
+name: Кроссовки спортивные
+colors: ['зеленый', 'черный']
+price: 35184.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617244/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965204
+brand: adidas
+category: кроссовки
+article: 856617247
+name: Кроссовки спортивные
+colors: ['серый']
+price: 35184.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/12.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/13.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/14.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/15.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/16.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/17.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/18.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617247/images/big/19.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965207
+brand: adidas
+category: кроссовки
+article: 856617250
+name: Кроссовки спортивные
+colors: ['белый', 'черный']
+price: 35184.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617250/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965198
+brand: adidas
+category: кроссовки
+article: 856617240
+name: Кроссовки Retropy E5
+colors: ['бежевый', 'зеленый']
+price: 35184.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/12.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/13.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617240/images/big/14.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965195
+brand: adidas
+category: кроссовки
+article: 856617237
+name: Кроссовки Retropy E5
+colors: ['синий', 'оранжевый', 'бежевый']
+price: 35184.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/12.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617237/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 647861696
+brand: New Balance
+category: кроссовки
+article: 622370008
+name: Кроссовки НБ 530
+colors: ['белый']
+price: 35160.0
+image_urls: ['https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/1.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/2.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/3.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/4.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/5.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/6.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/7.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/8.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/9.webp', 'https://basket-31.wbbasket.ru/vol6223/part622370/622370008/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 859759664
+brand: Nike
+category: кроссовки
+article: 796549398
+name: Легкие удобно носящиеся кроссовки для бега
+colors: ['зеленый']
+price: 34806.0
+image_urls: ['https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/1.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/2.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/3.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/4.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/5.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/6.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/7.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/8.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/9.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549398/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965194
+brand: adidas
+category: кроссовки
+article: 856617236
+name: Кроссовки jogger мужские для спорта
+colors: ['оранжевый', 'серый', 'черный']
+price: 34628.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856617/856617236/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617236/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617236/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856617/856617236/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 795749800
+brand: BARRACUDA
+category: кеды
+article: 500441881
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 34618.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5004/part500441/500441881/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441881/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441881/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441881/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441881/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441881/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 509238222
+brand: BARRACUDA
+category: кроссовки
+article: 500441866
+name: Кеды из натуральной замши
+colors: ['синий']
+price: 34618.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5004/part500441/500441866/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441866/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441866/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441866/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441866/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5004/part500441/500441866/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 858278737
+brand: adidas
+category: кроссовки
+article: 796177557
+name: Легкие кроссовки с поддержкой, стабильные, не утомляют
+colors: ['синий']
+price: 34309.0
+image_urls: ['https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/1.webp', 'https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/2.webp', 'https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/3.webp', 'https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/4.webp', 'https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/5.webp', 'https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/6.webp', 'https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/7.webp', 'https://basket-36.wbbasket.ru/vol7961/part796177/796177557/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 277159830
+brand: BARRACUDA
+category: кеды
+article: 336262561
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 34191.0
+image_urls: ['https://basket-20.wbbasket.ru/vol3362/part336262/336262561/images/big/1.webp', 'https://basket-20.wbbasket.ru/vol3362/part336262/336262561/images/big/2.webp', 'https://basket-20.wbbasket.ru/vol3362/part336262/336262561/images/big/3.webp', 'https://basket-20.wbbasket.ru/vol3362/part336262/336262561/images/big/4.webp', 'https://basket-20.wbbasket.ru/vol3362/part336262/336262561/images/big/5.webp', 'https://basket-20.wbbasket.ru/vol3362/part336262/336262561/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 277159830
+brand: BARRACUDA
+category: кеды
+article: 355774853
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 34191.0
+image_urls: ['https://basket-21.wbbasket.ru/vol3557/part355774/355774853/images/big/1.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774853/images/big/2.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774853/images/big/3.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774853/images/big/4.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774853/images/big/5.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774853/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1504775373
+brand: Armani Exchange
+category: кроссовки
+article: 754904188
+name: Кроссовки XUX090-XV276
+colors: ['черный']
+price: 34140.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7549/part754904/754904188/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904188/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904188/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904188/images/big/4.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904188/images/big/5.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904188/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 859759664
+brand: adidas
+category: кроссовки
+article: 796549413
+name: Классические кроссовки для бега, вечные универсальные
+colors: ['черный']
+price: 33825.0
+image_urls: ['https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/1.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/2.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/3.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/4.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/5.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/6.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/7.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/8.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/9.webp', 'https://basket-36.wbbasket.ru/vol7965/part796549/796549413/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463955643
+brand: BRUNELLO CUCINELLI
+category: кроссовки
+article: 824228441
+name: Мужские Кроссовки,французский синий
+colors: ['синий']
+price: 33742.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8242/part824228/824228441/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 571210509
+brand: Baldinini
+category: кроссовки
+article: 558269132
+name: Кеды из натуральной кожи
+colors: ['бежевый']
+price: 33652.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5582/part558269/558269132/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269132/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269132/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269132/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269132/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269132/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1504775374
+brand: Armani Exchange
+category: кроссовки
+article: 754904206
+name: Кроссовки XUX238-XV907
+colors: ['черный']
+price: 33604.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7549/part754904/754904206/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904206/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904206/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904206/images/big/4.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904206/images/big/5.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904206/images/big/6.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904206/images/big/7.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1504792805
+brand: Armani Exchange
+category: кроссовки
+article: 754904196
+name: Кроссовки XM001683-AF17360 FC074
+colors: ['черный']
+price: 33524.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7549/part754904/754904196/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904196/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904196/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904196/images/big/4.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904196/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1493493670
+brand: adidas
+category: кроссовки
+article: 953039830
+name: Кроссовки Terrex непромокаемые демисезонные
+colors: ['желтый', 'черный']
+price: 33518.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/9.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/10.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/11.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/12.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/13.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/14.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/15.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039830/images/big/16.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1493493670
+brand: adidas
+category: кроссовки
+article: 953039831
+name: Кроссовки Terrex непромокаемые демисезонные
+colors: ['серый', 'черный']
+price: 33518.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/9.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/10.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/11.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/12.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/13.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/14.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/15.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/16.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/17.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/18.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/19.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/20.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/21.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/22.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/23.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/24.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/25.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/26.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/27.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/28.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039831/images/big/29.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1493493670
+brand: adidas
+category: кроссовки
+article: 953039829
+name: Кроссовки Terrex непромокаемые демисезонные
+colors: ['красный', 'черный']
+price: 33518.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/9.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/10.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/11.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/12.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/13.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/14.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/15.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/16.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/17.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/18.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/19.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/20.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/21.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/22.webp', 'https://basket-40.wbbasket.ru/vol9530/part953039/953039829/images/big/23.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463964999
+brand: Premiata
+category: кроссовки
+article: 824242655
+name: Кроссовки
+colors: ['белый', 'голубой', 'желтый']
+price: 33494.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242655/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965005
+brand: Premiata
+category: кроссовки
+article: 824242661
+name: Кроссовки
+colors: ['черный']
+price: 33494.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242661/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965003
+brand: Premiata
+category: кроссовки
+article: 824242659
+name: Кроссовки
+colors: ['синий']
+price: 33494.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8242/part824242/824242659/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242659/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242659/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242659/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242659/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242659/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8242/part824242/824242659/images/big/7.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 370717331
+brand: Baldinini
+category: кеды
+article: 378597486
+name: Кеды из натуральной кожи
+colors: ['белый']
+price: 33336.0
+image_urls: ['https://basket-22.wbbasket.ru/vol3785/part378597/378597486/images/big/1.webp', 'https://basket-22.wbbasket.ru/vol3785/part378597/378597486/images/big/2.webp', 'https://basket-22.wbbasket.ru/vol3785/part378597/378597486/images/big/3.webp', 'https://basket-22.wbbasket.ru/vol3785/part378597/378597486/images/big/4.webp', 'https://basket-22.wbbasket.ru/vol3785/part378597/378597486/images/big/5.webp', 'https://basket-22.wbbasket.ru/vol3785/part378597/378597486/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 319328060
+brand: BARRACUDA
+category: кроссовки
+article: 558268988
+name: Кроссовки из натуральной кожи
+colors: ['коричневый']
+price: 33112.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5582/part558268/558268988/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268988/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268988/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268988/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268988/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268988/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463955624
+brand: balenciaga
+category: кроссовки
+article: 823081503
+name: Кроссовки Track
+colors: ['серый']
+price: 32797.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8230/part823081/823081503/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 571210368
+brand: BARRACUDA
+category: кеды
+article: 558268991
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 32730.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5582/part558268/558268991/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268991/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268991/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268991/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268991/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5582/part558268/558268991/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463954613
+brand: da fu ni DAPHNE
+category: кроссовки
+article: 856633515
+name: Весенние мужские кроссовки 2025
+colors: ['черный']
+price: 32644.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633515/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463954606
+brand: da fu ni DAPHNE
+category: кроссовки
+article: 856633508
+name: Беговые кроссовки 2025
+colors: ['зеленый']
+price: 32644.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633508/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 888393018
+brand: 
+category: кроссовки
+article: 813096593
+name: Кроссовки серые Hackett London Chad Soft
+colors: ['серый']
+price: 32580.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8130/part813096/813096593/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 706500418
+brand: New Balance
+category: кроссовки
+article: 692062274
+name: Run The Boroughs X 730 Made In
+colors: ['синий']
+price: 32566.0
+image_urls: ['https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/1.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/2.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/3.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/4.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/5.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/6.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/7.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/8.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/9.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/10.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/11.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/12.webp', 'https://basket-33.wbbasket.ru/vol6920/part692062/692062274/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1368943999
+brand: FABI
+category: кроссовки
+article: 355774875
+name: Кроссовки
+colors: ['бежевый']
+price: 32481.0
+image_urls: ['https://basket-21.wbbasket.ru/vol3557/part355774/355774875/images/big/1.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774875/images/big/2.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774875/images/big/3.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774875/images/big/4.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774875/images/big/5.webp', 'https://basket-21.wbbasket.ru/vol3557/part355774/355774875/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463956662
+brand: balenciaga
+category: кроссовки
+article: 817219681
+name: кроссовки
+colors: ['черный']
+price: 32360.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/10.webp', 'https://basket-37.wbbasket.ru/vol8172/part817219/817219681/images/big/11.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463954607
+brand: da fu ni DAPHNE
+category: кроссовки
+article: 856633509
+name: Беговые кроссовки 2025
+colors: ['черный']
+price: 32206.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856633/856633509/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463950281
+brand: balenciaga
+category: кроссовки
+article: 822937095
+name: кроссовки
+colors: ['серый']
+price: 32183.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/10.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/11.webp', 'https://basket-37.wbbasket.ru/vol8229/part822937/822937095/images/big/12.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1504792802
+brand: Armani Exchange
+category: кроссовки
+article: 754904193
+name: Кроссовки XUX219-XV857 MZ265
+colors: ['бежевый', 'серый']
+price: 32009.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7549/part754904/754904193/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904193/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904193/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904193/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463955865
+brand: Nike
+category: кроссовки
+article: 856638995
+name: кроссовки INITIATOR
+colors: ['красный', 'белый', 'серый', 'черный']
+price: 31935.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856638/856638995/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 301806294
+brand: Nike
+category: кроссовки
+article: 320398587
+name: Кроссовки AIR JORDAN 2 RETRO LOW
+colors: ['серый', 'черный']
+price: 31843.0
+image_urls: ['https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/1.webp', 'https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/2.webp', 'https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/3.webp', 'https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/4.webp', 'https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/5.webp', 'https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/6.webp', 'https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/7.webp', 'https://basket-19.wbbasket.ru/vol3203/part320398/320398587/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 333391434
+brand: Nike
+category: кроссовки
+article: 418641801
+name: Кроссовки Air More Uptempo Low
+colors: ['синий', 'белый']
+price: 31695.0
+image_urls: ['https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/1.webp', 'https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/2.webp', 'https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/3.webp', 'https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/4.webp', 'https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/5.webp', 'https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/6.webp', 'https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/7.webp', 'https://basket-24.wbbasket.ru/vol4186/part418641/418641801/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1451621541
+brand: ASH
+category: кроссовки
+article: 944388653
+name: Кроссовки
+colors: ['серый']
+price: 31690.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388653/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 571210441
+brand: BARRACUDA
+category: кроссовки
+article: 558269091
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 31672.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5582/part558269/558269091/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269091/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269091/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269091/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269091/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269091/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 571210752
+brand: FABI
+category: кроссовки
+article: 558269363
+name: Кроссовки
+colors: ['черный']
+price: 31198.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5582/part558269/558269363/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269363/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269363/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269363/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269363/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269363/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 567279174
+brand: adidas
+category: кроссовки
+article: 554328058
+name: Кроссовки Originals NMD CS2
+colors: ['серый']
+price: 37145.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/6.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/7.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/8.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/9.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/10.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/11.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/12.webp', 'https://basket-29.wbbasket.ru/vol5543/part554328/554328058/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 532550674
+brand: 
+category: кроссовки
+article: 524990433
+name: Кроссовки New Balance Fresh Foam X More V3
+colors: ['зеленый', 'бежевый', 'белый', 'серый']
+price: 30963.0
+image_urls: ['https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/1.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/2.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/3.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/4.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/5.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/6.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/7.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/8.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/9.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/10.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/11.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/12.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/13.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/14.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/15.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/16.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/17.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/18.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/19.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/20.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/21.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990433/images/big/22.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 186962536
+brand: AKU
+category: кроссовки
+article: 206268446
+name: Треккинговые кроссовки ROCKET DFS GTX
+colors: ['желтый', 'синий']
+price: 30904.0
+image_urls: ['https://basket-14.wbbasket.ru/vol2062/part206268/206268446/images/big/1.webp', 'https://basket-14.wbbasket.ru/vol2062/part206268/206268446/images/big/2.webp', 'https://basket-14.wbbasket.ru/vol2062/part206268/206268446/images/big/3.webp', 'https://basket-14.wbbasket.ru/vol2062/part206268/206268446/images/big/4.webp', 'https://basket-14.wbbasket.ru/vol2062/part206268/206268446/images/big/5.webp', 'https://basket-14.wbbasket.ru/vol2062/part206268/206268446/images/big/6.webp', 'https://basket-14.wbbasket.ru/vol2062/part206268/206268446/images/big/7.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 798220644
+brand: New Balance
+category: кроссовки
+article: 307790157
+name: 990v2 Kith Tannin
+colors: ['коричневый']
+price: 48099.0
+image_urls: ['https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/1.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/2.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/3.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/4.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/5.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/6.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/7.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/8.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/9.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/10.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/11.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/12.webp', 'https://basket-19.wbbasket.ru/vol3077/part307790/307790157/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 894254863
+brand: 
+category: кроссовки
+article: 815252356
+name: Кроссовки бежевые Hackett Chad active
+colors: ['бежевый']
+price: 30699.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8152/part815252/815252356/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 757288492
+brand: On
+category: кроссовки
+article: 739748707
+name: Cloudnova Rush Z5 'Pearl Black'
+colors: ['черный']
+price: 30644.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/4.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/5.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/6.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/7.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/8.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/9.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/10.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/11.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/12.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/13.webp', 'https://basket-35.wbbasket.ru/vol7397/part739748/739748707/images/big/14.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 707431588
+brand: New Balance
+category: кроссовки
+article: 692967413
+name: Carhartt Wip X 990v6 Made In Usa
+colors: ['зеленый']
+price: 51668.0
+image_urls: ['https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/1.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/2.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/3.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/4.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/5.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/6.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/7.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/8.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/9.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/10.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/11.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/12.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/13.webp', 'https://basket-33.wbbasket.ru/vol6929/part692967/692967413/images/big/14.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965262
+brand: puma
+category: кроссовки
+article: 856683906
+name: кроссовки
+colors: ['оранжевый']
+price: 30422.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683906/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965260
+brand: puma
+category: кроссовки
+article: 856683904
+name: кроссовки
+colors: ['черный']
+price: 30422.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683904/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965261
+brand: puma
+category: кроссовки
+article: 856683905
+name: кроссовки
+colors: ['черный']
+price: 30422.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683905/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463965259
+brand: puma
+category: кроссовки
+article: 856683903
+name: кроссовки
+colors: ['серый']
+price: 30422.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856683/856683903/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 944242377
+brand: Baldinini
+category: кроссовки
+article: 847149232
+name: Кроссовки
+colors: ['синий']
+price: 30351.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8471/part847149/847149232/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958936
+brand: 
+category: кроссовки
+article: 856710240
+name: кроссовки
+colors: ['коричневый']
+price: 30269.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8567/part856710/856710240/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 733012322
+brand: 
+category: кроссовки
+article: 714647932
+name: Туфли Louis Vuitton
+colors: ['голубой']
+price: 30162.0
+image_urls: ['https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/1.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/2.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/3.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/4.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/5.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/6.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/7.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/8.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/9.webp', 'https://basket-34.wbbasket.ru/vol7146/part714647/714647932/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 773517523
+brand: adidas
+category: кроссовки
+article: 754831162
+name: Кроссовки Moon Boot
+colors: ['черный']
+price: 30105.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7548/part754831/754831162/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7548/part754831/754831162/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7548/part754831/754831162/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7548/part754831/754831162/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 550252562
+brand: Giampieronicola
+category: кроссовки
+article: 539113039
+name: Кроссовки
+colors: ['бежевый', 'белый']
+price: 29954.0
+image_urls: ['https://basket-28.wbbasket.ru/vol5391/part539113/539113039/images/big/1.webp', 'https://basket-28.wbbasket.ru/vol5391/part539113/539113039/images/big/2.webp', 'https://basket-28.wbbasket.ru/vol5391/part539113/539113039/images/big/3.webp', 'https://basket-28.wbbasket.ru/vol5391/part539113/539113039/images/big/4.webp', 'https://basket-28.wbbasket.ru/vol5391/part539113/539113039/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 56004988
+brand: Nike
+category: кроссовки
+article: 70719820
+name: Кроссовки
+colors: ['черный']
+price: 29699.0
+image_urls: ['https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/1.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/2.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/3.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/4.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/5.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/6.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/7.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/8.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/9.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/10.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/11.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/12.webp', 'https://basket-04.wbbasket.ru/vol707/part70719/70719820/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 571210526
+brand: BARRACUDA
+category: кеды
+article: 558269427
+name: Кеды из натуральной кожи
+colors: ['синий']
+price: 29693.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5582/part558269/558269427/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269427/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269427/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269427/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269427/images/big/5.webp', 'https://basket-29.wbbasket.ru/vol5582/part558269/558269427/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 523302355
+brand: ASH
+category: кроссовки
+article: 516871987
+name: Кроссовки
+colors: ['серый', 'белый']
+price: 29690.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/6.webp', 'https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/7.webp', 'https://basket-27.wbbasket.ru/vol5168/part516871/516871987/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 888408956
+brand: 
+category: кроссовки
+article: 813115137
+name: Кроссовки Hackett London Chad Active
+colors: ['коричневый']
+price: 29618.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8131/part813115/813115137/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1451621480
+brand: ASH
+category: кроссовки
+article: 944388636
+name: Кроссовки
+colors: ['коричневый', 'красный']
+price: 29590.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388636/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 893102284
+brand: MERRELL
+category: кроссовки
+article: 815584412
+name: Серые панельные кроссовки
+colors: ['серый']
+price: 29511.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8155/part815584/815584412/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8155/part815584/815584412/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8155/part815584/815584412/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8155/part815584/815584412/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8155/part815584/815584412/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1445373782
+brand: HOKA ONE ONE
+category: кроссовки
+article: 943584363
+name: Спортивные кроссовки Hoka Clifton 10 WIDE с широкой колодкой
+colors: ['белый', 'синий']
+price: 29484.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9435/part943584/943584363/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1504792812
+brand: Armani Exchange
+category: кроссовки
+article: 754904204
+name: Кроссовки XUX017-XCC68
+colors: ['черный']
+price: 29282.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7549/part754904/754904204/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904204/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904204/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904204/images/big/4.webp', 'https://basket-35.wbbasket.ru/vol7549/part754904/754904204/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958831
+brand: balenciaga
+category: кроссовки
+article: 847469579
+name: Track
+colors: ['серый']
+price: 29265.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8474/part847469/847469579/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8474/part847469/847469579/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8474/part847469/847469579/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8474/part847469/847469579/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8474/part847469/847469579/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8474/part847469/847469579/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463956743
+brand: FABR
+category: кроссовки
+article: 828231004
+name: Амортизирующие кроссовки для бега
+colors: ['белый']
+price: 29052.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8282/part828231/828231004/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1451621565
+brand: ASH
+category: кроссовки
+article: 944388658
+name: Кроссовки
+colors: ['желтый', 'белый']
+price: 28890.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388658/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958848
+brand: Nike
+category: кроссовки
+article: 847700091
+name: Кроссовки для прогулок по магазинам в свободное время
+colors: ['черный']
+price: 28851.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700091/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958862
+brand: Nike
+category: кроссовки
+article: 847700106
+name: Кроссовки, идеально подстраивающиеся, для отдыха
+colors: ['фиолетовый']
+price: 28804.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8477/part847700/847700106/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 502181678
+brand: New Balance
+category: кроссовки
+article: 397503087
+name: Кроссовки 2002r "Light Grey"
+colors: ['серый']
+price: 28760.0
+image_urls: ['https://basket-23.wbbasket.ru/vol3975/part397503/397503087/images/big/1.webp', 'https://basket-23.wbbasket.ru/vol3975/part397503/397503087/images/big/2.webp', 'https://basket-23.wbbasket.ru/vol3975/part397503/397503087/images/big/3.webp', 'https://basket-23.wbbasket.ru/vol3975/part397503/397503087/images/big/4.webp', 'https://basket-23.wbbasket.ru/vol3975/part397503/397503087/images/big/5.webp', 'https://basket-23.wbbasket.ru/vol3975/part397503/397503087/images/big/6.webp', 'https://basket-23.wbbasket.ru/vol3975/part397503/397503087/images/big/7.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460345974
+brand: Karl Lagerfeld
+category: кроссовки
+article: 817677912
+name: Кроссовки белый
+colors: ['белый']
+price: 28745.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8176/part817677/817677912/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8176/part817677/817677912/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8176/part817677/817677912/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8176/part817677/817677912/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8176/part817677/817677912/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463951625
+brand: COOCCO
+category: кроссовки
+article: 844272163
+name: Дышащие кроссовки
+colors: ['синий']
+price: 28532.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/12.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272163/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463951627
+brand: COOCCO
+category: кроссовки
+article: 844272165
+name: Дышащие кроссовки
+colors: ['черный']
+price: 28532.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8442/part844272/844272165/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1327100541
+brand: New Balance
+category: кроссовки
+article: 924797084
+name: Кроссовки 2002R "Marblehead"
+colors: ['серый']
+price: 28367.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9247/part924797/924797084/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9247/part924797/924797084/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9247/part924797/924797084/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9247/part924797/924797084/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 523112831
+brand: BARRACUDA
+category: кроссовки
+article: 516145579
+name: Кроссовки из натуральной кожи
+colors: ['черный']
+price: 28343.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5161/part516145/516145579/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145579/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145579/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145579/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145579/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5161/part516145/516145579/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463952638
+brand: Nike
+category: кроссовки
+article: 823074547
+name: Кроссовки с дышащими отверстиями для бега
+colors: ['фиолетовый']
+price: 28331.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8230/part823074/823074547/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 509228350
+brand: Baldinini
+category: кроссовки
+article: 500429497
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 28206.0
+image_urls: ['https://basket-27.wbbasket.ru/vol5004/part500429/500429497/images/big/1.webp', 'https://basket-27.wbbasket.ru/vol5004/part500429/500429497/images/big/2.webp', 'https://basket-27.wbbasket.ru/vol5004/part500429/500429497/images/big/3.webp', 'https://basket-27.wbbasket.ru/vol5004/part500429/500429497/images/big/4.webp', 'https://basket-27.wbbasket.ru/vol5004/part500429/500429497/images/big/5.webp', 'https://basket-27.wbbasket.ru/vol5004/part500429/500429497/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 233412384
+brand: Principe Di Bologna
+category: кроссовки
+article: 256995130
+name: Кроссовки из натуральной кожи
+colors: ['черный']
+price: 28206.0
+image_urls: ['https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/1.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/2.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/3.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/4.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/5.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/6.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/7.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/8.webp', 'https://basket-16.wbbasket.ru/vol2569/part256995/256995130/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463958743
+brand: Nike
+category: кроссовки
+article: 828233731
+name: Кроссовки Air Force 1（Распродажа инвентаря）
+colors: ['коричневый']
+price: 28178.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8282/part828233/828233731/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8282/part828233/828233731/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8282/part828233/828233731/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8282/part828233/828233731/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8282/part828233/828233731/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 532557864
+brand: 
+category: кроссовки
+article: 524996182
+name: Кроссовки NB 574
+colors: ['черный', 'серый']
+price: 27873.0
+image_urls: ['https://basket-28.wbbasket.ru/vol5249/part524996/524996182/images/big/1.webp', 'https://basket-28.wbbasket.ru/vol5249/part524996/524996182/images/big/2.webp', 'https://basket-28.wbbasket.ru/vol5249/part524996/524996182/images/big/3.webp', 'https://basket-28.wbbasket.ru/vol5249/part524996/524996182/images/big/4.webp', 'https://basket-28.wbbasket.ru/vol5249/part524996/524996182/images/big/5.webp', 'https://basket-28.wbbasket.ru/vol5249/part524996/524996182/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 532550674
+brand: 
+category: кроссовки
+article: 524990431
+name: Кроссовки New Balance Fresh Foam X More V3
+colors: ['красный', 'белый', 'черный']
+price: 27836.0
+image_urls: ['https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/1.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/2.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/3.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/4.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/5.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/6.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/7.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/8.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/9.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/10.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/11.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/12.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/13.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/14.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/15.webp', 'https://basket-28.wbbasket.ru/vol5249/part524990/524990431/images/big/16.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 549240053
+brand: adidas
+category: кроссовки
+article: 537978974
+name: Кроссовки Originals x MARATHON TECH
+colors: ['синий']
+price: 27829.0
+image_urls: ['https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/1.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/2.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/3.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/4.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/5.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/6.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/7.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/8.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/9.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/10.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/11.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/12.webp', 'https://basket-28.wbbasket.ru/vol5379/part537978/537978974/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1345977332
+brand: adidas
+category: кроссовки
+article: 926963775
+name: Кроссовки Megaride F50 KJ4419
+colors: ['черный', 'синий']
+price: 27707.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9269/part926963/926963775/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9269/part926963/926963775/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9269/part926963/926963775/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9269/part926963/926963775/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9269/part926963/926963775/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9269/part926963/926963775/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 545448319
+brand: adidas
+category: кроссовки
+article: 536105312
+name: Twinstrike A D White Red
+colors: ['белый']
+price: 45069.0
+image_urls: ['https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/1.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/2.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/3.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/4.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/5.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/6.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/7.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/8.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/9.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/10.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/11.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/12.webp', 'https://basket-28.wbbasket.ru/vol5361/part536105/536105312/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 936402996
+brand: Hugo Boss
+category: кроссовки
+article: 844983236
+name: Кроссовки x
+colors: ['синий']
+price: 27584.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/12.webp', 'https://basket-38.wbbasket.ru/vol8449/part844983/844983236/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 773742358
+brand: New Balance
+category: кроссовки
+article: 755160722
+name: Кроссовки низкие панельные 990
+colors: ['черный']
+price: 27442.0
+image_urls: ['https://basket-35.wbbasket.ru/vol7551/part755160/755160722/images/big/1.webp', 'https://basket-35.wbbasket.ru/vol7551/part755160/755160722/images/big/2.webp', 'https://basket-35.wbbasket.ru/vol7551/part755160/755160722/images/big/3.webp', 'https://basket-35.wbbasket.ru/vol7551/part755160/755160722/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1463966430
+brand: ASICS
+category: кроссовки
+article: 845708846
+name: Кроссовки new balance 530
+colors: ['белый']
+price: 27303.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8457/part845708/845708846/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 888538245
+brand: 
+category: кроссовки
+article: 813215368
+name: Кроссовки Hackett London Keston Tape
+colors: ['зеленый', 'белый', 'синий', 'бежевый']
+price: 27097.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8132/part813215/813215368/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1374013473
+brand: 
+category: кроссовки
+article: 932186264
+name: Лёгкие кеды, нет тяжести долго носить
+colors: ['черный']
+price: 27032.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9321/part932186/932186264/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 956332604
+brand: lacoste
+category: кроссовки
+article: 854516853
+name: Кроссовки L003 2K24 124 1 SMA
+colors: ['белый']
+price: 26768.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/12.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/13.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/14.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/15.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516853/images/big/16.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 857501599
+brand: 
+category: кроссовки
+article: 795966792
+name: Черно-белые контрастные дышащие кроссовки
+colors: ['черный']
+price: 26574.0
+image_urls: ['https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/1.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/2.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/3.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/4.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/5.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/6.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/7.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/8.webp', 'https://basket-36.wbbasket.ru/vol7959/part795966/795966792/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1393938557
+brand: 
+category: кроссовки
+article: 936408587
+name: Дышащие сетчатые кроссовки для поездки на работу
+colors: ['зеленый']
+price: 26571.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/9.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/10.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/11.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/12.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/13.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/14.webp', 'https://basket-40.wbbasket.ru/vol9364/part936408/936408587/images/big/15.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1205953828
+brand: PLEIN SPORT
+category: кроссовки
+article: 909296492
+name: Кроссовки Runner Tiger
+colors: ['белый']
+price: 26474.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9092/part909296/909296492/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9092/part909296/909296492/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9092/part909296/909296492/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9092/part909296/909296492/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 708369416
+brand: New Balance
+category: кроссовки
+article: 693275247
+name: 860 Comme des Garçons Homme x 860 New Balancev2 'Black Grey'
+colors: ['серый']
+price: 26359.0
+image_urls: ['https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/1.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/2.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/3.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/4.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/5.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/6.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/7.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/8.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/9.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/10.webp', 'https://basket-33.wbbasket.ru/vol6932/part693275/693275247/images/big/11.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 620773033
+brand: Nike
+category: кроссовки
+article: 600702813
+name: Кроссовки для бега ZOOM FLY 5
+colors: ['черный']
+price: 26256.0
+image_urls: ['https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/1.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/2.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/3.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/4.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/5.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/6.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/7.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/8.webp', 'https://basket-30.wbbasket.ru/vol6007/part600702/600702813/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 200220894
+brand: Nike
+category: кроссовки
+article: 242201725
+name: Кроссовки для бега REACT VISION
+colors: ['черный']
+price: 26207.0
+image_urls: ['https://basket-16.wbbasket.ru/vol2422/part242201/242201725/images/big/1.webp', 'https://basket-16.wbbasket.ru/vol2422/part242201/242201725/images/big/2.webp', 'https://basket-16.wbbasket.ru/vol2422/part242201/242201725/images/big/3.webp', 'https://basket-16.wbbasket.ru/vol2422/part242201/242201725/images/big/4.webp', 'https://basket-16.wbbasket.ru/vol2422/part242201/242201725/images/big/5.webp', 'https://basket-16.wbbasket.ru/vol2422/part242201/242201725/images/big/6.webp', 'https://basket-16.wbbasket.ru/vol2422/part242201/242201725/images/big/7.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1332314204
+brand: Emporio Armani
+category: кроссовки
+article: 925249282
+name: Кожаные кроссовки
+colors: ['черный']
+price: 26166.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9252/part925249/925249282/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9252/part925249/925249282/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9252/part925249/925249282/images/big/3.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460340181
+brand: Nike
+category: кроссовки
+article: 856627315
+name: кроссовки INITIATOR
+colors: ['белый']
+price: 26027.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856627/856627315/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 240622503
+brand: Principe Di Bologna
+category: кеды
+article: 262933314
+name: Кеды из натуральной кожи
+colors: ['черный']
+price: 25911.0
+image_urls: ['https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/1.webp', 'https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/2.webp', 'https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/3.webp', 'https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/4.webp', 'https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/5.webp', 'https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/6.webp', 'https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/7.webp', 'https://basket-17.wbbasket.ru/vol2629/part262933/262933314/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1070776587
+brand: puma
+category: кроссовки
+article: 894309816
+name: Кроссовки Beisser
+colors: ['черный']
+price: 25858.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8943/part894309/894309816/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8943/part894309/894309816/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8943/part894309/894309816/images/big/3.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1493533663
+brand: 
+category: кроссовки
+article: 953079287
+name: Кроссовки женские спортивные
+colors: ['черный']
+price: 25803.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/9.webp', 'https://basket-40.wbbasket.ru/vol9530/part953079/953079287/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 805212923
+brand: Nike
+category: кроссовки
+article: 781068181
+name: Кроссовки AIr Jordan 1 Low Q54 ART.CZ4155-100
+colors: ['бежевый', 'коричневый']
+price: 25546.0
+image_urls: ['https://basket-36.wbbasket.ru/vol7810/part781068/781068181/images/big/1.webp', 'https://basket-36.wbbasket.ru/vol7810/part781068/781068181/images/big/2.webp', 'https://basket-36.wbbasket.ru/vol7810/part781068/781068181/images/big/3.webp', 'https://basket-36.wbbasket.ru/vol7810/part781068/781068181/images/big/4.webp', 'https://basket-36.wbbasket.ru/vol7810/part781068/781068181/images/big/5.webp', 'https://basket-36.wbbasket.ru/vol7810/part781068/781068181/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 798224976
+brand: ECCO
+category: кроссовки
+article: 366538936
+name: BIOM 2.1 X Mountain Low Top Hiking Shoes Men's Black
+colors: ['черный']
+price: 29830.0
+image_urls: ['https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/1.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/2.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/3.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/4.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/5.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/6.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/7.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/8.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/9.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/10.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/11.webp', 'https://basket-21.wbbasket.ru/vol3665/part366538/366538936/images/big/12.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460342113
+brand: adidas
+category: кроссовки
+article: 856662313
+name: Кроссовки Terrex демисезонные
+colors: ['черный']
+price: 25401.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662313/images/big/11.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460342116
+brand: adidas
+category: кроссовки
+article: 856662316
+name: Кроссовки Terrex демисезонные
+colors: ['черный']
+price: 25401.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8566/part856662/856662316/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 596313024
+brand: 
+category: кеды
+article: 580762456
+name: Не поскользящиеся износостойкие кроссовки для работы
+colors: ['черный']
+price: 25264.0
+image_urls: ['https://basket-29.wbbasket.ru/vol5807/part580762/580762456/images/big/1.webp', 'https://basket-29.wbbasket.ru/vol5807/part580762/580762456/images/big/2.webp', 'https://basket-29.wbbasket.ru/vol5807/part580762/580762456/images/big/3.webp', 'https://basket-29.wbbasket.ru/vol5807/part580762/580762456/images/big/4.webp', 'https://basket-29.wbbasket.ru/vol5807/part580762/580762456/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1451621338
+brand: ASH
+category: кроссовки
+article: 944388588
+name: Кроссовки
+colors: ['серый', 'черный']
+price: 25190.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388588/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1451622907
+brand: ASH
+category: кроссовки
+article: 944388678
+name: Кроссовки
+colors: ['серый']
+price: 25190.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388678/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1492661410
+brand: BAASPLOA
+category: кроссовки
+article: 952841243
+name: Кроссовки демисезонные классические
+colors: ['серый']
+price: 25105.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/8.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/9.webp', 'https://basket-40.wbbasket.ru/vol9528/part952841/952841243/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460355539
+brand: puma
+category: кеды
+article: 820308024
+name: Кроссовки для отдыха,нежный бутон
+colors: ['коричневый']
+price: 25058.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8203/part820308/820308024/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 445072556
+brand: Altra
+category: кроссовки
+article: 455343085
+name: Кроссовки мужские OLYMPUS 6 HIKE LOW GTX
+colors: ['черный']
+price: 25047.0
+image_urls: ['https://basket-25.wbbasket.ru/vol4553/part455343/455343085/images/big/1.webp', 'https://basket-25.wbbasket.ru/vol4553/part455343/455343085/images/big/2.webp', 'https://basket-25.wbbasket.ru/vol4553/part455343/455343085/images/big/3.webp', 'https://basket-25.wbbasket.ru/vol4553/part455343/455343085/images/big/4.webp', 'https://basket-25.wbbasket.ru/vol4553/part455343/455343085/images/big/5.webp', 'https://basket-25.wbbasket.ru/vol4553/part455343/455343085/images/big/6.webp', 'https://basket-25.wbbasket.ru/vol4553/part455343/455343085/images/big/7.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 281782902
+brand: New Balance
+category: кроссовки
+article: 301483826
+name: Кроссовки Edition Rc Elite V2 Sneakers Msrcelso
+colors: ['красный', 'зеленый']
+price: 25044.0
+image_urls: ['https://basket-18.wbbasket.ru/vol3014/part301483/301483826/images/big/1.webp', 'https://basket-18.wbbasket.ru/vol3014/part301483/301483826/images/big/2.webp', 'https://basket-18.wbbasket.ru/vol3014/part301483/301483826/images/big/3.webp', 'https://basket-18.wbbasket.ru/vol3014/part301483/301483826/images/big/4.webp', 'https://basket-18.wbbasket.ru/vol3014/part301483/301483826/images/big/5.webp', 'https://basket-18.wbbasket.ru/vol3014/part301483/301483826/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 920082416
+brand: puma
+category: кроссовки
+article: 834423517
+name: Кроссовки с логотипом
+colors: ['черный']
+price: 24890.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8344/part834423/834423517/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8344/part834423/834423517/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8344/part834423/834423517/images/big/3.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460346005
+brand: Nike
+category: кроссовки
+article: 826352622
+name: Кроссовки Air Jordan AJ4 Retro
+colors: ['черный']
+price: 24881.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8263/part826352/826352622/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8263/part826352/826352622/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8263/part826352/826352622/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8263/part826352/826352622/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8263/part826352/826352622/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8263/part826352/826352622/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1073148882
+brand: adidas
+category: кроссовки
+article: 894470362
+name: Кроссовки Gazelle Кремово-белый Чёрный
+colors: ['белый']
+price: 24868.0
+image_urls: ['https://basket-39.wbbasket.ru/vol8944/part894470/894470362/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol8944/part894470/894470362/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol8944/part894470/894470362/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol8944/part894470/894470362/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1205138102
+brand: PLEIN SPORT
+category: кроссовки
+article: 909148903
+name: Кроссовки Thunder Force Genx 01 Runner Edition
+colors: ['черный']
+price: 24846.0
+image_urls: ['https://basket-39.wbbasket.ru/vol9091/part909148/909148903/images/big/1.webp', 'https://basket-39.wbbasket.ru/vol9091/part909148/909148903/images/big/2.webp', 'https://basket-39.wbbasket.ru/vol9091/part909148/909148903/images/big/3.webp', 'https://basket-39.wbbasket.ru/vol9091/part909148/909148903/images/big/4.webp', 'https://basket-39.wbbasket.ru/vol9091/part909148/909148903/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 258861384
+brand: adidas
+category: кроссовки
+article: 699098274
+name: Кроссовки для бега Ultraboost 5
+colors: ['черный']
+price: 24841.0
+image_urls: ['https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/1.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/2.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/3.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/4.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/5.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/6.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/7.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/8.webp', 'https://basket-33.wbbasket.ru/vol6990/part699098/699098274/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1451623012
+brand: ASH
+category: кроссовки
+article: 944388700
+name: Кроссовки
+colors: ['коричневый']
+price: 24790.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/6.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/7.webp', 'https://basket-40.wbbasket.ru/vol9443/part944388/944388700/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 466253124
+brand: Nike
+category: кроссовки
+article: 466108455
+name: Кроссовки x Air Max 90
+colors: ['серый']
+price: 24760.0
+image_urls: ['https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/1.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/2.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/3.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/4.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/5.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/6.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/7.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/8.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/9.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/10.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/11.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/12.webp', 'https://basket-26.wbbasket.ru/vol4661/part466108/466108455/images/big/13.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460347383
+brand: 
+category: кроссовки
+article: 822595160
+name: Кроссовки kerna черный
+colors: ['черный']
+price: 24716.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/8.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/9.webp', 'https://basket-37.wbbasket.ru/vol8225/part822595/822595160/images/big/10.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 956332617
+brand: lacoste
+category: кроссовки
+article: 854516863
+name: Кроссовки L003 Neo 125 4 SMA
+colors: ['бежевый', 'серый']
+price: 24626.0
+image_urls: ['https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/1.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/2.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/3.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/4.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/5.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/6.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/7.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/8.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/9.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/10.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/11.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/12.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/13.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/14.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/15.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/16.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/17.webp', 'https://basket-38.wbbasket.ru/vol8545/part854516/854516863/images/big/18.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1502977155
+brand: Nike
+category: кроссовки
+article: 955179907
+name: Nike-Кроссовки мужские летние
+colors: ['черный']
+price: 24527.0
+image_urls: ['https://basket-40.wbbasket.ru/vol9551/part955179/955179907/images/big/1.webp', 'https://basket-40.wbbasket.ru/vol9551/part955179/955179907/images/big/2.webp', 'https://basket-40.wbbasket.ru/vol9551/part955179/955179907/images/big/3.webp', 'https://basket-40.wbbasket.ru/vol9551/part955179/955179907/images/big/4.webp', 'https://basket-40.wbbasket.ru/vol9551/part955179/955179907/images/big/5.webp', 'https://basket-40.wbbasket.ru/vol9551/part955179/955179907/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 314138591
+brand: New Balance
+category: кроссовки
+article: 593154902
+name: Кроссовки 990v6
+colors: ['серый', 'синий', 'черный']
+price: 24520.0
+image_urls: ['https://basket-30.wbbasket.ru/vol5931/part593154/593154902/images/big/1.webp', 'https://basket-30.wbbasket.ru/vol5931/part593154/593154902/images/big/2.webp', 'https://basket-30.wbbasket.ru/vol5931/part593154/593154902/images/big/3.webp', 'https://basket-30.wbbasket.ru/vol5931/part593154/593154902/images/big/4.webp', 'https://basket-30.wbbasket.ru/vol5931/part593154/593154902/images/big/5.webp', 'https://basket-30.wbbasket.ru/vol5931/part593154/593154902/images/big/6.webp', 'https://basket-30.wbbasket.ru/vol5931/part593154/593154902/images/big/7.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460345570
+brand: 
+category: кроссовки
+article: 737231104
+name: ультра дышащие кроссовки для спорта и повседневности
+colors: ['синий']
+price: 24456.0
+image_urls: ['https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/1.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/2.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/3.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/4.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/5.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/6.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/7.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/8.webp', 'https://basket-34.wbbasket.ru/vol7372/part737231/737231104/images/big/9.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 875169906
+brand: lacoste
+category: кроссовки
+article: 804613420
+name: Кроссовки с вышитым логотипом
+colors: ['черный']
+price: 24427.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8046/part804613/804613420/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8046/part804613/804613420/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8046/part804613/804613420/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8046/part804613/804613420/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 892784196
+brand: lacoste
+category: кроссовки
+article: 815550477
+name: Низкие кроссовки Neo Shot
+colors: ['синий']
+price: 24405.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8155/part815550/815550477/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8155/part815550/815550477/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8155/part815550/815550477/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8155/part815550/815550477/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8155/part815550/815550477/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460338570
+brand: 
+category: кроссовки
+article: 828246816
+name: Баскетбольные кроссовки
+colors: ['синий']
+price: 24291.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8282/part828246/828246816/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8282/part828246/828246816/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8282/part828246/828246816/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8282/part828246/828246816/images/big/4.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 210569313
+brand: New Balance
+category: кроссовки
+article: 320919957
+name: Кроссовки 1906
+colors: ['красный', 'белый', 'серый']
+price: 24162.0
+image_urls: ['https://basket-19.wbbasket.ru/vol3209/part320919/320919957/images/big/1.webp', 'https://basket-19.wbbasket.ru/vol3209/part320919/320919957/images/big/2.webp', 'https://basket-19.wbbasket.ru/vol3209/part320919/320919957/images/big/3.webp', 'https://basket-19.wbbasket.ru/vol3209/part320919/320919957/images/big/4.webp', 'https://basket-19.wbbasket.ru/vol3209/part320919/320919957/images/big/5.webp', 'https://basket-19.wbbasket.ru/vol3209/part320919/320919957/images/big/6.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1464070121
+brand: Armani
+category: кроссовки
+article: 822846629
+name: Мужские кроссовки белый
+colors: ['белый']
+price: 24125.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8228/part822846/822846629/images/big/8.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 799633737
+brand: Reebok
+category: кроссовки
+article: 775614269
+name: Кроссовки Floatzig Symmetros
+colors: ['белый']
+price: 24119.0
+image_urls: ['https://basket-36.wbbasket.ru/vol7756/part775614/775614269/images/big/1.webp', 'https://basket-36.wbbasket.ru/vol7756/part775614/775614269/images/big/2.webp', 'https://basket-36.wbbasket.ru/vol7756/part775614/775614269/images/big/3.webp', 'https://basket-36.wbbasket.ru/vol7756/part775614/775614269/images/big/4.webp', 'https://basket-36.wbbasket.ru/vol7756/part775614/775614269/images/big/5.webp']
+is_available: True
+===[None]=====[None]===
+root_id: 1460343262
+brand: Nike
+category: кроссовки
+article: 822096400
+name: Кроссовки спортивные DUNK low демисезонные данки
+colors: ['черный']
+price: 24019.0
+image_urls: ['https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/1.webp', 'https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/2.webp', 'https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/3.webp', 'https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/4.webp', 'https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/5.webp', 'https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/6.webp', 'https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/7.webp', 'https://basket-37.wbbasket.ru/vol8220/part822096/822096400/images/big/8.webp']
+is_available: True

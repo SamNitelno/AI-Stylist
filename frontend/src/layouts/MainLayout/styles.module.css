@@ -1,0 +1,166 @@
+.page {
+    width: 1280px;
+    background: var(--Backgrounds-Secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 auto;
+}
+
+.mainContent {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка */
+.header {
+    width: 100%;
+    max-width: 1536px;
+    padding: 24px 48px;
+    background: var(--White);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.headerLogo {
+    border-bottom: 2px solid var(--Purple-blue);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.headerLogoPart {
+    font-size: 24px;
+    font-family: 'Sofia Sans', sans-serif;
+    font-weight: 500;
+    line-height: 32px;
+}
+.headerLogoPartAccent {
+    color: var(--Purple-blue);
+}
+.headerLogoPartDark {
+    color: black;
+}
+
+.headerNav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.headerNavItem {
+    color: rgba(14, 14, 14, 0.60);
+    font-size: 11px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+}
+
+.headerOutfitBtn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    outline: 1px solid #5F2DFB;
+    outline-offset: -1px;
+    background: transparent;
+    border: none;
+    color: #5F2DFB;
+    font-size: 11px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.headerIcon {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    overflow: hidden;
+    margin-left: 24px;
+    cursor: pointer;
+}
+
+.headerIconShapeMenu {
+    width: 28px;
+    height: 24.01px;
+    position: absolute;
+    left: 1.99px;
+    top: 4.99px;
+    background: black;
+}
+
+.headerIconShapeProfile {
+    width: 26px;
+    height: 26px;
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    background: black;
+}
+
+/* Футер */
+.footer {
+    width: 100%;
+    padding: 20px 40px;
+    background: var(--Backgrounds-Primary, white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+}
+
+.footerBrand {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footerLogo {
+    color: var(--Black, #0E0E0E);
+    font-size: 24px;
+    font-family: 'Sofia Sans', sans-serif;
+    font-weight: 500;
+    line-height: 32px;
+}
+
+.footerCopyright {
+    color: var(--Grey, rgba(14, 14, 14, 0.40));
+    font-size: 14px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.footerLinks {
+    display: flex;
+    gap: 48px;
+}
+
+.footerLink {
+    color: var(--Grey, rgba(14, 14, 14, 0.40));
+    font-size: 14px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 20px;
+    text-decoration: none;
+}
+.footerLink:hover {
+    opacity: 0.7;
+}
