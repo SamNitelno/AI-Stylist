@@ -12,10 +12,8 @@ const MyPhotosPage = lazy(() => import('@/pages/MyPhotosPage/MyPhotosPage'))
 const MyWardrobePage = lazy(() => import('@/pages/MyWardrobePage/MyWardrobePage'))
 const MyTryonsPage = lazy(() => import('@/pages/MyTryonsPage/MyTryonsPage'))
 const MyOutfitsPage = lazy(() => import('@/pages/MyOutfitsPage/MyOutfitsPage'))
-// Остальные страницы будут добавлены позже
-// const MyOutfitsPage = lazy(() => import('@/pages/MyOutfitsPage'))
-// const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
-// const TokensPage = lazy(() => import('@/pages/TokensPage'))
+const FavoritesPage = lazy(() => import('@/pages/FavoritesPage/FavoritesPage'))
+const TokensPage = lazy(() => import('@/pages/TokensPage/TokensPage'))
 
 export default function AppRoutes() {
     return (
@@ -29,8 +27,8 @@ export default function AppRoutes() {
                     <Route path="/my-wardrobe" element={<MyWardrobePage />} />
                     <Route path="/my-tryons" element={<MyTryonsPage />} />
                     <Route path="/my-outfits" element={<MyOutfitsPage />} />
-                    {/*<Route path="/favorites" element={<FavoritesPage />} />*/}
-                    {/*<Route path="/tokens" element={<TokensPage />} />*/}
+                    <Route path="/favorites" element={<FavoritesPage />} />
+                    <Route path="/tokens" element={<TokensPage />} />
                     <Route path="/create-outfit" element={<CreateOutfitPage />} />
                 </Route>
             </Routes>

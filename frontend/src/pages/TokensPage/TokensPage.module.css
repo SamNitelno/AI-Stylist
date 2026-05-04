@@ -1,0 +1,143 @@
+/* ---------- переменные ---------- */
+:root {
+    --Backgrounds-Secondary: #F2F2F7;
+    --Backgrounds-Primary: #FFFFFF;
+    --White: #FFFFFF;
+    --Purple-blue: #5F2DFB;
+    --Corners: #A4A4A4;
+    --Black: #0E0E0E;
+    --Grey: rgba(14, 14, 14, 0.40);
+    --Grays-Black: #000000;
+    --Accents-Blue: #0088FF;
+    --Gradient-Pro: linear-gradient(270deg, #5FFEB9 0%, #5F2DFB 100%);
+}
+
+/* ---------- общий контейнер ---------- */
+.pageContainer {
+    width: 1450px;
+    margin: 0 auto;
+    padding: 40px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* ---------- кнопка назад ---------- */
+.backBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    background: var(--Backgrounds-Primary);
+    border-radius: 10px;
+    border: 1px solid var(--Corners);
+    color: var(--Grays-Black);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    text-decoration: none;
+    line-height: 1;
+    transition: background 0.2s;
+    align-self: flex-start;
+}
+
+.backBtnIcon {
+    width: 15px;
+    height: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.backBtnIcon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ---------- заголовок страницы ---------- */
+.heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.title {
+    font-size: 32px;
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    color: var(--Grays-Black);
+}
+
+.subtitle {
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    color: var(--Grays-Black);
+}
+
+/* ---------- сетка планов ---------- */
+.plans {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+}
+
+/* ---------- карточка плана ---------- */
+.planCard {
+    flex: 1 1 0;
+    height: 600px;
+    border-radius: 20px;
+    background: var(--Backgrounds-Primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.oneTime {
+    border: 1px solid var(--Corners);
+}
+
+.basic {
+    border: 1px solid var(--Accents-Blue);
+}
+
+.pro {
+    background: var(--Gradient-Pro);
+    border: none;
+}
+
+.planContent {
+    position: absolute;
+    top: 29px;
+    left: 29px;
+}
+
+.basic .planContent {
+    top: 31px;
+    left: 54px;
+}
+
+.pro .planContent {
+    top: 54px;
+    left: 76px;
+}
+
+.planTitle {
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--Grays-Black);
+}
+
+.pro .planTitle {
+    color: #fff;
+}

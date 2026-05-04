@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './DashboardPage.module.css'
 
 interface StatData {
@@ -6,6 +7,7 @@ interface StatData {
     number: string
     label: string
     sub: string
+    linkTo: string
 }
 
 const stats: StatData[] = [
@@ -15,6 +17,7 @@ const stats: StatData[] = [
         number: '12',
         label: 'Всего фотографии',
         sub: '+12 за неделю',
+        linkTo: '/my-photos',
     },
     {
         iconClass: styles.statCardIconOutfits,
@@ -22,6 +25,7 @@ const stats: StatData[] = [
         number: '48',
         label: 'Всего комплектов',
         sub: '+15 за неделю',
+        linkTo: '/my-outfits',
     },
     {
         iconClass: styles.statCardIconFavorites,
@@ -29,6 +33,7 @@ const stats: StatData[] = [
         number: '23',
         label: 'Избранное',
         sub: '+7 за неделю',
+        linkTo: '/favorites',
     },
     {
         iconClass: styles.statCardIconTokens,
@@ -36,6 +41,7 @@ const stats: StatData[] = [
         number: '23',
         label: 'Токенов',
         sub: '+7 за неделю',
+        linkTo: '/tokens',
     },
 ]
 
@@ -43,14 +49,14 @@ export default function StatsGridSection() {
     return (
         <div className={styles.statsGrid}>
             {stats.map((s, idx) => (
-                <div className={styles.statCard} key={idx}>
+                <Link key={idx} to={s.linkTo} className={styles.statCard}>
                     <div className={`${styles.statCardIcon} ${s.iconClass}`}>
                         {s.iconInner}
                     </div>
                     <div className={styles.statCardNumber}>{s.number}</div>
                     <div className={styles.statCardLabel}>{s.label}</div>
                     <div className={styles.statCardSub}>{s.sub}</div>
-                </div>
+                </Link>
             ))}
         </div>
     )
