@@ -1,0 +1,23 @@
+import styles from './FavoritesPage.module.css'
+
+interface FittingCardProps {
+    image: string
+    name: string
+    date: string
+}
+
+export default function FittingCard({ image, name, date }: FittingCardProps) {
+    return (
+        <li className={styles.fittingCard}>
+            <div className={styles.fittingCardImage} style={{ backgroundImage: `url(${image})` }}>
+                <button className={styles.favoriteBtn} aria-label="Удалить из избранного">
+                    <span className={styles.favoriteBtnIcon}></span>
+                </button>
+            </div>
+            <div className={styles.fittingCardInfo}>
+                <span className={styles.fittingCardName}>{name}</span>
+                <time className={styles.fittingCardDate} dateTime="2026-03-08">{date}</time>
+            </div>
+        </li>
+    )
+}
