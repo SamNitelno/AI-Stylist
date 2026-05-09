@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import styles from './styles.module.css'
+import accountIcon from '@/assets/icons/AccountIcon.svg'
+import favoritesIcon from '@/assets/icons/FavoritesIcon.svg'
 
 export default function Header() {
     return (
@@ -17,11 +19,19 @@ export default function Header() {
             </nav>
             <div className={styles.headerActions}>
                 <Link to="/my-outfits" className={styles.headerOutfitBtn}>МОИ КОМПЛЕКТЫ</Link>
-                <div className={styles.headerIcon}>
-                    <div className={styles.headerIconShapeMenu}></div>
-                </div>
+                <Link to="/favorites" className={`${styles.headerIcon} ${styles.IconShapeMenu}`}>
+                    <img
+                        src={favoritesIcon}
+                        alt="Избранное"
+                        className={styles.headerIconShapeMenu}
+                    />
+                </Link>
                 <Link to="/dashboard" className={`${styles.headerIcon} ${styles.profileIcon}`}>
-                    <div className={styles.headerIconShapeProfile}></div>
+                    <img
+                        src={accountIcon}
+                        alt="Профиль"
+                        className={styles.headerProfileIcon}
+                    />
                 </Link>
             </div>
         </header>

@@ -1,8 +1,11 @@
 import styles from './HomePage.module.css'
+import uploadIcon from '@/assets/icons/UploadOutfitIcon.svg'
+import digitalIcon from '@/assets/icons/DigitalWardrobeIcon.svg'
+import aiTryonIcon from '@/assets/icons/AiTryonIcon.svg'
 
 const cards = [
     {
-        iconShape: styles.upload,
+        icon: uploadIcon,
         title: 'Загрузите образ',
         text: (
             <>
@@ -14,7 +17,7 @@ const cards = [
         ),
     },
     {
-        iconShape: styles.digital,
+        icon: digitalIcon,
         title: 'Цифровой гардероб',
         text: (
             <>
@@ -27,7 +30,7 @@ const cards = [
         ),
     },
     {
-        iconShape: styles.neural,
+        icon: aiTryonIcon,
         title: 'Нейронная примерка',
         text: (
             <>
@@ -53,7 +56,11 @@ export default function MethodologySection() {
                 {cards.map((card, idx) => (
                     <div className={styles.methodologyCard} key={idx}>
                         <div className={styles.methodologyCardIcon}>
-                            <div className={`${styles.methodologyCardIconShape} ${card.iconShape}`} />
+                            <img
+                                src={card.icon}
+                                alt=""
+                                className={styles.methodologyCardIconImg}
+                            />
                         </div>
                         <h3 className={styles.methodologyCardTitle}>{card.title}</h3>
                         <p className={styles.methodologyCardText}>{card.text}</p>
