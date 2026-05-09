@@ -135,3 +135,15 @@ services:
       - ./backend/services/media/app:/app/app
     depends_on:
       - media-db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - 3000:80
+    depends_on:
+      - user-service
+      - wardrobe-service
+      - try-on-service
+      - generation-service
+      - catalog-service
+      - media-service

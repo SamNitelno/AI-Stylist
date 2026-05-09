@@ -95,24 +95,19 @@
     overflow: hidden;
     margin-left: 24px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .headerIconShapeMenu {
     width: 28px;
     height: 24.01px;
-    position: absolute;
-    left: 1.99px;
-    top: 4.99px;
-    background: black;
 }
 
 .headerIconShapeProfile {
-    width: 26px;
-    height: 26px;
-    position: absolute;
-    left: 3px;
-    top: 3px;
-    background: black;
+    inline-size: 100%;
+    block-size: 100%;
 }
 
 /* Футер */
