@@ -92,7 +92,6 @@ services:
     ports: ["8002:8000"]
     environment:
       <<: *backend-common-env
-      GENERATION_SERVICE_URL: "generation-service:8004"
     volumes:
       - ./backend/services/try_on/app:/app/app
     depends_on:

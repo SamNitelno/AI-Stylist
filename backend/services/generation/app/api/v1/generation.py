@@ -1,146 +1,146 @@
-from asyncio import sleep
-from enum import Enum
-from os import getenv
-from typing import Annotated, Literal
+from typing import Annotated
 
-import httpx
-from dotenv import load_dotenv
-from fastapi import (
-    APIRouter,
-    Body,
-    WebSocket,
-    WebSocketDisconnect,
+from app.core.db import get_async_session
+from app.core.settings import settings
+from app.models.models import Generation
+from app.schemas.generation import (
+    GenerationRequest,
+    GenerationResponse,
+    StatusResponse,
 )
+from fastapi import APIRouter, Body, Depends, HTTPException
+from httpx import AsyncClient
 from loguru import logger
-from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 generation_router = APIRouter()
 
-POLZA_BASE_URL = "https://polza.ai/api"
-POLZA_POST_MEDIA_URL = "/v1/media"
-POLZA_POLLING_INTERVAL = 4
 
-load_dotenv()
-POLZA_TOKEN = getenv("POLZA_TOKEN")
-POLZA_HEADERS = {
-    "Authorization": f"Bearer {POLZA_TOKEN}",
-}
+prompt = (
+    "Надень на человека на первой фотографии одежду с остальных фотографий"
+)
 
 
-class GenerationRequest(BaseModel):
-    prompt: str
-    image_urls: list[str] = []
-    model: str = Field(
-        description="Модель используемая в генерации изображения"
-    )
-    aspect_ratio: Literal[
-        "1:1",
-        "2:3",
-        "3:2",
-        "3:4",
-        "4:3",
-        "4:5",
-        "5:4",
-        "9:16",
-        "16:9",
-        "21:9",
-        "auto",
-    ] = Field(description="Соотношение сторон выхода", default="3:4")
+async def send_generation_request(request: GenerationRequest) -> Generation:
+    # images = [
+    #     {
+    #         "type": "url",
+    #         "data": str(request.user_image_url),
+    #     }
+    # ]
+
+    # for image_url in request.item_image_urls:
+    #     images.append(
+    #         {
+    #             "type": "url",
+    #             "data": str(image_url),
+    #         }
+    #     )
+
+    # body = {
+    #     "model": settings.GENERATION_MODEL,
+    #     "input": {
+    #         "prompt": prompt,
+    #         "aspect_ratio": settings.GENERATION_ASPECT_RATIO,
+    #         "quality": settings.GENERATION_QUALITY.value,
+    #         "images": images,
+    #     },
+    #     "async": True,
+    # }
+
+    # headers = settings.POLZA_HEADERS.copy()
+    # headers.update({"Content-Type": "application/json"})
+
+    # async with AsyncClient(
+    #     base_url=settings.POLZA_BASE_URL, headers=headers
+    # ) as client:
+    #     response = await client.post(
+    #         settings.POLZA_POST_MEDIA_URL,
+    #         json=body,
+    #     )
+
+    #     body = response.json()
+    #     status = body.get("status")
+    #     original_id = body.get("id")
+
+    #     if response.status_code != 200 or status in [
+    #         "cancelled",
+    #         "failed",
+    #     ]:
+    #         logger.error(f"Ошибка при генерации изображения: {status=}")
+    #         raise HTTPException(
+    #             status_code=response.status_code,
+    #             detail="GENERATION_SERVICE_ERROR",
+    #             headers={
+    #                 "status": status,
+    #             },
+    #         )
+
+    generation = Generation(original_id="gen111", status="completed")
+
+    return generation
 
 
-class PolzaQuality(Enum):
-    BASIC = "basic"
-    MEDIUM = "medium"
-    HIGH = "high"
+async def save_generation(generation: Generation, db: AsyncSession) -> None:
+    db.add(generation)
+    await db.commit()
+    await db.refresh(generation)
+    return
 
 
-polza_models = [
-    "google/gemini-3.1-flash-image-preview",
-    "openai/gpt-5-image",
-    "google/gemini-3-pro-image-preview",
-    "google/gemini-2.5-flash-image",
-    "openai/gpt-5-image-mini",
-]
-
-
-class PolzaGenerationRequest(BaseModel):
-    prompt: str
-    image_urls: list[str] = []
-    aspect_ratio: Literal[
-        "1:1",
-        "2:3",
-        "3:2",
-        "3:4",
-        "4:3",
-        "4:5",
-        "5:4",
-        "9:16",
-        "16:9",
-        "21:9",
-        "auto",
-    ] = Field(description="Соотношение сторон выхода", default="3:4")
-    quality: PolzaQuality = Field(
-        description="Качество изображения", default=PolzaQuality.MEDIUM
-    )
-    model: str = Field(
-        description="Модель используемая в генерации изображения",
-        default="google/gemini-2.5-flash-image",
-        examples=polza_models,
-    )
-
-
-@generation_router.post("/polza/generate")
-async def start_generation(
-    request: Annotated[PolzaGenerationRequest, Body()],
+@generation_router.post("/generate")
+async def request_generation(
+    request: Annotated[GenerationRequest, Body()],
+    db: Annotated[AsyncSession, Depends(get_async_session)],
 ):
-    images = []
+    generation = await send_generation_request(request)
 
-    for image_url in request.image_urls:
-        images.append(
-            {
-                "type": "url",
-                "data": image_url,
-            }
+    await save_generation(generation, db)
+
+    return GenerationResponse(id=generation.id, status=generation.status)
+
+
+async def request_status(generation_id: str, db: AsyncSession) -> str:
+    original_id = (
+        await db.execute(
+            select(Generation.original_id).where(
+                Generation.id == generation_id
+            )
+        )
+    ).scalar_one_or_none()
+
+    if original_id is None:
+        logger.error(
+            f"По {generation_id=} не найдено оригинальное ID внешнего сервиса"
+        )
+        raise HTTPException(
+            status_code=404, detail="NOT_FOUND_REQUESTED_GENERATION"
         )
 
-    body = {
-        "model": request.model,
-        "input": {
-            "prompt": request.prompt,
-            "aspect_ratio": request.aspect_ratio,
-            "quality": request.quality.value,
-            "images": images,
-        },
-        "async": True,
-    }
-
-    headers = POLZA_HEADERS.copy()
-    headers.update({"Content-Type": "application/json"})
-
-    async with httpx.AsyncClient(
-        base_url=POLZA_BASE_URL, headers=headers
-    ) as client:
-        response = await client.post(POLZA_POST_MEDIA_URL, json=body)
-
-        if response.status_code == 200:
-            return response.json()
-        return {"message": "Error", "code": response.status_code}
-
-
-async def polza_request_status(gen_id: str) -> dict:
-    async with httpx.AsyncClient(base_url=POLZA_BASE_URL) as client:
-        response = await client.get(f"{POLZA_POST_MEDIA_URL}/{gen_id}")
-        return response.json()
-
-
-@generation_router.websocket("/polza/status/{gen_id}")
-async def get(websocket: WebSocket, gen_id: str):
-    await websocket.accept()
-
     try:
-        while True:
-            response = await polza_request_status(gen_id)
-            await websocket.send_json(response)
-            await sleep(POLZA_POLLING_INTERVAL)
-    except WebSocketDisconnect:
-        logger.info(f"Веб-сокет разорвал соединение, gen_id: {gen_id}")
+        async with AsyncClient() as client:
+            return (
+                (
+                    await client.get(
+                        f"{settings.POLZA_POST_MEDIA_URL}/{original_id}"
+                    )
+                )
+                .json()
+                .get("status", "unknown")
+            )
+    except Exception as e:
+        logger.error(f"Ошибка при запросе статуса от внешнего сервиса: {e}")
+        raise HTTPException(
+            status_code=500, detail="GENERATION_SERVICE_ERROR"
+        ) from e
+
+
+@generation_router.get("/status/{generation_id}")
+async def request_generation_status(
+    generation_id: str,
+    db: Annotated[AsyncSession, Depends(get_async_session)],
+):
+    status = await request_status(generation_id, db)
+
+    return StatusResponse(id=generation_id, status=status)

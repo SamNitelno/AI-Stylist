@@ -1,13 +1,22 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from app.api.v1.generation import (
     generation_router,
 )
+from app.core.db import create_db_and_tables
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await create_db_and_tables()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 origins = ["http://localhost:5500"]
 
@@ -22,7 +31,7 @@ app.add_middleware(
 app.include_router(generation_router, prefix="/api/v1", tags=["generation"])
 
 
-@app.get("/polza")
+@app.get("/main")
 def main_page():
     with open(
         Path(__file__).parent / "example/index.html", encoding="utf-8"
