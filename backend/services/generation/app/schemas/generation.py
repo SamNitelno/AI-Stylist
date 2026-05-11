@@ -17,3 +17,4 @@ class GenerationResponse(BaseModel):
 class StatusResponse(BaseModel):
     id: UUID
     status: Literal["pending", "processing", "completed"]
+    url: str | None = None

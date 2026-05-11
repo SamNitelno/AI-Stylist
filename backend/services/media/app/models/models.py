@@ -35,7 +35,7 @@ class Media(Base):
     is_primary: Mapped[bool] = mapped_column(
         Boolean, default=False
     )  # Главное фото
-    owner_id: Mapped[int] = mapped_column(Integer, index=True)
+    owner_id: Mapped[int] = mapped_column(Integer, index=True, nullable=True)
 
     # Индекс для быстрого поиска всех картинок сущности
     __table_args__ = (Index("ix_media_entity", "entity_type", "entity_id"),)

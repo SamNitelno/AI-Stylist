@@ -38,7 +38,7 @@ async def try_on(
 
     try:
         response = await httpx.AsyncClient().post(
-            settings.GENERATION_SERVICE_URL,
+            f"{settings.GENERATION_SERVICE_URL}{settings.GENERATION_ENDPOINT}",
             json=generation_request,
         )
 
@@ -71,28 +71,31 @@ async def try_on(
 
 
 async def request_generation_status(
-    try_on_id: str, db: AsyncSession
+    generation_id: str, db: AsyncSession
 ) -> AsyncGenerator[Any]:
     async with httpx.AsyncClient() as client:
         while True:
-            yield client.get(
-                f"{settings.GENERATION_SERVICE_URL}/{try_on_id}"
+            yield (
+                await client.get(
+                    f"{settings.GENERATION_SERVICE_URL}"
+                    f"{settings.GENERATION_STATUS_ENDPOINT}/{generation_id}"
+                )
             ).json()
 
 
-@try_on_router.websocket("/status/{try_on_id}")
+@try_on_router.websocket("/status/{generation_id}")
 async def get(
     websocket: WebSocket,
-    try_on_id: str,
+    generation_id: str,
     db: Annotated[AsyncSession, Depends(get_async_session)],
 ):
     await websocket.accept()
 
     try:
-        for response in request_generation_status(try_on_id, db):
+        async for response in request_generation_status(generation_id, db):
             await websocket.send_json(response)
-            if response.status == "completed":
+            if response.get("status") == "completed":
                 break
             await sleep(settings.GENERATION_POLLING_INTERVAL)
     except WebSocketDisconnect:
-        logger.info(f"Веб-сокет разорвал соединение, gen_id: {try_on_id}")
+        logger.info(f"Веб-сокет разорвал соединение, gen_id: {generation_id}")

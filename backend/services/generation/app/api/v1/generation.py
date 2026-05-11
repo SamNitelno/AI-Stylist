@@ -23,61 +23,61 @@ prompt = (
 
 
 async def send_generation_request(request: GenerationRequest) -> Generation:
-    # images = [
-    #     {
-    #         "type": "url",
-    #         "data": str(request.user_image_url),
-    #     }
-    # ]
+    images = [
+        {
+            "type": "url",
+            "data": str(request.user_image_url),
+        }
+    ]
 
-    # for image_url in request.item_image_urls:
-    #     images.append(
-    #         {
-    #             "type": "url",
-    #             "data": str(image_url),
-    #         }
-    #     )
+    for image_url in request.item_image_urls:
+        images.append(
+            {
+                "type": "url",
+                "data": str(image_url),
+            }
+        )
 
-    # body = {
-    #     "model": settings.GENERATION_MODEL,
-    #     "input": {
-    #         "prompt": prompt,
-    #         "aspect_ratio": settings.GENERATION_ASPECT_RATIO,
-    #         "quality": settings.GENERATION_QUALITY.value,
-    #         "images": images,
-    #     },
-    #     "async": True,
-    # }
+    body = {
+        "model": settings.GENERATION_MODEL,
+        "input": {
+            "prompt": prompt,
+            "aspect_ratio": settings.GENERATION_ASPECT_RATIO,
+            "quality": settings.GENERATION_QUALITY.value,
+            "images": images,
+        },
+        "async": True,
+    }
 
-    # headers = settings.POLZA_HEADERS.copy()
-    # headers.update({"Content-Type": "application/json"})
+    headers = settings.POLZA_HEADERS.copy()
+    headers.update({"Content-Type": "application/json"})
 
-    # async with AsyncClient(
-    #     base_url=settings.POLZA_BASE_URL, headers=headers
-    # ) as client:
-    #     response = await client.post(
-    #         settings.POLZA_POST_MEDIA_URL,
-    #         json=body,
-    #     )
+    async with AsyncClient(
+        base_url=settings.POLZA_BASE_URL, headers=headers
+    ) as client:
+        response = await client.post(
+            settings.POLZA_POST_MEDIA_URL,
+            json=body,
+        )
 
-    #     body = response.json()
-    #     status = body.get("status")
-    #     original_id = body.get("id")
+        body = response.json()
+        status = body.get("status")
+        original_id = body.get("id")
 
-    #     if response.status_code != 200 or status in [
-    #         "cancelled",
-    #         "failed",
-    #     ]:
-    #         logger.error(f"Ошибка при генерации изображения: {status=}")
-    #         raise HTTPException(
-    #             status_code=response.status_code,
-    #             detail="GENERATION_SERVICE_ERROR",
-    #             headers={
-    #                 "status": status,
-    #             },
-    #         )
+        if response.status_code != 200 or status in [
+            "cancelled",
+            "failed",
+        ]:
+            logger.error(f"Ошибка при генерации изображения: {status=}")
+            raise HTTPException(
+                status_code=response.status_code,
+                detail="GENERATION_SERVICE_ERROR",
+                headers={
+                    "status": status,
+                },
+            )
 
-    generation = Generation(original_id="gen111", status="completed")
+    generation = Generation(original_id=original_id, status=status)
 
     return generation
 
@@ -101,7 +101,7 @@ async def request_generation(
     return GenerationResponse(id=generation.id, status=generation.status)
 
 
-async def request_status(generation_id: str, db: AsyncSession) -> str:
+async def request_status(generation_id: str, db: AsyncSession) -> dict:
     original_id = (
         await db.execute(
             select(Generation.original_id).where(
@@ -119,16 +119,12 @@ async def request_status(generation_id: str, db: AsyncSession) -> str:
         )
 
     try:
-        async with AsyncClient() as client:
+        async with AsyncClient(headers=settings.POLZA_HEADERS) as client:
             return (
-                (
-                    await client.get(
-                        f"{settings.POLZA_POST_MEDIA_URL}/{original_id}"
-                    )
+                await client.get(
+                    f"{settings.POLZA_POST_MEDIA_URL}/{original_id}"
                 )
-                .json()
-                .get("status", "unknown")
-            )
+            ).json()
     except Exception as e:
         logger.error(f"Ошибка при запросе статуса от внешнего сервиса: {e}")
         raise HTTPException(
@@ -141,6 +137,13 @@ async def request_generation_status(
     generation_id: str,
     db: Annotated[AsyncSession, Depends(get_async_session)],
 ):
-    status = await request_status(generation_id, db)
+    response = await request_status(generation_id, db)
 
-    return StatusResponse(id=generation_id, status=status)
+    print(response.get("status"))
+    print(response)
+
+    return StatusResponse(
+        id=generation_id,
+        status=response.get("status"),
+        url=response.get("data", [{}])[0].get("url", None),
+    )
