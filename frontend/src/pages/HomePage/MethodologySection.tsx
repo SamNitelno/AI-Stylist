@@ -1,7 +1,7 @@
 import styles from './HomePage.module.css'
 import uploadIcon from '@/assets/icons/UploadOutfitIcon.svg'
 import digitalIcon from '@/assets/icons/DigitalWardrobeIcon.svg'
-import aiTryonIcon from '@/assets/icons/AiTryonIcon.svg'
+import aiTryonIcon from '@/assets/icons/AITryonIcon.svg'
 
 const cards = [
     {
