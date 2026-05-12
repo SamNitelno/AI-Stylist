@@ -17,177 +17,21 @@
 }
 
 /* ==================== */
-/*        ШАПКА         */
-/* ==================== */
-.header {
-    width: 100%;
-    height: 83px;
-    max-width: 1536px;
-    padding: 24px 48px;
-    background: var(--White, white);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.headerLogo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.headerLogoText {
-    color: #0E0E0E;
-    font-size: 24px;
-    font-family: 'Sofia Sans', sans-serif;
-    font-weight: 500;
-    line-height: 32px;
-}
-
-.headerNav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.headerNavItem {
-    color: rgba(14, 14, 14, 0.60);
-    font-size: 11px;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    line-height: 16.50px;
-    letter-spacing: 1.10px;
-    text-decoration: none;
-}
-
-.headerActions {
-    display: flex;
-    align-items: center;
-}
-
-.headerActionBtn {
-    padding: 8px 16px;
-    border-radius: 6px;
-    outline: 1px solid var(--Purple-blue, #5F2DFB);
-    outline-offset: -1px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: var(--Purple-blue, #5F2DFB);
-    font-size: 11px;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 400;
-    text-transform: uppercase;
-    line-height: 16.50px;
-    letter-spacing: 1.10px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.headerIcon {
-    width: 32px;
-    height: 32px;
-    position: relative;
-    overflow: hidden;
-    margin-left: 24px;
-    cursor: pointer;
-}
-
-.headerIconMenu {
-    width: 28px;
-    height: 24.01px;
-    position: absolute;
-    left: 1.99px;
-    top: 4.99px;
-    background: black;
-}
-
-.headerIconUser {
-    width: 24px;
-    height: 20.92px;
-    position: absolute;
-    left: 4px;
-    top: 4px;
-    background: var(--Purple-blue, #5F2DFB);
-}
-
-.headerIconUser2 {
-    width: 26px;
-    height: 26px;
-    position: absolute;
-    left: 3px;
-    top: 3px;
-    background: black;
-}
-
-/* ==================== */
-/*        ФУТЕР         */
-/* ==================== */
-.footer {
-    width: 100%;
-    padding: 20px 40px;
-    background: var(--Backgrounds-Primary, white);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    overflow: hidden;
-}
-
-.footerBrand {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.footerLogo {
-    color: var(--Black, #0E0E0E);
-    font-size: 24px;
-    font-family: 'Sofia Sans', sans-serif;
-    font-weight: 500;
-    line-height: 32px;
-}
-
-.footerCopyright {
-    color: var(--Grey, rgba(14, 14, 14, 0.40));
-    font-size: 14px;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 400;
-    line-height: 20px;
-}
-
-.footerLinks {
-    display: flex;
-    gap: 48px;
-}
-
-.footerLink {
-    color: var(--Grey, rgba(14, 14, 14, 0.40));
-    font-size: 14px;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 400;
-    line-height: 20px;
-    text-decoration: none;
-}
-.footerLink:hover {
-    opacity: 0.7;
-}
-
-/* ==================== */
 /*   ОСНОВНОЙ КОНТЕНТ  */
 /* ==================== */
 .mainContent {
-    width: 1360px;
+    inline-size: clamp(100vw, 100vw, 1380px);
+    max-inline-size: 1360px;
     background: var(--Backgrounds-Secondary);
-    padding: 0 40px 40px;
+    padding-block-start: 0;
+    padding-block-end: 40px;
+    padding-inline: 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 40px;
-    margin: 0 auto;
+    margin-block: 0;
+    margin-inline: auto;
 }
 
 /* ==================== */
@@ -195,8 +39,12 @@
 /* ==================== */
 .profile {
     align-self: stretch;
-    height: 130px;
-    padding: 20px 20px 20px 30px;
+    block-size: 130px;
+    margin-block-start: 40px;
+    padding-block-start: 20px;
+    padding-block-end: 20px;
+    padding-inline-start: 30px;
+    padding-inline-end: 20px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -205,11 +53,12 @@
     align-items: center;
     gap: 10px;
     overflow: hidden;
+    position: relative;
 }
 
 .profileAvatarContainer {
-    width: 90px;
-    height: 90px;
+    inline-size: 90px;
+    block-size: 90px;
     position: relative;
     background: #FF0000;
     border-radius: 100px;
@@ -218,18 +67,17 @@
 }
 
 .profileAvatarImg {
-    width: 116px;
-    height: 139px;
+    inline-size: 116px;
+    block-size: 139px;
     position: absolute;
-    left: -22px;
-    top: -4px;
+    inset-inline-start: -22px;
+    inset-block-start: -4px;
     object-fit: cover;
 }
 
 .profileInfo {
     flex: 1 1 0;
     align-self: stretch;
-    padding: 10px 15px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -269,9 +117,10 @@
 }
 
 .profileAction {
-    width: 150px;
-    height: 27px;
-    padding: 5px 25px;
+    inline-size: 150px;
+    block-size: 27px;
+    padding-block: 5px;
+    padding-inline: 25px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 10px;
     outline: 1px solid black;
@@ -289,17 +138,17 @@
 }
 
 .profileActionIcon {
-    width: 14px;
-    height: 14px;
+    inline-size: 14px;
+    block-size: 14px;
     position: relative;
 }
 .profileActionIcon::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 14px;
-    height: 14px;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    inline-size: 14px;
+    block-size: 14px;
     outline: 1.50px solid black;
     outline-offset: -0.75px;
 }
@@ -307,16 +156,19 @@
 .profileSettings {
     display: flex;
     align-items: flex-start;
+    position: absolute;
+    top: 20px;
+    right: 20px;
 }
 
 .profileSettingsIcon {
-    width: 27px;
-    height: 27px;
+    inline-size: 27px;
+    block-size: 27px;
 }
 
 .profileLogout {
-    width: 27px;
-    height: 27px;
+    inline-size: 27px;
+    block-size: 27px;
     position: relative;
     background: var(--Backgrounds-Primary, white);
     border-radius: 5px;
@@ -327,20 +179,20 @@
 }
 
 .profileLogoutIcon {
-    width: 25px;
-    height: 25px;
+    inline-size: 25px;
+    block-size: 25px;
     position: absolute;
-    left: 1px;
-    top: 1px;
+    inset-inline-start: 1px;
+    inset-block-start: 1px;
     overflow: hidden;
 }
 .profileLogoutIcon::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 2.26px;
-    width: 25px;
-    height: 20.48px;
+    inset-inline-start: 0;
+    inset-block-start: 2.26px;
+    inline-size: 25px;
+    block-size: 20.48px;
     background: black;
 }
 
@@ -351,13 +203,17 @@
     align-self: stretch;
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 20px;
+    inline-size: 100%;
 }
 
 .statCard {
-    width: 300px;
-    height: 225px;
-    padding: 20px;
+    max-inline-size: 300px;
+    inline-size: calc(100% / 4 - 20px);
+    block-size: 225px;
+    padding-block: 20px;
+    padding-inline: 20px;
     position: relative;
     background: var(--Backgrounds-Primary, white);
     border-radius: 20px;
@@ -369,14 +225,15 @@
     align-items: flex-start;
     gap: 5px;
     overflow: hidden;
+    text-decoration: none;
 }
 
 .statCardIcon {
-    width: 40px;
-    height: 40px;
+    inline-size: 40px;
+    block-size: 40px;
     position: absolute;
-    left: 20px;
-    top: 20px;
+    inset-inline-start: 20px;
+    inset-block-start: 20px;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -421,86 +278,86 @@
 
 /* Иконки */
 .statCardIconCamera {
-    width: 20px;
-    height: 20px;
+    inline-size: 20px;
+    block-size: 20px;
     position: relative;
     overflow: hidden;
 }
 .statCardIconCamera::before {
     content: '';
     position: absolute;
-    width: 15px;
-    height: 15px;
-    left: 2.5px;
-    top: 2.5px;
+    inline-size: 15px;
+    block-size: 15px;
+    inset-inline-start: 2.5px;
+    inset-block-start: 2.5px;
     outline: 1.5px solid #0093FE;
     outline-offset: -0.75px;
 }
 .statCardIconCamera::after {
     content: '';
     position: absolute;
-    width: 3.33px;
-    height: 3.33px;
-    left: 5.84px;
-    top: 5.83px;
+    inline-size: 3.33px;
+    block-size: 3.33px;
+    inset-inline-start: 5.84px;
+    inset-block-start: 5.83px;
     outline: 1.5px solid #0093FE;
     outline-offset: -0.75px;
 }
 
 .statCardIconOutfit {
-    width: 18px;
-    height: 18px;
+    inline-size: 18px;
+    block-size: 18px;
     position: relative;
 }
 .statCardIconOutfit::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 18px;
-    height: 18px;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    inline-size: 18px;
+    block-size: 18px;
     outline: 1.5px solid #CD29EE;
     outline-offset: -0.75px;
 }
 
 .statCardIconHeart {
-    width: 15px;
-    height: 15px;
+    inline-size: 15px;
+    block-size: 15px;
     position: relative;
     overflow: hidden;
 }
 .statCardIconHeart::before {
     content: '';
     position: absolute;
-    width: 15px;
-    height: 15px;
-    left: 0;
-    top: 0;
+    inline-size: 15px;
+    block-size: 15px;
+    inset-inline-start: 0;
+    inset-block-start: 0;
     background: var(--Red, #FF0000);
 }
 
 .statCardIconCoin {
-    width: 20px;
-    height: 20px;
+    inline-size: 20px;
+    block-size: 20px;
     position: relative;
     overflow: hidden;
 }
 .statCardIconCoin::before {
     content: '';
     position: absolute;
-    left: 1.17px;
-    top: 1.22px;
-    width: 12.67px;
-    height: 12.62px;
+    inset-inline-start: 1.17px;
+    inset-block-start: 1.22px;
+    inline-size: 12.67px;
+    block-size: 12.62px;
     background: #42D685;
 }
 .statCardIconCoin::after {
     content: '';
     position: absolute;
-    left: 3.93px;
-    top: 3.93px;
-    width: 7.05px;
-    height: 7.05px;
+    inset-inline-start: 3.93px;
+    inset-block-start: 3.93px;
+    inline-size: 7.05px;
+    block-size: 7.05px;
     background: #42D685;
 }
 
@@ -509,7 +366,8 @@
 /* ==================== */
 .infoSection {
     align-self: stretch;
-    padding: 30px;
+    padding-block: 30px;
+    padding-inline: 30px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -534,7 +392,8 @@
 }
 
 .infoSectionEditBtn {
-    padding: 5px 10px;
+    padding-block: 5px;
+    padding-inline: 10px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 10px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -551,8 +410,8 @@
 }
 
 .infoSectionEditIcon {
-    width: 15px;
-    height: 15px;
+    inline-size: 15px;
+    block-size: 15px;
     position: relative;
     overflow: hidden;
 }
@@ -562,7 +421,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 20px;
-    padding-right: 32px;
+    padding-inline-end: 32px;
 }
 
 .infoSectionItem {
@@ -593,8 +452,10 @@
     align-self: stretch;
     display: flex;
     flex-direction: column;
+    flex-wrap: wrap;
     gap: 30px;
     overflow: hidden;
+    inline-size: 100%;
 }
 
 .sectionHeader {
@@ -611,7 +472,8 @@
 }
 
 .sectionAllBtn {
-    padding: 5px 15px;
+    padding-block: 5px;
+    padding-inline: 15px;
     background: var(--Labels---Vibrant-Primary, #1A1A1A);
     border-radius: 10px;
     display: flex;
@@ -628,13 +490,24 @@
 .gallery {
     display: flex;
     align-items: flex-start;
+    justify-content: space-between;
+    inline-size: 100%;
     gap: 25px;
-    overflow-x: auto;
+    overflow-x: hidden;
 }
 
 .galleryItem {
-    width: 300px;
-    height: 400px;
+    inline-size: 300px;
+    block-size: 400px;
+    border-radius: 20px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.photoGalleryItem {
+    inline-size: calc(100% / 4 - 25px);
+    block-size: 400px;
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
     object-fit: cover;
@@ -642,9 +515,31 @@
 }
 
 .galleryAdd {
-    width: 300px;
-    height: 400px;
-    padding: 144px 64px 156px;
+    inline-size: 300px;
+    block-size: 400px;
+    padding-block-start: 144px;
+    padding-inline: 64px;
+    padding-block-end: 156px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 20px;
+    outline: 2px solid var(--Corners, #A4A4A4);
+    outline-offset: -2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.galleryAddPhoto {
+    inline-size: calc(100% / 4 - 25px);
+    block-size: 400px;
+    padding-block-start: 144px;
+    padding-inline: 64px;
+    padding-block-end: 156px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 20px;
     outline: 2px solid var(--Corners, #A4A4A4);
@@ -660,23 +555,29 @@
 }
 
 .galleryAddWardrobe {
-    width: 240px;
-    height: 320px;
-    padding: 144px 64px 156px;
+    gap: 40px;
+}
+
+.galleryAddWardrobe {
+    inline-size: calc(100% / 5 - 25px);
+    block-size: 320px;
+    padding-block-start: 144px;
+    padding-inline: 64px;
+    padding-block-end: 156px;
 }
 
 .galleryAddIcon {
-    width: 40px;
-    height: 40px;
+    inline-size: 40px;
+    block-size: 40px;
     position: relative;
 }
 
 .galleryAddIconV {
-    width: 40px;
-    height: 0;
+    inline-size: 40px;
+    block-size: 0;
     position: absolute;
-    left: 19px;
-    top: 0;
+    inset-inline-start: 19px;
+    inset-block-start: 0;
     transform: rotate(90deg);
     transform-origin: top left;
     outline: 2px solid black;
@@ -684,11 +585,11 @@
 }
 
 .galleryAddIconH {
-    width: 40px;
-    height: 0;
+    inline-size: 40px;
+    block-size: 0;
     position: absolute;
-    left: 0;
-    top: 21px;
+    inset-inline-start: 0;
+    inset-block-start: 21px;
     outline: 2px solid black;
     outline-offset: -1px;
 }
@@ -702,8 +603,8 @@
 
 /* Одежда */
 .wardrobeItem {
-    width: 240px;
-    height: 320px;
+    inline-size: calc(100% / 5 - 25px);
+    block-size: 320px;
     position: relative;
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -716,16 +617,17 @@
 }
 
 .wardrobeItemImg {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
 }
 
 .wardrobeItemLabel {
-    padding: 1px 4px;
+    padding-block: 1px;
+    padding-inline: 4px;
     position: absolute;
-    left: 15px;
-    top: 15px;
+    inset-inline-start: 15px;
+    inset-block-start: 15px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 10px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -743,8 +645,8 @@
 }
 
 .outfitsItem {
-    width: 240px;
-    height: 320px;
+    inline-size: calc(100% / 5 - 25px);
+    block-size: 320px;
     position: relative;
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -756,16 +658,17 @@
 }
 
 .outfitsItemImg {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
 }
 
 .outfitsItemLabel {
-    padding: 1px 5px;
+    padding-block: 1px;
+    padding-inline: 5px;
     position: absolute;
-    left: 15px;
-    top: 15px;
+    inset-inline-start: 15px;
+    inset-block-start: 15px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 10px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -777,9 +680,10 @@
 }
 
 .outfitsArrow {
-    width: 30px;
-    height: 30px;
-    padding: 9px;
+    inline-size: 30px;
+    block-size: 30px;
+    padding-block: 9px;
+    padding-inline: 9px;
     position: absolute;
     background: var(--Backgrounds-Primary, white);
     border-radius: 100px;
@@ -792,19 +696,19 @@
 }
 
 .outfitsArrowRight {
-    left: 1240px;
-    top: 145px;
+    inset-inline-start: 1240px;
+    inset-block-start: 145px;
 }
 
 .outfitsArrowLeft {
-    left: 40px;
-    top: 175px;
+    inset-inline-start: 40px;
+    inset-block-start: 175px;
     transform: rotate(180deg);
 }
 
 .outfitsArrowLine1 {
-    width: 8.53px;
-    height: 1.12px;
+    inline-size: 8.53px;
+    block-size: 1.12px;
     position: absolute;
     transform: rotate(-43deg);
     transform-origin: top left;
@@ -813,8 +717,8 @@
 }
 
 .outfitsArrowLine2 {
-    width: 8.65px;
-    height: 0.99px;
+    inline-size: 8.65px;
+    block-size: 0.99px;
     position: absolute;
     transform: rotate(43deg);
     transform-origin: top left;
@@ -827,12 +731,13 @@
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 25px;
 }
 
 .historyCard {
-    width: 300px;
-    height: 470px;
+    inline-size: calc(100% / 4 - 25px);
+    block-size: 470px;
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
     outline-offset: -1px;
@@ -844,14 +749,15 @@
 }
 
 .historyCardImg {
-    width: 100%;
-    height: 400px;
+    inline-size: 100%;
+    block-size: 400px;
     object-fit: cover;
 }
 
 .historyCardInfo {
     flex: 1;
-    padding: 11px 9px;
+    padding-block: 11px;
+    padding-inline: 9px;
     background: var(--Backgrounds-Primary, white);
     display: flex;
     flex-direction: column;
@@ -874,9 +780,10 @@
 }
 
 .historyArrow {
-    width: 30px;
-    height: 30px;
-    padding: 9px;
+    inline-size: 30px;
+    block-size: 30px;
+    padding-block: 9px;
+    padding-inline: 9px;
     position: absolute;
     background: var(--Backgrounds-Primary, white);
     border-radius: 100px;
@@ -889,19 +796,19 @@
 }
 
 .historyArrowLeft {
-    left: 40px;
-    top: 250px;
+    inset-inline-start: 40px;
+    inset-block-start: 250px;
     transform: rotate(180deg);
 }
 
 .historyArrowRight {
-    left: 1235px;
-    top: 220px;
+    inset-inline-start: 1235px;
+    inset-block-start: 220px;
 }
 
 .historyArrowLine1 {
-    width: 8.53px;
-    height: 1.12px;
+    inline-size: 8.53px;
+    block-size: 1.12px;
     position: absolute;
     transform: rotate(-43deg);
     transform-origin: top left;
@@ -910,11 +817,17 @@
 }
 
 .historyArrowLine2 {
-    width: 8.65px;
-    height: 0.99px;
+    inline-size: 8.65px;
+    block-size: 0.99px;
     position: absolute;
     transform: rotate(43deg);
     transform-origin: top left;
     outline: 1px solid black;
     outline-offset: -0.50px;
+}
+
+@media (max-width: 890px) {
+    .statCard {
+        inline-size: calc(100% / 2 - 20px);
+    }
 }

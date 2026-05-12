@@ -1,4 +1,5 @@
 import styles from './DashboardPage.module.css'
+import settingsIcon from '@/assets/icons/ProfileSettingsIcon.svg'
 
 export default function ProfileSection() {
     return (
@@ -14,15 +15,8 @@ export default function ProfileSection() {
                     <span className={styles.profileStat}>Примерок: 99</span>
                 </div>
             </div>
-            <button className={styles.profileAction}>
-                <span className={styles.profileActionIcon}></span>
-                <span>Примерить</span>
-            </button>
             <div className={styles.profileSettings}>
-                <img className={styles.profileSettingsIcon} src="https://placehold.co/27x27" alt="Настройки" />
-            </div>
-            <div className={styles.profileLogout}>
-                <div className={styles.profileLogoutIcon}></div>
+                <img className={styles.profileSettingsIcon} src={settingsIcon} alt="Настройки" />
             </div>
         </section>
     )

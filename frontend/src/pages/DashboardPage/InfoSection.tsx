@@ -1,4 +1,5 @@
 import styles from './DashboardPage.module.css'
+import editIcon from '@/assets/icons/DashboardEditIcon.svg'
 
 interface InfoField {
     label: string
@@ -20,7 +21,7 @@ export default function InfoSection() {
             <div className={styles.infoSectionHeader}>
                 <h2 className={styles.infoSectionTitle}>Информация о вас</h2>
                 <button className={styles.infoSectionEditBtn}>
-                    <img className={styles.infoSectionEditIcon} src="https://placehold.co/15x15" alt="Редактировать" />
+                    <img className={styles.infoSectionEditIcon} src={editIcon} alt="Редактировать" />
                     <span>Редактировать</span>
                 </button>
             </div>
