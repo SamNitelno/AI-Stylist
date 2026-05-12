@@ -10,17 +10,11 @@ from app.services.security import get_current_active_user
 from fastapi import (
     APIRouter,
     Depends,
-    HTTPException,
     WebSocket,
     WebSocketDisconnect,
 )
 
 try_on_router = APIRouter()
-
-import asyncio
-import logging
-
-logger = logging.getLogger(__name__)
 
 
 @try_on_router.post("/try-on", response_model=TryOnResponse)

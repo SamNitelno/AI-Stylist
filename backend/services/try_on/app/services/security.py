@@ -1,7 +1,6 @@
 import logging
 from pathlib import Path
 from typing import Annotated
-from uuid import UUID
 
 import jwt
 from app.core.settings import settings
