@@ -1,5 +1,9 @@
 import { Link } from 'react-router-dom'
 import styles from './DashboardPage.module.css'
+import photosIcon from '@/assets/icons/DashboardPhotosIcon.svg'
+import outfitsIcon from '@/assets/icons/DashboardOutfitsIcon.svg'
+import favoritesIcon from '@/assets/icons/DashboardFavoritesIcon.svg'
+import tokensIcon from '@/assets/icons/DashboardTokensIcon.svg'
 
 interface StatData {
     iconClass: string
@@ -13,7 +17,7 @@ interface StatData {
 const stats: StatData[] = [
     {
         iconClass: styles.statCardIconPhotos,
-        iconInner: <div className={styles.statCardIconCamera}></div>,
+        iconInner: <img src={photosIcon} alt="Photos" className={styles.statCardIconImg} />,
         number: '12',
         label: 'Всего фотографии',
         sub: '+12 за неделю',
@@ -21,7 +25,7 @@ const stats: StatData[] = [
     },
     {
         iconClass: styles.statCardIconOutfits,
-        iconInner: <div className={styles.statCardIconOutfit}></div>,
+        iconInner: <img src={outfitsIcon} alt="Outfits" className={styles.statCardIconImg} />,
         number: '48',
         label: 'Всего комплектов',
         sub: '+15 за неделю',
@@ -29,7 +33,7 @@ const stats: StatData[] = [
     },
     {
         iconClass: styles.statCardIconFavorites,
-        iconInner: <div className={styles.statCardIconHeart}></div>,
+        iconInner: <img src={favoritesIcon} alt="Favorites" className={styles.statCardIconImg} />,
         number: '23',
         label: 'Избранное',
         sub: '+7 за неделю',
@@ -37,7 +41,7 @@ const stats: StatData[] = [
     },
     {
         iconClass: styles.statCardIconTokens,
-        iconInner: <div className={styles.statCardIconCoin}></div>,
+        iconInner: <img src={tokensIcon} alt="Tokens" className={styles.statCardIconImg} />,
         number: '23',
         label: 'Токенов',
         sub: '+7 за неделю',

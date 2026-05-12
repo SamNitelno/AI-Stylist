@@ -49,7 +49,7 @@ export default function MethodologySection() {
         <section className={styles.methodology}>
             <div className={styles.methodologyHeader}>
                 <div className={styles.methodologyLabel}>МЕТОДОЛОГИЯ</div>
-                <h2 className={styles.methodologyTitle}>Как работает Куратор</h2>
+                <h2 className={styles.methodologyTitle}>Как работает Стилист</h2>
             </div>
 
             <div className={styles.methodologyCards}>

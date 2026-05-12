@@ -15,9 +15,9 @@ export default function PhotosSection() {
             </div>
             <div className={styles.gallery}>
                 {photos.map((src, idx) => (
-                    <img key={idx} className={styles.galleryItem} src={src} alt={`Фото ${idx + 1}`} />
+                    <img key={idx} className={styles.photoGalleryItem} src={src} alt={`Фото ${idx + 1}`} />
                 ))}
-                <div className={styles.galleryAdd}>
+                <div className={styles.galleryAddPhoto}>
                     <div className={styles.galleryAddIcon}>
                         <div className={styles.galleryAddIconV}></div>
                         <div className={styles.galleryAddIconH}></div>
