@@ -26,18 +26,18 @@ class BodyPart(Enum):
 
 
 class TryOnItem(BaseModel):
-    id: int
+    id: UUID
     url: URL
     type: Literal["user", "system"]
     body_part: BodyPart | None = None
-    image_id: int | None = None
+    # image_id: UUID | None = None
 
 
 class TryOnRequest(BaseModel):
     items: list[TryOnItem] = Field(min_length=1)
     user_image_url: URL
-    user_image_id: int | None = None
+    # user_image_id: UUID | None = None
 
 
 class TryOnResponse(BaseModel):
-    generation_id: UUID
+    id: UUID

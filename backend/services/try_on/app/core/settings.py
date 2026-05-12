@@ -12,16 +12,15 @@ class Settings(BaseSettings):
     DB_NAME: str = "try_on"
     DB_HOST: str = "try-on-db"
     DB_PORT: int = 5432
+
+    KAFKA_HOST: str = "kafka"
+    KAFKA_PORT: int = 29092
+
     JWT_SIGNING_ALGORITHM: str = "ES256"
-    GENERATION_HOST: str = "http://generation-service"
-    GENERATION_PORT: int = 8000
-    GENERATION_ENDPOINT: str = "/api/v1/generate"
-    GENERATION_STATUS_ENDPOINT: str = "/api/v1/status"
-    GENERATION_POLLING_INTERVAL: int = 3
 
     @property
-    def GENERATION_SERVICE_URL(self) -> str:
-        return f"{self.GENERATION_HOST}:{self.GENERATION_PORT}"
+    def KAFKA_URL(self) -> str:
+        return f"{self.KAFKA_HOST}:{self.KAFKA_PORT}"
 
     @property
     def DATABASE_URL(self) -> str:

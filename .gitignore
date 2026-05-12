@@ -210,3 +210,4 @@ __marimo__/
 .idea/
 *.pem
 test-frontend/
+test-kafka/
