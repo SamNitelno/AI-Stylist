@@ -1,0 +1,51 @@
+.popup {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    width: 210px;
+    padding: 20px 27px;
+    background: var(--White, #FFFFFF);
+    border-radius: 10px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+}
+
+.link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+    text-decoration: none;
+    border: 1px solid;
+    cursor: pointer;
+    background: transparent;
+}
+
+.linkPrimary {
+    color: var(--Purple-blue, #5F2DFB);
+    border-color: var(--Purple-blue);
+}
+.linkPrimary:hover {
+    background: var(--Purple-blue);
+    color: var(--White);
+}
+
+.linkSecondary {
+    color: var(--Black, #282828);
+    border-color: var(--Black);
+}
+.linkSecondary:hover {
+    background: var(--Black);
+    color: var(--White);
+}

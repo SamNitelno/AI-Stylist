@@ -13,7 +13,7 @@ export default function PhotosSection() {
                 <h2 className={styles.sectionTitle}>Мои фотографии</h2>
                 <button className={styles.sectionAllBtn}>Все фото</button>
             </div>
-            <div className={styles.gallery}>
+            <div className={`${styles.gallery} ${styles.photoGallery}`}>
                 {photos.map((src, idx) => (
                     <img key={idx} className={styles.photoGalleryItem} src={src} alt={`Фото ${idx + 1}`} />
                 ))}
