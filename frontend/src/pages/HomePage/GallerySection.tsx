@@ -1,14 +1,16 @@
 import styles from './HomePage.module.css'
+import luxuryClothing from '@/assets/images/LuxuryClothing.png'
+import fashionAccessories from '@/assets/images/FashionAccessories.png'
+import texturedFabric from '@/assets/images/TexturedFabric.png'
 
 export default function GallerySection() {
     return (
         <section className={styles.gallery}>
             <div className={styles.galleryGrid}>
-                {/* Ключевая (высокая) карточка */}
-                <div className={`${styles.galleryItem} ${styles.galleryItemTall}`}>
+                <div className={`${styles.galleryItem} ${styles.galleryItemTall} ${styles.galleryLuxuryItem}`}>
                     <img
                         className={styles.galleryImage}
-                        src="https://placehold.co/580x800"
+                        src={luxuryClothing}
                         alt="Летний выпуск"
                     />
                     <div className={styles.galleryOverlay}>
@@ -17,23 +19,21 @@ export default function GallerySection() {
                     </div>
                 </div>
 
-                {/* Обычные карточки */}
-                <div className={styles.galleryItem}>
+                <div className={`${styles.galleryItem} ${styles.galleryFashionItem}`}>
                     <img
                         className={styles.galleryImage}
-                        src="https://placehold.co/278x388"
-                        alt="Галерея"
+                        src={fashionAccessories}
+                        alt="Аксессуары"
                     />
                 </div>
-                <div className={styles.galleryItem}>
+                <div className={`${styles.galleryItem} ${styles.galleryFabricItem}`}>
                     <img
                         className={styles.galleryImage}
-                        src="https://placehold.co/278x388"
-                        alt="Галерея"
+                        src={texturedFabric}
+                        alt="Ткань"
                     />
                 </div>
 
-                {/* Цитата */}
                 <div className={styles.galleryQuote}>
                     <blockquote className={styles.galleryQuoteText}>
                         «ИИ — это новый<br />портной»

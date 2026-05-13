@@ -1,0 +1,181 @@
+/* ===== КОНТЕЙНЕР СТРАНИЦЫ ===== */
+.pageContainer {
+    width: 100%;
+    padding: 40px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* ===== КНОПКА НАЗАД ===== */
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    background: var(--White, #ffffff);
+    border-radius: 10px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    cursor: pointer;
+    color: var(--Grays-Black, #000000);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.backButtonIcon {
+    width: 15px;
+    height: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.backButtonIcon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.pageTitle {
+    color: var(--Grays-Black, #000000);
+    font-size: 32px;
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* ===== СЕТКА ПРИМЕРОК ===== */
+.tryOnGrid {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* ===== КАРТОЧКА ПРИМЕРКИ ===== */
+.tryOnCard {
+    width: 300px;
+    border-radius: 20px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.tryOnImage {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.tryOnInfo {
+    padding: 11px 9px;
+    background: var(--White, #ffffff);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 70px;
+}
+
+.tryOnName {
+    color: var(--Grays-Black, #000000);
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.tryOnDate {
+    color: var(--Grays-Gray, #8E8E93);
+    font-size: 12px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-top: auto;
+}
+
+/* ===== КАРТОЧКА ДОБАВЛЕНИЯ ===== */
+.addTryOnCard {
+    border: none;
+}
+
+.addTryOnArea {
+    height: 400px;
+    background: var(--White, #ffffff);
+    border-radius: 20px 20px 0 0;
+    border: 2px solid var(--Corners, #A4A4A4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.addTryOnButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 64px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--Grays-Black, #000000);
+    font-family: 'Newsreader', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    transition: opacity 0.2s;
+}
+
+.addTryOnButton:hover {
+    opacity: 0.7;
+}
+
+.addTryOnIcon {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    display: block;
+}
+
+.addTryOnIcon::before,
+.addTryOnIcon::after {
+    content: '';
+    position: absolute;
+    background: var(--Grays-Black, #000000);
+}
+
+.addTryOnIcon::before {
+    width: 40px;
+    height: 2px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.addTryOnIcon::after {
+    width: 2px;
+    height: 40px;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+}
+
+.addTryOnInfoEmpty {
+    background: var(--White, #ffffff);
+    min-height: 70px;
+    border-radius: 0 0 20px 20px;
+}

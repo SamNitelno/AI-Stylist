@@ -1,28 +1,18 @@
 /* Hero */
 .hero {
     display: flex;
-    padding: 200px 48px;
+    padding-block: 200px;
+    padding-inline: 48px;
     overflow: hidden;
     gap: 10px;
-    width: 100%;
+    inline-size: 100%;
 }
 
 .heroMedia {
     position: relative;
     flex-shrink: 0;
-}
-
-.heroBlurCircle {
-    width: 256px;
-    height: 256px;
-    position: absolute;
-    left: -48px;
-    top: 373.67px;
-    background: rgba(95, 45, 251, 0.10);
-    box-shadow: 64px 64px 64px;
-    border-radius: 9999px;
-    filter: blur(32px);
-    z-index: 0;
+    block-size: -webkit-fill-available !important;
+    inline-size: fit-content;
 }
 
 .heroImageWrapper {
@@ -32,12 +22,14 @@
     box-shadow: 0px 25px 50px -12px rgba(0,0,0,0.25);
     border-radius: 12px;
     overflow: hidden;
+    block-size: fit-content;
+    inline-size: fit-content;
 }
 
 .heroImage {
     display: block;
-    width: 465px;
-    height: 581.67px;
+    inline-size: 465px;
+    block-size: 581.67px;
     object-fit: cover;
 }
 
@@ -47,7 +39,8 @@
     gap: 32px;
     flex: 1;
     justify-content: center;
-    padding-left: 48px;
+    padding-inline-start: 48px;
+    margin-inline-end: 48px;
 }
 
 .heroTitle {
@@ -76,17 +69,18 @@
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
     line-height: 28px;
-    max-width: 512px;
+    max-inline-size: 512px;
 }
 
 .heroActions {
     display: flex;
     align-items: center;
-    padding-top: 8px;
+    padding-block-start: 8px;
 }
 
 .heroCta {
-    padding: 20px 40px;
+    padding-block: 20px;
+    padding-inline: 40px;
     position: relative;
     background: #5F2DFB;
     border-radius: 12px;
@@ -96,6 +90,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
 }
 
 .heroCtaText {
@@ -108,7 +103,7 @@
 }
 
 .heroLink {
-    margin-left: 24px;
+    margin-inline-start: 24px;
     color: #5F2DFB;
     font-size: 16px;
     font-family: 'Manrope', sans-serif;
@@ -119,8 +114,9 @@
 
 /* Методология */
 .methodology {
-    width: 100%;
-    padding: 0 48px;
+    inline-size: 100%;
+    padding-block: 0;
+    padding-inline: 48px;
     background: var(--Backgrounds-Secondary);
     display: flex;
     flex-direction: column;
@@ -170,8 +166,8 @@
 }
 
 .methodologyCardIcon {
-    width: 48px;
-    height: 48px;
+    inline-size: 48px;
+    block-size: 48px;
     background: #E6DEFF;
     border-radius: 9999px;
     display: flex;
@@ -183,20 +179,20 @@
     background: #520FEF;
 }
 .upload {
-    width: 22px;
-    height: 16px;
+    inline-size: 22px;
+    block-size: 16px;
 }
 .digital {
-    width: 20px;
-    height: 16px;
+    inline-size: 20px;
+    block-size: 16px;
 }
 .neural {
-    width: 22px;
-    height: 22px;
+    inline-size: 22px;
+    block-size: 22px;
 }
 
 .methodologyCardTitle {
-    padding-top: 16px;
+    padding-block-start: 16px;
     color: #0E0E0E;
     font-size: 20px;
     font-family: 'Manrope', sans-serif;
@@ -214,17 +210,18 @@
 
 /* Галерея */
 .gallery {
-    width: 100%;
-    padding: 128px 48px;
+    inline-size: 100%;
+    padding-block: 128px;
+    padding-inline: 48px;
     background: var(--Backgrounds-Secondary);
 }
 
 .galleryGrid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
     gap: 20px;
-    min-height: 800px;
+    min-block-size: 800px;
 }
 
 .galleryItem {
@@ -241,9 +238,24 @@
     position: relative;
 }
 
+.galleryLuxuryItem {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+}
+
+.galleryFashionItem {
+    grid-column: 3 / 4;
+    grid-row: 2 / -1;
+}
+
+.galleryFabricItem {
+    grid-column: 4 / 5;
+    grid-row: 2 / -1;
+}
+
 .galleryImage {
-    width: 100%;
-    height: auto;
+    inline-size: 100%;
+    block-size: -webkit-fill-available !important;
     display: block;
     object-fit: cover;
     opacity: 0.8;
@@ -251,16 +263,16 @@
 
 .galleryItemTall .galleryImage {
     opacity: 1;
-    height: 800px;
+    block-size: 800px;
     object-fit: cover;
 }
 
 .galleryOverlay {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    inline-size: 100%;
+    block-size: 100%;
     padding: 48px;
     background: linear-gradient(0deg, rgba(14, 14, 14, 0.60) 0%, rgba(14, 14, 14, 0) 100%);
     display: flex;
@@ -279,7 +291,7 @@
 }
 
 .galleryOverlaySub {
-    padding-top: 8px;
+    padding-block-start: 8px;
     color: rgba(251, 246, 255, 0.80);
     font-size: 16px;
     font-family: 'Manrope', sans-serif;
@@ -298,6 +310,8 @@
     justify-content: center;
     align-items: center;
     gap: 23.5px;
+    grid-column: 3 / 5;
+    grid-row: 1 / 2;
 }
 
 .galleryQuoteText {
@@ -323,8 +337,10 @@
 
 /* Отзывы */
 .testimonials {
-    width: 100%;
-    padding: 0 48px 128px;
+    inline-size: 100%;
+    padding-block-start: 0;
+    padding-block-end: 128px;
+    padding-inline: 48px;
     background: var(--Backgrounds-Secondary);
 }
 
@@ -333,7 +349,7 @@
     flex-direction: column;
     align-items: center;
     gap: 16px;
-    margin-bottom: 20px;
+    margin-block-end: 20px;
 }
 
 .testimonialsTitle {
@@ -371,15 +387,15 @@
 }
 
 .testimonialAvatar {
-    width: 64px;
-    height: 64px;
+    inline-size: 64px;
+    block-size: 64px;
     border-radius: 9999px;
     overflow: hidden;
 }
 
 .testimonialAvatar img {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
 }
 
@@ -420,14 +436,16 @@
 
 /* CTA */
 .cta {
-    width: 100%;
-    padding: 128px 48px;
+    inline-size: 100vw;
+    padding-block: 128px;
+    padding-inline: 48px;
     background: #0E0E0E;
 }
 
 .ctaInner {
-    max-width: 1280px;
-    margin: 0 auto;
+    max-inline-size: 1280px;
+    margin-inline: auto;
+    margin-block: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -445,7 +463,8 @@
 }
 
 .ctaButton {
-    padding: 24px 48px;
+    padding-block: 24px;
+    padding-inline: 48px;
     background: #5F2DFB;
     border-radius: 12px;
     border: none;
@@ -455,4 +474,205 @@
     font-weight: 700;
     line-height: 28px;
     cursor: pointer;
+    text-decoration: none;
+}
+
+/* Планшеты (≤1024px) */
+@media (max-width: 1250px) {
+    /* Hero */
+    .hero {
+        padding-block: 120px;
+        padding-inline: 32px;
+    }
+    .heroImage {
+        inline-size: 340px;
+        block-size: auto;
+    }
+    .heroTitleLine,
+    .heroTitleAccent {
+        font-size: 64px;
+        line-height: 72px;
+    }
+    .heroSubtitle {
+        font-size: 18px;
+        line-height: 26px;
+        max-inline-size: 400px;
+    }
+
+    /* Галерея */
+    .galleryGrid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        min-block-size: auto;
+        gap: 16px;
+    }
+    /* Отменяем привязку к конкретным линиям, всё встаёт в поток */
+    .galleryLuxuryItem,
+    .galleryFashionItem,
+    .galleryFabricItem,
+    .galleryQuote {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    .galleryItemTall {
+        grid-row: span 1;
+    }
+    .galleryOverlay {
+        padding: 32px;
+    }
+    .galleryOverlayTitle {
+        font-size: 28px;
+        line-height: 34px;
+    }
+    .galleryQuoteText {
+        font-size: 36px;
+        line-height: 40px;
+    }
+}
+
+/* Мобильные (≤768px) */
+@media (max-width: 890px) {
+    /* Общие отступы */
+    .hero,
+    .methodology,
+    .gallery,
+    .testimonials,
+    .cta {
+        padding-inline: 24px;
+    }
+
+    /* Hero */
+    .hero {
+        flex-direction: column;
+        padding-block: 80px;
+        gap: 40px;
+    }
+    .heroMedia {
+        inline-size: 100%;
+        block-size: auto !important; /* отменяем -webkit-fill-available */
+        display: flex;
+        justify-content: center;
+    }
+    .heroImageWrapper {
+        inline-size: 100%;
+        max-inline-size: 400px;
+    }
+    .heroImage {
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 465 / 581.67; /* сохраняем пропорции */
+    }
+    .heroText {
+        padding-inline-start: 0;
+        margin-inline-end: 0;
+        align-items: center;
+        text-align: center;
+    }
+    .heroTitleLine,
+    .heroTitleAccent {
+        font-size: 48px;
+        line-height: 56px;
+    }
+    .heroSubtitle {
+        font-size: 16px;
+        line-height: 24px;
+        max-inline-size: 100%;
+    }
+    .heroActions {
+        flex-direction: column;
+        gap: 16px;
+        inline-size: 100%;
+    }
+    .heroCta {
+        inline-size: 100%;
+        justify-content: center;
+    }
+    .heroLink {
+        margin-inline-start: 0;
+    }
+
+    /* Методология */
+    .methodology {
+        gap: 40px;
+    }
+    .methodologyTitle {
+        font-size: 40px;
+        line-height: 44px;
+    }
+    .methodologyCards {
+        flex-direction: column;
+    }
+    .methodologyCard {
+        padding: 32px;
+    }
+
+    /* Галерея */
+    .gallery {
+        padding-block: 80px;
+    }
+    .galleryGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        min-block-size: auto;
+    }
+    /* Все элементы теряют явную привязку к сетке */
+    .galleryLuxuryItem,
+    .galleryFashionItem,
+    .galleryFabricItem,
+    .galleryQuote {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    .galleryItemTall {
+        grid-row: span 1;
+    }
+    .galleryImage {
+        block-size: auto;
+        max-block-size: 400px;
+        inline-size: 100%;
+    }
+    .galleryItemTall .galleryImage {
+        block-size: auto;
+        max-block-size: 400px;
+    }
+    .galleryOverlay {
+        padding: 24px;
+    }
+    .galleryOverlayTitle {
+        font-size: 24px;
+        line-height: 30px;
+    }
+    .galleryQuote {
+        padding: 32px;
+    }
+    .galleryQuoteText {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    /* Отзывы */
+    .testimonials {
+        padding-block-end: 80px;
+    }
+    .testimonialsTitle {
+        font-size: 48px;
+        line-height: 52px;
+    }
+    .testimonialsList {
+        flex-direction: column;
+    }
+
+    /* CTA */
+    .cta {
+        padding-block: 80px;
+    }
+    .ctaTitle {
+        font-size: 48px;
+        line-height: 52px;
+    }
+    .ctaButton {
+        font-size: 20px;
+        padding-block: 20px;
+        padding-inline: 40px;
+    }
 }

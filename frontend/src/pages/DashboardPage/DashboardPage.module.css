@@ -1,0 +1,833 @@
+/* === CSS-переменные === */
+:root {
+    --Backgrounds-Secondary: #F2F2F7;
+    --White: white;
+    --Purple-blue: #5F2DFB;
+    --Grays-Gray-2: #AEAEB2;
+    --Backgrounds-Primary: white;
+    --Corners: #A4A4A4;
+    --Grays-Gray: #8E8E93;
+    --Labels---Vibrant-Primary: #1A1A1A;
+    --Grays-White: white;
+    --Grays-Black: black;
+    --Black: #0E0E0E;
+    --Grey: rgba(14, 14, 14, 0.40);
+    --Pink: #FFC4D5;
+    --Red: #FF0000;
+}
+
+/* ==================== */
+/*   ОСНОВНОЙ КОНТЕНТ  */
+/* ==================== */
+.mainContent {
+    inline-size: clamp(100vw, 100vw, 1380px);
+    max-inline-size: 1360px;
+    background: var(--Backgrounds-Secondary);
+    padding-block-start: 0;
+    padding-block-end: 40px;
+    padding-inline: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-block: 0;
+    margin-inline: auto;
+}
+
+/* ==================== */
+/*       ПРОФИЛЬ        */
+/* ==================== */
+.profile {
+    align-self: stretch;
+    block-size: 130px;
+    margin-block-start: 40px;
+    padding-block-start: 20px;
+    padding-block-end: 20px;
+    padding-inline-start: 30px;
+    padding-inline-end: 20px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 20px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.profileAvatarContainer {
+    inline-size: 90px;
+    block-size: 90px;
+    position: relative;
+    background: #FF0000;
+    border-radius: 100px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profileAvatarImg {
+    inline-size: 116px;
+    block-size: 139px;
+    position: absolute;
+    inset-inline-start: -22px;
+    inset-block-start: -4px;
+    object-fit: cover;
+}
+
+.profileInfo {
+    flex: 1 1 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.profileName {
+    color: black;
+    font-size: 24px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.profileEmail {
+    color: #8E8E93;
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.profileStats {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.profileStat {
+    color: var(--Grays-Gray-2, #AEAEB2);
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.profileAction {
+    inline-size: 150px;
+    block-size: 27px;
+    padding-block: 5px;
+    padding-inline: 25px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 10px;
+    outline: 1px solid black;
+    outline-offset: -1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Newsreader', serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: black;
+}
+
+.profileActionIcon {
+    inline-size: 14px;
+    block-size: 14px;
+    position: relative;
+}
+.profileActionIcon::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    inline-size: 14px;
+    block-size: 14px;
+    outline: 1.50px solid black;
+    outline-offset: -0.75px;
+}
+
+.profileSettings {
+    display: flex;
+    align-items: flex-start;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.profileSettingsIcon {
+    inline-size: 27px;
+    block-size: 27px;
+}
+
+.profileLogout {
+    inline-size: 27px;
+    block-size: 27px;
+    position: relative;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 5px;
+    outline: 1px solid black;
+    outline-offset: -1px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.profileLogoutIcon {
+    inline-size: 25px;
+    block-size: 25px;
+    position: absolute;
+    inset-inline-start: 1px;
+    inset-block-start: 1px;
+    overflow: hidden;
+}
+.profileLogoutIcon::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 2.26px;
+    inline-size: 25px;
+    block-size: 20.48px;
+    background: black;
+}
+
+/* ==================== */
+/*   СЕТКА СТАТИСТИКИ   */
+/* ==================== */
+.statsGrid {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+    inline-size: 100%;
+}
+
+.statCard {
+    max-inline-size: 300px;
+    inline-size: calc(100% / 4 - 20px);
+    block-size: 225px;
+    padding-block: 20px;
+    padding-inline: 20px;
+    position: relative;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 20px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 5px;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.statCardIcon {
+    inline-size: 40px;
+    block-size: 40px;
+    position: absolute;
+    inset-inline-start: 20px;
+    inset-block-start: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.statCardIconPhotos {
+    background: #E4E8FF;
+}
+.statCardIconOutfits {
+    background: #F7E4FF;
+}
+.statCardIconFavorites {
+    background: var(--Pink, #FFC4D5);
+}
+.statCardIconTokens {
+    background: #D7FFDB;
+}
+
+.statCardNumber {
+    color: black;
+    font-size: 28px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.statCardLabel {
+    align-self: stretch;
+    color: var(--Grays-Gray, #8E8E93);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.statCardSub {
+    align-self: stretch;
+    color: var(--Grays-Gray, #8E8E93);
+    font-size: 12px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+/* Иконки */
+.statCardIconCamera {
+    inline-size: 20px;
+    block-size: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.statCardIconCamera::before {
+    content: '';
+    position: absolute;
+    inline-size: 15px;
+    block-size: 15px;
+    inset-inline-start: 2.5px;
+    inset-block-start: 2.5px;
+    outline: 1.5px solid #0093FE;
+    outline-offset: -0.75px;
+}
+.statCardIconCamera::after {
+    content: '';
+    position: absolute;
+    inline-size: 3.33px;
+    block-size: 3.33px;
+    inset-inline-start: 5.84px;
+    inset-block-start: 5.83px;
+    outline: 1.5px solid #0093FE;
+    outline-offset: -0.75px;
+}
+
+.statCardIconOutfit {
+    inline-size: 18px;
+    block-size: 18px;
+    position: relative;
+}
+.statCardIconOutfit::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    inline-size: 18px;
+    block-size: 18px;
+    outline: 1.5px solid #CD29EE;
+    outline-offset: -0.75px;
+}
+
+.statCardIconHeart {
+    inline-size: 15px;
+    block-size: 15px;
+    position: relative;
+    overflow: hidden;
+}
+.statCardIconHeart::before {
+    content: '';
+    position: absolute;
+    inline-size: 15px;
+    block-size: 15px;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    background: var(--Red, #FF0000);
+}
+
+.statCardIconCoin {
+    inline-size: 20px;
+    block-size: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.statCardIconCoin::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 1.17px;
+    inset-block-start: 1.22px;
+    inline-size: 12.67px;
+    block-size: 12.62px;
+    background: #42D685;
+}
+.statCardIconCoin::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 3.93px;
+    inset-block-start: 3.93px;
+    inline-size: 7.05px;
+    block-size: 7.05px;
+    background: #42D685;
+}
+
+/* ==================== */
+/*  ИНФОРМАЦИЯ О ВАС   */
+/* ==================== */
+.infoSection {
+    align-self: stretch;
+    padding-block: 30px;
+    padding-inline: 30px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 20px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.infoSectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.infoSectionTitle {
+    color: black;
+    font-size: 24px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+}
+
+.infoSectionEditBtn {
+    padding-block: 5px;
+    padding-inline: 10px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 10px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Newsreader', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--Grays-Black, black);
+}
+
+.infoSectionEditIcon {
+    inline-size: 15px;
+    block-size: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.infoSectionGrid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-inline-end: 32px;
+}
+
+.infoSectionItem {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.infoSectionLabel {
+    color: var(--Grays-Gray, #8E8E93);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.infoSectionValue {
+    color: var(--Grays-Black, black);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+/* ==================== */
+/*   СЕКЦИИ И ГАЛЕРЕИ   */
+/* ==================== */
+.section {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 30px;
+    overflow: hidden;
+    inline-size: 100%;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sectionTitle {
+    color: black;
+    font-size: 24px;
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+}
+
+.sectionAllBtn {
+    padding-block: 5px;
+    padding-inline: 15px;
+    background: var(--Labels---Vibrant-Primary, #1A1A1A);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    color: var(--Grays-White, white);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+}
+
+.gallery {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    inline-size: 100%;
+    gap: 25px;
+    overflow-x: hidden;
+}
+
+.galleryItem {
+    inline-size: 300px;
+    block-size: 400px;
+    border-radius: 20px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.photoGalleryItem {
+    inline-size: calc(100% / 4 - 25px);
+    block-size: 400px;
+    border-radius: 20px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.galleryAdd {
+    inline-size: 300px;
+    block-size: 400px;
+    padding-block-start: 144px;
+    padding-inline: 64px;
+    padding-block-end: 156px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 20px;
+    outline: 2px solid var(--Corners, #A4A4A4);
+    outline-offset: -2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.galleryAddPhoto {
+    inline-size: calc(100% / 4 - 25px);
+    block-size: 400px;
+    padding-block-start: 144px;
+    padding-inline: 64px;
+    padding-block-end: 156px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 20px;
+    outline: 2px solid var(--Corners, #A4A4A4);
+    outline-offset: -2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.galleryAddWardrobe {
+    gap: 40px;
+}
+
+.galleryAddWardrobe {
+    inline-size: calc(100% / 5 - 25px);
+    block-size: 320px;
+    padding-block-start: 144px;
+    padding-inline: 64px;
+    padding-block-end: 156px;
+}
+
+.galleryAddIcon {
+    inline-size: 40px;
+    block-size: 40px;
+    position: relative;
+}
+
+.galleryAddIconV {
+    inline-size: 40px;
+    block-size: 0;
+    position: absolute;
+    inset-inline-start: 19px;
+    inset-block-start: 0;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    outline: 2px solid black;
+    outline-offset: -1px;
+}
+
+.galleryAddIconH {
+    inline-size: 40px;
+    block-size: 0;
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 21px;
+    outline: 2px solid black;
+    outline-offset: -1px;
+}
+
+.galleryAddText {
+    color: black;
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+/* Одежда */
+.wardrobeItem {
+    inline-size: calc(100% / 5 - 25px);
+    block-size: 320px;
+    position: relative;
+    border-radius: 20px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.wardrobeItemImg {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.wardrobeItemLabel {
+    padding-block: 1px;
+    padding-inline: 4px;
+    position: absolute;
+    inset-inline-start: 15px;
+    inset-block-start: 15px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 10px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    font-size: 10px;
+    color: black;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+/* Комплекты с каруселью */
+.outfitsGallery {
+    position: relative;
+    overflow: hidden;
+}
+
+.outfitsItem {
+    inline-size: calc(100% / 5 - 25px);
+    block-size: 320px;
+    position: relative;
+    border-radius: 20px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.outfitsItemImg {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.outfitsItemLabel {
+    padding-block: 1px;
+    padding-inline: 5px;
+    position: absolute;
+    inset-inline-start: 15px;
+    inset-block-start: 15px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 10px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    font-size: 10px;
+    color: black;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.outfitsArrow {
+    inline-size: 30px;
+    block-size: 30px;
+    padding-block: 9px;
+    padding-inline: 9px;
+    position: absolute;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 100px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.outfitsArrowRight {
+    inset-inline-start: 1240px;
+    inset-block-start: 145px;
+}
+
+.outfitsArrowLeft {
+    inset-inline-start: 40px;
+    inset-block-start: 175px;
+    transform: rotate(180deg);
+}
+
+.outfitsArrowLine1 {
+    inline-size: 8.53px;
+    block-size: 1.12px;
+    position: absolute;
+    transform: rotate(-43deg);
+    transform-origin: top left;
+    outline: 1px solid black;
+    outline-offset: -0.50px;
+}
+
+.outfitsArrowLine2 {
+    inline-size: 8.65px;
+    block-size: 0.99px;
+    position: absolute;
+    transform: rotate(43deg);
+    transform-origin: top left;
+    outline: 1px solid black;
+    outline-offset: -0.50px;
+}
+
+/* История примерок */
+.historyList {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.historyCard {
+    inline-size: calc(100% / 4 - 25px);
+    block-size: 470px;
+    border-radius: 20px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.historyCardImg {
+    inline-size: 100%;
+    block-size: 400px;
+    object-fit: cover;
+}
+
+.historyCardInfo {
+    flex: 1;
+    padding-block: 11px;
+    padding-inline: 9px;
+    background: var(--Backgrounds-Primary, white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+}
+
+.historyCardName {
+    color: black;
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.historyCardDate {
+    color: var(--Grays-Gray, #8E8E93);
+    font-size: 12px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+}
+
+.historyArrow {
+    inline-size: 30px;
+    block-size: 30px;
+    padding-block: 9px;
+    padding-inline: 9px;
+    position: absolute;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 100px;
+    outline: 1px solid var(--Corners, #A4A4A4);
+    outline-offset: -1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.historyArrowLeft {
+    inset-inline-start: 40px;
+    inset-block-start: 250px;
+    transform: rotate(180deg);
+}
+
+.historyArrowRight {
+    inset-inline-start: 1235px;
+    inset-block-start: 220px;
+}
+
+.historyArrowLine1 {
+    inline-size: 8.53px;
+    block-size: 1.12px;
+    position: absolute;
+    transform: rotate(-43deg);
+    transform-origin: top left;
+    outline: 1px solid black;
+    outline-offset: -0.50px;
+}
+
+.historyArrowLine2 {
+    inline-size: 8.65px;
+    block-size: 0.99px;
+    position: absolute;
+    transform: rotate(43deg);
+    transform-origin: top left;
+    outline: 1px solid black;
+    outline-offset: -0.50px;
+}
+
+@media (max-width: 890px) {
+    .statCard {
+        inline-size: calc(100% / 2 - 20px);
+    }
+}

@@ -1,0 +1,637 @@
+/* Подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Newsreader:ital,wght@0,400;1,400&family=Sofia+Sans:wght@500&display=swap');
+
+/* Переменные дизайн-системы */
+:root {
+    --Backgrounds-Secondary: #F2F2F7;
+    --Backgrounds-Primary: #FFFFFF;
+    --White: #FFFFFF;
+    --Purple-blue: #5F2DFB;
+    --Purple-blue-dark: #520FEF;
+    --Black: #0E0E0E;
+    --Grey: rgba(14, 14, 14, 0.40);
+    --Corners: #A4A4A4;
+    --Text-Primary: #323233;
+    --Text-Secondary: #5F5F5F;
+    --Text-Muted: #B2B2B1;
+    --Border-Light: rgba(178, 178, 177, 0.30);
+    --Input-Placeholder: #6B7280;
+}
+
+/* Общий контейнер */
+.app {
+    width: 1280px;
+    background: var(--Backgrounds-Secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 auto;
+}
+
+/* ------------- HEADER ------------- */
+.header {
+    width: 100%;
+    background: var(--White);
+}
+
+.headerContainer {
+    max-width: 1536px;
+    margin: 0 auto;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    gap: 177px;
+}
+
+.logo {
+    color: var(--Black);
+    font-size: 24px;
+    font-family: 'Sofia Sans', sans-serif;
+    font-weight: 500;
+    line-height: 32px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Навигация */
+.navList {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.navLink {
+    display: inline-flex;
+    align-items: center;
+    color: rgba(14, 14, 14, 0.60);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.navLink:hover {
+    color: var(--Black);
+}
+
+.navLinkActive {
+    color: var(--Purple-blue);
+    border-bottom-color: var(--Purple-blue);
+}
+
+/* Действия в шапке */
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+}
+
+.btnOutline {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--Purple-blue);
+    background: transparent;
+    color: var(--Purple-blue);
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btnOutline:hover {
+    background: var(--Purple-blue);
+    color: #fff;
+}
+
+.iconBtn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+.icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+}
+
+.iconNotifications {
+    clip-path: polygon(20% 20%, 80% 20%, 100% 60%, 80% 80%, 20% 80%, 0% 60%);
+}
+
+.iconProfile {
+    border-radius: 50%;
+}
+
+/* ------------- MAIN ------------- */
+.main {
+    width: 100%;
+}
+
+.mainContainer {
+    max-width: 1536px;
+    margin: 0 auto;
+    padding: 128px 48px 80px;
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+}
+
+/* ------------- ФИЛЬТРЫ ------------- */
+.filters {
+    width: 291px;
+    background: var(--Backgrounds-Primary);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.filtersTitle {
+    color: var(--Text-Primary);
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.filtersForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.filterGroup {
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filterGroupLabel {
+    color: var(--Text-Secondary);
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+}
+
+/* Чекбоксы */
+.checkboxList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.checkboxItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--Text-Primary);
+}
+
+.checkboxItem input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--Text-Muted);
+    border-radius: 12px;
+    background: var(--White);
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.checkboxItem input[type="checkbox"]:checked {
+    background: var(--Purple-blue);
+    border-color: var(--Purple-blue);
+}
+
+.checkboxItem input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 4px;
+    width: 8.99px;
+    height: 7px;
+    background: white;
+    clip-path: polygon(0 50%, 40% 100%, 100% 0);
+}
+
+/* Диапазон цен */
+.priceRange {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.priceInput {
+    flex: 1;
+    padding: 8px;
+    background: var(--Backgrounds-Primary);
+    border-radius: 12px;
+    border: 1px solid var(--Corners);
+    font-size: 14px;
+    color: var(--Input-Placeholder);
+    outline: none;
+}
+
+.priceInput::placeholder {
+    color: var(--Input-Placeholder);
+}
+
+.priceRangeSeparator {
+    color: var(--Text-Muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* Размеры */
+.sizeOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sizeBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 23px;
+    border-radius: 12px;
+    border: 1px solid #8E8E93;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--Text-Primary);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sizeBtn input[type="radio"] {
+    display: none;
+}
+
+.sizeBtnActive,
+.sizeBtn:has(input:checked) {
+    background: #E6DEFF;
+    border-color: var(--Purple-blue);
+    color: var(--Purple-blue-dark);
+}
+
+/* Пол */
+.genderOptions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.genderBtn {
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(178, 178, 177, 0.30);
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--Text-Primary);
+    text-align: center;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.genderBtn input[type="radio"] {
+    display: none;
+}
+
+.genderBtnActive,
+.genderBtn:has(input:checked) {
+    background: #E6DEFF;
+    border-color: var(--Purple-blue);
+    color: var(--Purple-blue-dark);
+}
+
+/* Цветовая палитра */
+.colorList {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+}
+
+.colorListItem {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(178, 178, 177, 0.20);
+    cursor: pointer;
+}
+
+/* Кастомный селект */
+.selectWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select {
+    width: 100%;
+    padding: 8px 40px 8px 12px;
+    background: var(--Backgrounds-Primary);
+    border-radius: 12px;
+    border: 1px solid var(--Corners);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--Text-Primary);
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.selectWrapper::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8.4px;
+    height: 4.2px;
+    border-left: 1.57px solid #6B7280;
+    border-bottom: 1.57px solid #6B7280;
+    transform: translateY(-75%) rotate(-45deg);
+    pointer-events: none;
+}
+
+.selectWrapperSort {
+    width: auto;
+    min-width: 200px;
+}
+
+/* ------------- КАТАЛОГ ------------- */
+.catalog {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.catalogControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.search {
+    flex: 1;
+    max-width: 448px;
+    position: relative;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 16px 16px 17px 48px;
+    background: var(--Backgrounds-Primary);
+    border-radius: 15px;
+    border: none;
+    font-size: 14px;
+    color: var(--Input-Placeholder);
+    outline: none;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 18px;
+    height: 18px;
+    background: #7B7B7A;
+    clip-path: circle(40%);
+}
+
+.sorting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sortingLabel {
+    color: var(--Text-Muted);
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+}
+
+/* Сетка товаров */
+.catalogGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    list-style: none;
+}
+
+.productCard {
+    width: calc(25% - 24px);
+    min-width: 170px;
+    background: var(--Backgrounds-Primary);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.productCard:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.productCardImageWrapper {
+    position: relative;
+    background: #EAE8E7;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+}
+
+.productCardImage {
+    width: 100%;
+    height: 261.33px;
+    object-fit: cover;
+    display: block;
+}
+
+.productCardTryOn {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    padding: 12px 39.81px;
+    background: rgba(252, 249, 248, 0.80);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    border: none;
+    color: var(--Purple-blue);
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    cursor: pointer;
+}
+
+.productCard:hover .productCardTryOn {
+    opacity: 1;
+}
+
+.productCardInfo {
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.productCardTitleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.productCardName {
+    font-size: 14px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--Text-Primary);
+}
+
+.productCardPrice {
+    font-size: 14px;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--Text-Primary);
+}
+
+.productCardCategory {
+    font-size: 10px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 15px;
+    letter-spacing: 1px;
+    color: var(--Text-Muted);
+}
+
+.productCardRating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-left: 10px;
+}
+
+.productCardStar {
+    width: 10px;
+    height: 9.5px;
+    background: var(--Purple-blue);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.productCardRatingValue {
+    font-size: 10px;
+    line-height: 15px;
+    color: var(--Text-Secondary);
+}
+
+/* Кнопка загрузки */
+.catalogLoadMore {
+    padding-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.btnLoadMore {
+    padding: 16px 48px;
+    background: #EAE8E7;
+    border-radius: 12px;
+    border: none;
+    color: var(--Text-Primary);
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 16.5px;
+    letter-spacing: 1.1px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btnLoadMore:hover {
+    background: #dcd9d8;
+}
+
+/* ------------- FOOTER ------------- */
+.footer {
+    width: 100%;
+    background: var(--Backgrounds-Primary);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footerBrand {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footerLogo {
+    color: var(--Black);
+    font-size: 24px;
+    font-family: 'Sofia Sans', sans-serif;
+    font-weight: 500;
+    line-height: 32px;
+}
+
+.footerCopyright {
+    color: var(--Grey);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.footerLinks {
+    display: flex;
+    gap: 48px;
+}
+
+.footerLink {
+    color: var(--Grey);
+    font-size: 14px;
+    line-height: 20px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footerLink:hover {
+    color: var(--Black);
+}

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import styles from './styles.module.css'
+import accountIcon from '@/assets/icons/AccountIcon.svg'
+import favoritesIcon from '@/assets/icons/FavoritesIcon.svg'
 
 export default function Header() {
     return (
@@ -13,16 +15,23 @@ export default function Header() {
                 <Link to="/my-photos" className={styles.headerNavItem}>МОИ ФОТО</Link>
                 <Link to="/my-wardrobe" className={styles.headerNavItem}>МОЯ ОДЕЖДА</Link>
                 <Link to="/my-tryons" className={styles.headerNavItem}>МОИ ПРИМЕРКИ</Link>
-                <Link to="/my-outfits" className={styles.headerNavItem}>МОИ КОМПЛЕКТЫ</Link>
             </nav>
             <div className={styles.headerActions}>
                 <Link to="/my-outfits" className={styles.headerOutfitBtn}>МОИ КОМПЛЕКТЫ</Link>
-                <div className={styles.headerIcon}>
-                    <div className={styles.headerIconShapeMenu}></div>
-                </div>
-                <div className={styles.headerIcon}>
-                    <div className={styles.headerIconShapeProfile}></div>
-                </div>
+                <Link to="/favorites" className={`${styles.headerIcon} ${styles.IconShapeMenu}`}>
+                    <img
+                        src={favoritesIcon}
+                        alt="Избранное"
+                        className={styles.headerIconShapeMenu}
+                    />
+                </Link>
+                <Link to="/dashboard" className={`${styles.headerIcon} ${styles.profileIcon}`}>
+                    <img
+                        src={accountIcon}
+                        alt="Профиль"
+                        className={styles.headerProfileIcon}
+                    />
+                </Link>
             </div>
         </header>
     )

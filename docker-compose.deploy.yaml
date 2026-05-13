@@ -1,0 +1,107 @@
+x-db-common-env: &db-common-env
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: password
+
+x-backend-common-env: &backend-common-env
+  DB_USER: postgres
+  DB_PASSWORD: password
+
+x-health-check: &health-check
+  test: ["CMD-SHELL", "if [ -f /tmp/healthy; then exit 0; else curl -f http://localhost:$${PORT}/health && touch /tmp/healthy; fi"]
+  interval: 2s
+  timeout: 10s
+  retries: 3
+
+services:
+  # ------ БАЗЫ ДАННЫХ ------
+
+  user-db:
+    image: postgres:latest
+    ports: ["5432:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: user
+
+  wardrobe-db:
+    image: postgres:latest
+    ports: ["5433:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: wardrobe
+
+  try-on-db:
+    image: postgres:latest
+    ports: ["5434:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: try_on
+  
+  catalog-db:
+    image: postgres:latest
+    ports: ["5435:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: catalog
+  
+  media-db:
+    image: postgres:latest
+    ports: ["5436:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: media
+
+  # ------ СЕРВИСЫ БЭКЕНДА ------
+
+  user-service:
+    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/user-service:${TAG:-latest}
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    environment:
+      <<: *backend-common-env
+    depends_on:
+      - user-db
+
+  wardrobe-service:
+    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/wardrobe-service:${TAG:-latest}
+    restart: unless-stopped
+    ports: ["8001:8000"]
+    environment:
+      <<: *backend-common-env
+    depends_on:
+      - wardrobe-db
+
+  try-on-service:
+    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/try-on-service:${TAG:-latest}
+    restart: unless-stopped
+    ports: ["8002:8000"]
+    environment:
+      <<: *backend-common-env
+      GENERATION_SERVICE_URL: "generation-service:8004"
+    depends_on:
+      - try-on-db
+      - generation-service
+
+  generation-service:
+    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/generation-service:${TAG:-latest}
+    restart: unless-stopped
+    ports: ["8004:8000"]
+    environment:
+      <<: *backend-common-env
+    
+  catalog-service:
+    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/catalog-service:${TAG:-latest}
+    restart: unless-stopped
+    ports: ["8005:8000"]
+    environment:
+      <<: *backend-common-env
+    depends_on:
+      - catalog-db
+
+  media-service:
+    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/media-service:${TAG:-latest}
+    restart: unless-stopped
+    ports: ["8006:8000"]
+    environment:
+      <<: *backend-common-env
+    depends_on:
+      - media-db
