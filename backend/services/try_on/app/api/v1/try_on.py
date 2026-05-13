@@ -6,35 +6,36 @@ from app.schemas.user import User
 from app.services.producer import publish_generation
 from app.services.repository import TryOnRepository, get_try_on_repository
 from app.services.security import get_current_active_user
-from fastapi import (
-    APIRouter,
-    Depends,
-    WebSocket,
-    WebSocketDisconnect,
-)
+from fastapi import APIRouter, Depends, Request, WebSocket, WebSocketDisconnect
 
 try_on_router = APIRouter()
 
 
 @try_on_router.post("/try-on", response_model=TryOnResponse)
 async def try_on(
-    request: TryOnRequest,
+    request: Request,
+    try_on: TryOnRequest,
     user: Annotated[User, Depends(get_current_active_user)],
-    try_on: Annotated[TryOnRepository, Depends(get_try_on_repository)],
+    try_on_repository: Annotated[
+        TryOnRepository, Depends(get_try_on_repository)
+    ],
 ):
-    try_on_id = await try_on.create(
+    try_on_id = await try_on_repository.create(
         user_id=user.id,
-        items=[item.model_dump(mode="json") for item in request.items],
-        user_image_url=str(request.user_image_url),
+        items=[item.model_dump(mode="json") for item in try_on.items],
+        user_image_url=str(try_on.user_image_url),
     )
 
     data = {
         "id": str(try_on_id),
-        "item_image_urls": [str(item.url) for item in request.items],
-        "user_image_url": str(request.user_image_url),
+        "item_image_urls": [str(item.url) for item in try_on.items],
+        "user_image_url": str(try_on.user_image_url),
     }
 
-    await publish_generation(data)
+    await publish_generation(
+        request.app.state.kafka_producer,
+        data,
+    )
 
     return TryOnResponse(id=try_on_id)
 
