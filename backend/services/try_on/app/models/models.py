@@ -27,8 +27,9 @@ class TryOn(Base):
     )
     user_id: Mapped[uuid.UUID] = mapped_column(UUID)
     items: Mapped[list[dict]] = mapped_column(ARRAY(JSONB))
-
+    user_image_url: Mapped[str] = mapped_column(String)
     result_url: Mapped[str | None] = mapped_column(String, nullable=True)
+
     status: Mapped[str] = mapped_column(String)
 
     updated_at: Mapped[datetime] = mapped_column(

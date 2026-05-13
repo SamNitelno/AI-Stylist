@@ -1,63 +1,106 @@
-from datetime import datetime
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Annotated, Any
 from uuid import UUID
 
-from app.core.db import get_async_session, session_factory
+from app.core.db import get_async_session
 from app.models.models import TryOn
 from fastapi import Depends
 from loguru import logger
-from sqlalchemy import update
+from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
 async def get_try_on_repository(
     db: Annotated[AsyncSession, Depends(get_async_session)],
 ):
-    return TryOnRepository(db)
+    repo = TryOnRepository(db)
+    try:
+        yield repo
+    except Exception:
+        await db.rollback()
+        raise
 
 
 class TryOnRepository:
     def __init__(self, db: AsyncSession):
         self.db: AsyncSession = db
 
-    async def create(self, user_id: UUID, items: list[Any]):
+    @classmethod
+    @asynccontextmanager
+    async def create_with_session(
+        cls, session_factory
+    ) -> AsyncIterator["TryOnRepository"]:
+        """Альтернативный конструктор для использования вне FastAPI"""
+        async with session_factory() as session:
+            repo = cls(session)
+            try:
+                yield repo
+                await session.commit()
+            except Exception:
+                await session.rollback()
+                raise
+
+    async def create(
+        self, user_id: UUID, items: list[Any], user_image_url: str
+    ):
         try:
-            try_on = TryOn(user_id=user_id, items=items, status="pending")
+            try_on = TryOn(
+                user_id=user_id,
+                items=items,
+                status="pending",
+                user_image_url=user_image_url,
+            )
             self.db.add(try_on)
             await self.db.commit()
             await self.db.refresh(try_on)
             return try_on.id
-        except Exception as e:
-            await self.db.rollback()
-            logger.error(f"Ошибка при попытке создать новую примерку: {e}")
+
+        except IntegrityError as e:
+            logger.error(
+                f"Предоставлен неполный набор данных, проверьте значения nullable у полей: {e}"
+            )
             raise
 
-    async def complete(self, id: UUID, result_url: str) -> None:
+    async def complete(
+        self,
+        try_on_id: UUID,
+        /,
+        status: str,
+        result_url: str | None = None,
+        original_id: str | None = None,
+    ) -> None:
         try:
             stmt = (
                 update(TryOn)
-                .where(TryOn.id == id)
+                .where(TryOn.id == try_on_id)
                 .values(
+                    status=status,
                     result_url=result_url,
-                    status="completed",
-                    updated_at=datetime.now(),
+                    original_id=original_id,
                 )
             )
             await self.db.execute(stmt)
             await self.db.commit()
+
         except Exception as e:
-            await self.db.rollback()
             logger.error(f"Ошибка при попытке обновить статус: {e}")
             raise
 
-
-async def complete(data: dict):
-    async with session_factory() as session:
-        repository = TryOnRepository(session)
+    async def get_user_id(self, try_on_id: UUID):
         try:
-            repository.complete(
-                id=data["id"],
-                result_url=data["result_url"],
+            stmt = select(TryOn.user_id).where(TryOn.id == try_on_id)
+            user_id = (await self.db.execute(stmt)).scalar_one_or_none()
+        except Exception as e:
+            logger.error(
+                f"Ошибка при попытке получить пользователя по ID примерки: {e}"
             )
-        except KeyError:
-            logger.error(f"Получен неполный набор данных: {data}")
+
+        if user_id is None:
+            logger.error(
+                f"Не удалось получить пользователя начавшего примерку: {try_on_id=}"
+            )
+            raise ValueError
+
+        return user_id

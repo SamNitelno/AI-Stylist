@@ -42,7 +42,7 @@ async def respond_with_error(
     original_id: str | None = None,
 ):
     logger.error(
-        f"Генерация {id=} {original_id=} завершилась с ошибкой {status=}"
+        f"Генерация {id=} {original_id=} завершилась с ошибкой {status=}: {e}"
     )
     response = GenerationResponse(
         id=id,
@@ -61,12 +61,8 @@ async def run_worker():
                 try:
                     request = GenerationRequest.model_validate(message.value)
                 except ValidationError as e:
-                    respond_with_error(
-                        e,
-                        request.id,
-                        status="error",
-                        consumer=consumer,
-                    )
+                    logger.error(f"Ошибки при валидации запроса: {e}")
+                    await consumer.commit()
                     raise
 
                 # 2. Отправляем запрос во внешний сервис
@@ -74,7 +70,7 @@ async def run_worker():
                     generation = await start_generation(request)
                 # 3. В случае ошибки отправляем ответ со статусом failed (и делаем коммит)
                 except HTTPError as e:
-                    respond_with_error(
+                    await respond_with_error(
                         e,
                         request.id,
                         status="failed",
@@ -110,12 +106,12 @@ async def run_worker():
                     if isinstance(e, ConsumerStoppedError):
                         status = "timeout"
 
-                    respond_with_error(
+                    await respond_with_error(
                         e,
                         request.id,
                         status=status,
                         consumer=consumer,
-                        original_id=data["id"],
+                        original_id=generation.original_id,
                     )
 
                 # 6. Отправляем успешный ответ

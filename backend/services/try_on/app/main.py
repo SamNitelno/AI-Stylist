@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from app.api.v1.try_on import try_on_router
 from app.core.db import create_db_and_tables
-from app.core.kafka import kafka_producer
+from app.core.kafka import producer
 from app.services.consumer import start_try_on_consumer
 from fastapi import FastAPI
 
@@ -10,10 +10,10 @@ from fastapi import FastAPI
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await create_db_and_tables()
-    await kafka_producer.start()
     await start_try_on_consumer()
+    await producer.start()
     yield
-    await kafka_producer.stop()
+    await producer.stop()
 
 
 app = FastAPI(lifespan=lifespan)

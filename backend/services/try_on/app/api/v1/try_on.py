@@ -25,12 +25,13 @@ async def try_on(
     try_on_id = await try_on.create(
         user_id=user.id,
         items=[item.model_dump(mode="json") for item in request.items],
+        user_image_url=str(request.user_image_url),
     )
 
     data = {
         "id": str(try_on_id),
-        "item_urls": [str(item.url) for item in request.items],
-        "user_url": str(request.user_image_url),
+        "item_image_urls": [str(item.url) for item in request.items],
+        "user_image_url": str(request.user_image_url),
     }
 
     await publish_generation(data)
