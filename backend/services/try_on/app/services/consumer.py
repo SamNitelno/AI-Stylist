@@ -40,7 +40,7 @@ async def start_try_on_consumer() -> None:
                     result_url=result_url,
                     original_id=original_id,
                 )
-                user_id = UUID(await try_on.get_user_id(try_on_id))
+                user_id = await try_on.get_user_id(try_on_id)
 
             await manager.send_to_user(user_id, data)
     finally:

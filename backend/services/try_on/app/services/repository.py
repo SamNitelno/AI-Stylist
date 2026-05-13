@@ -88,7 +88,7 @@ class TryOnRepository:
             logger.error(f"Ошибка при попытке обновить статус: {e}")
             raise
 
-    async def get_user_id(self, try_on_id: UUID):
+    async def get_user_id(self, try_on_id: UUID) -> UUID:
         try:
             stmt = select(TryOn.user_id).where(TryOn.id == try_on_id)
             user_id = (await self.db.execute(stmt)).scalar_one_or_none()
@@ -103,4 +103,4 @@ class TryOnRepository:
             )
             raise ValueError
 
-        return user_id
+        return UUID(str(user_id))
