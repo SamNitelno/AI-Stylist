@@ -16,15 +16,15 @@ from jwt.exceptions import (
     PyJWTError,
 )
 
-security = HTTPBearer()
 
-current_dir = Path(__file__).parent
-
-with open(current_dir / "public.pem") as key:
-    PUBLIC_KEY = key.read()
+def read_public_key(path: str):
+    with open(path) as key:
+        return key.read()
 
 
 logger = logging.getLogger(__name__)
+security = HTTPBearer()
+PUBLIC_KEY = read_public_key(Path(__file__).parent / "public.pem")
 
 
 async def decode_jwt_token(token: str):

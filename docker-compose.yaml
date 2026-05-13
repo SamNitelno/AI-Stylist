@@ -45,10 +45,18 @@ services:
       <<: *db-common-env
       POSTGRES_DB: try_on
 
+  generation-db:
+    container_name: generation-db
+    image: postgres:latest
+    ports: ["5435:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: generation
+
   catalog-db:
     container_name: catalog-db
     image: postgres:latest
-    ports: ["5435:5432"]
+    ports: ["5436:5432"]
     environment:
       <<: *db-common-env
       POSTGRES_DB: catalog
@@ -56,7 +64,7 @@ services:
   media-db:
     container_name: media-db
     image: postgres:latest
-    ports: ["5436:5432"]
+    ports: ["5437:5432"]
     environment:
       <<: *db-common-env
       POSTGRES_DB: media

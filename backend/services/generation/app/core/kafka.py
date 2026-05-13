@@ -1,0 +1,9 @@
+import json
+
+from aiokafka import AIOKafkaProducer
+from app.core.settings import settings
+
+producer = AIOKafkaProducer(
+    bootstrap_servers=settings.KAFKA_URL,
+    value_serializer=lambda v: json.dumps(v, default=str).encode("utf-8"),
+)

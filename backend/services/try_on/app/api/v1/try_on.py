@@ -1,10 +1,9 @@
 from typing import Annotated
 
-from aiokafka import AIOKafkaProducer
-from app.core.kafka import get_kafka_producer
 from app.core.websocket import manager
 from app.schemas.try_on import TryOnRequest, TryOnResponse
 from app.schemas.user import User
+from app.services.producer import publish_generation
 from app.services.repository import TryOnRepository, get_try_on_repository
 from app.services.security import get_current_active_user
 from fastapi import (
@@ -21,22 +20,20 @@ try_on_router = APIRouter()
 async def try_on(
     request: TryOnRequest,
     user: Annotated[User, Depends(get_current_active_user)],
-    repository: Annotated[TryOnRepository, Depends(get_try_on_repository)],
-    producer: Annotated[AIOKafkaProducer, Depends(get_kafka_producer)],
+    try_on: Annotated[TryOnRepository, Depends(get_try_on_repository)],
 ):
-    user_image_url = request.user_image_url
-    items = request.items
+    try_on_id = await try_on.create(
+        user_id=user.id,
+        items=[item.model_dump(mode="json") for item in request.items],
+    )
+
     data = {
-        "item_urls": [item.url for item in items],
-        "user_url": str(user_image_url),
+        "id": str(try_on_id),
+        "item_urls": [str(item.url) for item in request.items],
+        "user_url": str(request.user_image_url),
     }
 
-    await producer.send("try-on.start", value=data)
-
-    try_on_id = await repository.create(
-        user_id=user.id,
-        items=[item.model_dump(mode="json") for item in items],
-    )
+    await publish_generation(data)
 
     return TryOnResponse(id=try_on_id)
 

@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     DB_HOST: str = "try-on-db"
     DB_PORT: int = 5432
 
+    TRY_ON_START_TOPIC: str = "try-on.start"
+    TRY_ON_RESULT_TOPIC: str = "try-on.completed"
     KAFKA_HOST: str = "kafka"
     KAFKA_PORT: int = 29092
 

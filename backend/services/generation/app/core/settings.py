@@ -17,8 +17,8 @@ class Quality(Enum):
 class Settings(BaseSettings):
     DB_USER: str
     DB_PASSWORD: str
-    DB_NAME: str = "try_on"
-    DB_HOST: str = "try-on-db"
+    DB_NAME: str = "generation_"
+    DB_HOST: str = "generation-db"
     DB_PORT: int = 5432
     JWT_SIGNING_ALGORITHM: str = "ES256"
 
@@ -46,7 +46,16 @@ class Settings(BaseSettings):
 
     POLZA_TOKEN: str
     POLZA_BASE_URL: str = "https://polza.ai/api/v1"
-    POLZA_POLLING_INTERVAL: int = 4
+    POLZA_POLLING_INTERVAL: int = 3
+
+    TRY_ON_START_TOPIC: str = "try-on.start"
+    TRY_ON_RESULT_TOPIC: str = "try-on.completed"
+    KAFKA_HOST: str = "kafka"
+    KAFKA_PORT: int = 29092
+
+    @property
+    def KAFKA_URL(self) -> str:
+        return f"{self.KAFKA_HOST}:{self.KAFKA_PORT}"
 
     @property
     def POLZA_POST_MEDIA_URL(self) -> str:

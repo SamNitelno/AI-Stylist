@@ -32,23 +32,15 @@ class TryOnRepository:
             logger.error(f"Ошибка при попытке создать новую примерку: {e}")
             raise
 
-    async def complete(
-        self,
-        id: UUID,
-        original_id: str,
-        service_name: str,
-        model_name: str,
-    ) -> None:
+    async def complete(self, id: UUID, result_url: str) -> None:
         try:
             stmt = (
                 update(TryOn)
                 .where(TryOn.id == id)
                 .values(
-                    original_id=original_id,
-                    service_name=service_name,
-                    model_name=model_name,
-                    completed_at=datetime.now(),
+                    result_url=result_url,
                     status="completed",
+                    updated_at=datetime.now(),
                 )
             )
             await self.db.execute(stmt)
@@ -65,9 +57,7 @@ async def complete(data: dict):
         try:
             repository.complete(
                 id=data["id"],
-                original_id=data.get("original_id"),
-                service_name=data.get("service"),
-                model_name=data.get("model"),
+                result_url=data["result_url"],
             )
         except KeyError:
             logger.error(f"Получен неполный набор данных: {data}")

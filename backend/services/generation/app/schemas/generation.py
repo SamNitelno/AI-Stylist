@@ -5,16 +5,19 @@ from pydantic import BaseModel
 
 
 class GenerationRequest(BaseModel):
+    id: UUID
     item_image_urls: list[str]
     user_image_url: str
 
 
 class GenerationResponse(BaseModel):
     id: UUID
-    status: Literal["pending", "processing", "completed"]
-
-
-class StatusResponse(BaseModel):
-    id: UUID
-    status: Literal["pending", "processing", "completed"]
-    url: str | None = None
+    original_id: str | None = None
+    result_url: str | None = None
+    status: Literal[
+        "failed",
+        "cancelled",
+        "pending",
+        "processing",
+        "completed",
+    ]
