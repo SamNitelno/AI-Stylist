@@ -78,7 +78,7 @@ class TryOnRepository:
                 .values(
                     status=status,
                     result_url=result_url,
-                    original_id=original_id,
+                    # original_id=original_id,
                 )
             )
             await self.db.execute(stmt)

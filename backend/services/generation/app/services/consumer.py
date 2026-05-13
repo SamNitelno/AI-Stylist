@@ -58,7 +58,14 @@ async def respond_with_error(
 
 async def run_worker():
     async with kafka_lifespan() as consumer:
+        logger.info(
+            f"Воркер сервиса генерации инициализирован, слушает топик - {settings.TRY_ON_START_TOPIC}"
+        )
         async for message in consumer:
+            logger.info(
+                f"Сервис генерации получил сообщение {message.topic}: {message.value}"
+            )
+
             if message.topic == settings.TRY_ON_START_TOPIC:
                 # 1. Валидируем сообщение полученное из Kafka (и делаем коммит в случае ошибки)
                 try:

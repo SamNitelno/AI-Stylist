@@ -6,6 +6,7 @@ from app.core.db import session_factory
 from app.core.settings import settings
 from app.core.websocket import manager
 from app.services.repository import TryOnRepository
+from loguru import logger
 
 
 async def start_try_on_consumer() -> None:
@@ -16,10 +17,14 @@ async def start_try_on_consumer() -> None:
         value_deserializer=lambda v: json.loads(v.decode("utf-8")),
     )
     await consumer.start()
+    logger.info(
+        f"Консьюмер Try-on сервиса запущен, слушает топик - {settings.TRY_ON_RESULT_TOPIC}"
+    )
 
     try:
         async for message in consumer:
             data = message.value
+            logger.info(f"Сервис Try-on получил ответ: {data}")
 
             try_on_id = UUID(data["id"])
             original_id = data.get("original_id", None)

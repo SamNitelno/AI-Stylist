@@ -1,4 +1,5 @@
 from typing import Annotated
+from uuid import UUID
 
 from app.core.websocket import manager
 from app.schemas.try_on import TryOnRequest, TryOnResponse
@@ -43,7 +44,7 @@ async def try_on(
 @try_on_router.websocket("/ws/{user_id}")
 async def get(
     websocket: WebSocket,
-    user_id: int,
+    user_id: UUID,
 ):
     await manager.connect(websocket, user_id)
 

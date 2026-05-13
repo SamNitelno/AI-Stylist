@@ -56,7 +56,9 @@ async def start_generation(data: KafkaRequest):
             "cancelled",
             "failed",
         ]:
-            logger.error(f"Ошибка при генерации изображения: {status=}")
+            logger.error(
+                f"Ошибка при генерации изображения: {status=} {response.status_code=} {body}"
+            )
             raise HTTPError(f"Ошибка при генерации изображения {status=}")
 
     return GenerationResponse(original_id=original_id, status=status)
