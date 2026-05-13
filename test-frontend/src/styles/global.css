@@ -1,0 +1,25 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background: #ffffff;
+  color: #000000;
+  margin: 0;
+  padding: 0;
+}
+
+input[type="file"] {
+  font-family: inherit;
+  font-size: 12px;
+}
+
+input::file-selector-button {
+  font-family: inherit;
+  font-size: 12px;
+}
+
+button {
+  font-family: inherit;
+}

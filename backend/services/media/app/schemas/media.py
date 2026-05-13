@@ -7,6 +7,7 @@ class EntityType(str, Enum):
     USER_AVATAR = "user_avatar"
     USER_PHOTO = "user_photo"
     ITEM_IMAGE = "item_image"
+    GENERATED_IMAGE = "generated_image"
     POST_IMAGE = "post_image"
 
 

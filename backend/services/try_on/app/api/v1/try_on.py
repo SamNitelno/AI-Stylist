@@ -1,35 +1,55 @@
 from typing import Annotated
+from uuid import UUID
 
-import httpx
-from app.core.db import get_async_session
-from app.core.security.security import get_current_active_user
-from app.models.models import OutfitTryOn
+from app.core.websocket import manager
 from app.schemas.try_on import TryOnRequest, TryOnResponse
 from app.schemas.user import User
-from fastapi import APIRouter, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.services.producer import publish_generation
+from app.services.repository import TryOnRepository, get_try_on_repository
+from app.services.security import get_current_active_user
+from fastapi import APIRouter, Depends, Request, WebSocket, WebSocketDisconnect
 
 try_on_router = APIRouter()
 
 
-@try_on_router.post("/outfit/try-on", response_model=TryOnResponse)
+@try_on_router.post("/try-on", response_model=TryOnResponse)
 async def try_on(
-    try_on_request: TryOnRequest,
+    request: Request,
+    try_on: TryOnRequest,
     user: Annotated[User, Depends(get_current_active_user)],
-    db: Annotated[AsyncSession, Depends(get_async_session)],
+    try_on_repository: Annotated[
+        TryOnRepository, Depends(get_try_on_repository)
+    ],
 ):
-    user_image_url = try_on_request.user_image_url
-    items = try_on_request.items
-
-    await httpx.post()
-
-    try_on = OutfitTryOn(
-        customer_id=user.id,
-        user_image_url=user_image_url,
-        items=items,
+    try_on_id = await try_on_repository.create(
+        user_id=user.id,
+        items=[item.model_dump(mode="json") for item in try_on.items],
+        user_image_url=str(try_on.user_image_url),
     )
-    db.add(try_on)
-    await db.commit()
-    await db.refresh()
 
-    return TryOnResponse(id=try_on.id)
+    data = {
+        "id": str(try_on_id),
+        "item_image_urls": [str(item.url) for item in try_on.items],
+        "user_image_url": str(try_on.user_image_url),
+    }
+
+    await publish_generation(
+        request.app.state.kafka_producer,
+        data,
+    )
+
+    return TryOnResponse(id=try_on_id)
+
+
+@try_on_router.websocket("/ws/{user_id}")
+async def get(
+    websocket: WebSocket,
+    user_id: UUID,
+):
+    await manager.connect(websocket, user_id)
+
+    try:
+        while True:
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        manager.disconnect(websocket, user_id)

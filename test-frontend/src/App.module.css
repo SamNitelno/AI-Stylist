@@ -1,0 +1,155 @@
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.authSection {
+  border: 2px solid #000000;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.authForm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tokenInput {
+  flex: 1;
+  padding: 4px 8px;
+}
+
+.authInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.userInfo {
+  font-size: 12px;
+}
+
+.uploaded {
+  border: 2px solid #000000;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.ok {
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.itemRow {
+  border: 2px solid #000000;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.itemUrl {
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.tryOnBtn {
+  font-size: 20px;
+  padding: 12px 32px;
+}
+
+.statusRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.statusLabel {
+  font-weight: bold;
+}
+
+.spinnerWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.generationId {
+  text-align: center;
+  font-size: 11px;
+  color: #808080;
+  word-break: break-all;
+}
+
+.result {
+  margin-top: 24px;
+}
+
+.resultLabel {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  border: 2px solid #000000;
+  padding: 8px;
+  display: inline-block;
+}
+
+.resultImageWrap {
+  border: 2px solid #000000;
+  margin-bottom: 24px;
+}
+
+.resultImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resetBtn {
+  font-size: 16px;
+  padding: 10px 24px;
+}
+
+.error {
+  border: 2px solid #ff0000;
+  color: #ff0000;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  word-break: break-all;
+}

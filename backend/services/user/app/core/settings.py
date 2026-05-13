@@ -15,10 +15,10 @@ class Settings(BaseSettings):
 
     @property
     def DATABASE_URL(self) -> str:
-        safe_password = quote_plus(self.DB_PASSWORD)
+        encoded_password = quote_plus(self.DB_PASSWORD)
 
         return (
-            f"postgresql+asyncpg://{self.DB_USER}:{safe_password}@"
+            f"postgresql+asyncpg://{self.DB_USER}:{encoded_password}@"
             f"{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
         )
 

@@ -1,0 +1,84 @@
+.wrapper {
+  border: 2px solid #000000;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #ffffff;
+}
+
+.label {
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 12px;
+}
+
+.tab {
+  flex: 1;
+  border: 2px solid #000000;
+  background: #ffffff;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.tab:first-child {
+  margin-right: -2px;
+}
+
+.tabActive {
+  background: #000000;
+  color: #ffffff;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.urlForm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.urlInput {
+  flex: 1;
+  font-family: inherit;
+  border: 2px solid #000000;
+  padding: 6px 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+.urlInput:focus {
+  background: #000000;
+  color: #ffffff;
+}
+
+.error {
+  margin-top: 8px;
+  color: #ff0000;
+  font-size: 12px;
+  font-weight: bold;
+  word-break: break-all;
+}
+
+.preview {
+  margin-top: 12px;
+  border: 2px solid #000000;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
