@@ -489,16 +489,18 @@
 
 .gallery {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    align-items: stretch;
+    /*justify-content: space-between;*/
     inline-size: 100%;
+    min-block-size: 267px;
+    max-block-size: 400px;
     gap: 25px;
-    overflow-x: hidden;
+    overflow: hidden;
 }
 
 .galleryItem {
-    inline-size: 300px;
-    block-size: 400px;
+    /*inline-size: 300px;*/
+    /*block-size: 100%;*/
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
     object-fit: cover;
@@ -506,8 +508,11 @@
 }
 
 .photoGalleryItem {
-    inline-size: calc(100% / 4 - 25px);
-    block-size: 400px;
+    flex: 1 1 0;
+    /*inline-size: calc(100% / 4 - 75px / 4);*/
+    max-inline-size: 300px;
+    min-inline-size: 100px;
+    /*block-size: 100%;*/
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
     object-fit: cover;
@@ -515,8 +520,7 @@
 }
 
 .galleryAdd {
-    inline-size: 300px;
-    block-size: 400px;
+    flex: 1 1 0;
     padding-block-start: 144px;
     padding-inline: 64px;
     padding-block-end: 156px;
@@ -535,11 +539,11 @@
 }
 
 .galleryAddPhoto {
-    inline-size: calc(100% / 4 - 25px);
-    block-size: 400px;
+    /*inline-size: calc(100% / 4 - 75px / 4);*/
+    /*block-size: 100%;*/
+    flex: 1 1 0;
     padding-block-start: 144px;
-    padding-inline: 64px;
-    padding-block-end: 156px;
+    padding: 20px;
     background: var(--Backgrounds-Primary, white);
     border-radius: 20px;
     outline: 2px solid var(--Corners, #A4A4A4);
@@ -552,18 +556,6 @@
     overflow: hidden;
     flex-shrink: 0;
     cursor: pointer;
-}
-
-.galleryAddWardrobe {
-    gap: 40px;
-}
-
-.galleryAddWardrobe {
-    inline-size: calc(100% / 5 - 25px);
-    block-size: 320px;
-    padding-block-start: 144px;
-    padding-inline: 64px;
-    padding-block-end: 156px;
 }
 
 .galleryAddIcon {
@@ -602,9 +594,23 @@
 }
 
 /* Одежда */
+.wardrobeGallery {
+    display: flex;
+    align-items: stretch;
+    /*justify-content: space-between;*/
+    inline-size: 100%;
+    min-block-size: 200px;
+    max-block-size: 320px;
+    gap: 25px;
+    overflow: hidden;
+}
+
 .wardrobeItem {
-    inline-size: calc(100% / 5 - 25px);
-    block-size: 320px;
+    flex: 1 1 150px;
+    /*min-inline-size: 150px;*/
+    max-inline-size: 240px;
+    min-block-size: 200px;
+    max-block-size: 320px;
     position: relative;
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -613,13 +619,15 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    flex-shrink: 0;
+    flex-shrink: 1;
 }
 
 .wardrobeItemImg {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+    min-width: 0;
+    min-height: 0;
 }
 
 .wardrobeItemLabel {
@@ -638,15 +646,42 @@
     font-weight: 400;
 }
 
+.galleryAddWardrobe {
+    flex: 1 1 150px;
+    /*min-inline-size: 150px;*/
+    max-inline-size: 240px;
+    min-block-size: 200px;
+    max-block-size: 320px;
+    padding: 20px;
+    background: var(--Backgrounds-Primary, white);
+    border-radius: 20px;
+    outline: 2px solid var(--Corners, #A4A4A4);
+    outline-offset: -2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    flex-shrink: 1;
+    cursor: pointer;
+}
+
 /* Комплекты с каруселью */
 .outfitsGallery {
     position: relative;
     overflow: hidden;
+    align-items: stretch;
+    /*justify-content: space-between;*/
+    inline-size: 100%;
+    min-block-size: 200px;
+    max-block-size: 330px;
 }
 
 .outfitsItem {
-    inline-size: calc(100% / 5 - 25px);
-    block-size: 320px;
+    flex: 1 1 0;
+    /*inline-size: calc(100% / 5 - 25px);*/
+    /*block-size: 320px;*/
     position: relative;
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -658,8 +693,9 @@
 }
 
 .outfitsItemImg {
-    inline-size: 100%;
-    block-size: 100%;
+    flex: 1 1 0;
+    /*min-inline-size: 150px;*/
+    min-block-size: 200px;
     object-fit: cover;
 }
 
@@ -730,14 +766,18 @@
 .historyList {
     position: relative;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: stretch;
+    /*justify-content: space-between;*/
+    inline-size: 100%;
+    min-block-size: 267px;
+    max-block-size: 400px;
     gap: 25px;
 }
 
 .historyCard {
-    inline-size: calc(100% / 4 - 25px);
-    block-size: 470px;
+    flex: 1 1 0;
+    /*inline-size: calc(100% / 4 - 25px);*/
+    /*block-size: 470px;*/
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
     outline-offset: -1px;
@@ -750,7 +790,8 @@
 
 .historyCardImg {
     inline-size: 100%;
-    block-size: 400px;
+    /*min-block-size: 267px;*/
+    max-block-size: 400px;
     object-fit: cover;
 }
 
@@ -829,5 +870,12 @@
 @media (max-width: 890px) {
     .statCard {
         inline-size: calc(100% / 2 - 20px);
+    }
+
+    .photoGallery > :nth-last-child(2),
+    .wardrobeGallery > :nth-last-child(2),
+    .historyList > :nth-last-child(3),
+    .outfitsGallery > .gallery > :nth-last-child(3) {
+        display: none;
     }
 }

@@ -14,7 +14,7 @@ export default function WardrobeSection() {
                 <h2 className={styles.sectionTitle}>Моя одежда</h2>
                 <button className={styles.sectionAllBtn}>Все фото</button>
             </div>
-            <div className={styles.gallery}>
+            <div className={`${styles.gallery} ${styles.wardrobeGallery}`}>
                 {items.map((item, idx) => (
                     <div className={styles.wardrobeItem} key={idx}>
                         <img className={styles.wardrobeItemImg} src={item.src} alt={`Одежда ${idx + 1}`} />
