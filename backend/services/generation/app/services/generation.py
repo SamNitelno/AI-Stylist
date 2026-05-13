@@ -2,14 +2,14 @@ from asyncio import sleep as asyncio_sleep
 from collections.abc import AsyncGenerator
 
 from app.core.settings import settings
-from app.schemas.generation import GenerationRequest, GenerationResponse
+from app.schemas.generation import GenerationResponse, KafkaRequest
 from httpx import AsyncClient, HTTPError
 from loguru import logger
 
 prompt = "Put the clothes from all the other photos on the person in the first photo"
 
 
-async def start_generation(data: GenerationRequest):
+async def start_generation(data: KafkaRequest):
 
     images = [
         {

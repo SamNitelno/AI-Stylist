@@ -5,7 +5,10 @@ from uuid import UUID
 from aiokafka import AIOKafkaConsumer
 from aiokafka.errors import ConsumerStoppedError
 from app.core.settings import settings
-from app.schemas.generation import GenerationRequest, GenerationResponse
+from app.schemas.generation import (
+    KafkaRequest,
+    KafkaResponse,
+)
 from app.services.generation import request_status, start_generation
 from app.services.producer import publish_generation
 from httpx import HTTPError
@@ -44,7 +47,7 @@ async def respond_with_error(
     logger.error(
         f"Генерация {id=} {original_id=} завершилась с ошибкой {status=}: {e}"
     )
-    response = GenerationResponse(
+    response = KafkaResponse(
         id=id,
         original_id=original_id,
         status=status,
@@ -59,7 +62,7 @@ async def run_worker():
             if message.topic == settings.TRY_ON_START_TOPIC:
                 # 1. Валидируем сообщение полученное из Kafka (и делаем коммит в случае ошибки)
                 try:
-                    request = GenerationRequest.model_validate(message.value)
+                    request = KafkaRequest.model_validate(message.value)
                 except ValidationError as e:
                     logger.error(f"Ошибки при валидации запроса: {e}")
                     await consumer.commit()
@@ -79,13 +82,13 @@ async def run_worker():
                     continue
 
                 # 5. В ином случае ожидаем результат
-                result: GenerationResponse | None = None
+                response: KafkaResponse | None = None
                 try:
                     async for data in request_status(generation.original_id):
                         status = data.get("status")
                         if status == "completed":
                             try:
-                                result = GenerationResponse(
+                                response = KafkaResponse(
                                     id=request.id,
                                     original_id=data["id"],
                                     result_url=data["data"][0]["url"],
@@ -115,5 +118,5 @@ async def run_worker():
                     )
 
                 # 6. Отправляем успешный ответ
-                await publish_generation(result.model_dump())
+                await publish_generation(response.model_dump())
                 await consumer.commit()
