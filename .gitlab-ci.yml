@@ -22,8 +22,6 @@ default:
 # ---------------------------------------------------------------------------
 build_job:
   stage: build
-  # tags:
-  #   - codelab-runner
   # image: docker:latest
   # НЕТ services: docker:dind — используем хостовый docker.sock (если смонтирован)
   # before_script:
@@ -31,9 +29,7 @@ build_job:
   #   - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Building Started"
-    - docker build -t postgres:latest
-
-
+    - docker build -t postgres
 
     # - docker build -f backend/build_config/.dockerfile --target user_service
     #     -t "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA" backend/
@@ -109,8 +105,6 @@ build_job:
 # ---------------------------------------------------------------------------
 deploy:
   stage: deploy
-  # tags:
-  #   - codelab-runner
   # image: docker:latest
   # before_script:
   #   - docker info || (echo "Docker daemon unavailable"; exit 1)
