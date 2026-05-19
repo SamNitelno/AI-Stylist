@@ -7,10 +7,10 @@ stages:
 
 variables:
   LOG_FILE_NAME: "$CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt"
-  GIT_DEPTH: "1"
-  GET_SOURCES_ATTEMPTS: "5"
+  #GIT_DEPTH: "1"
+  #GET_SOURCES_ATTEMPTS: "5"
   COMPOSE_FILE: docker-compose.deploy.yaml
-  DOCKER_HOST: tcp://docker:2375
+  #DOCKER_HOST: tcp://docker:2375
   DOCKER_TLS_CERTDIR: ""
 
 default:
