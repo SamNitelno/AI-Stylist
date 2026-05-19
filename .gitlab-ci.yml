@@ -6,7 +6,6 @@ stages:
   - deploy
 
 variables:
-  LOG_FILE_NAME: "$CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt"
   #GIT_DEPTH: "1"
   #GET_SOURCES_ATTEMPTS: "5"
   COMPOSE_FILE: docker-compose.deploy.yaml
@@ -17,8 +16,6 @@ default:
   artifacts:
     when: on_success
     expire_in: 30 days
-    paths:
-      - "$LOG_FILE_NAME"
 
 # ---------------------------------------------------------------------------
 # Stage: build — docker executor без dind (проверяем /var/run/docker.sock)
@@ -58,7 +55,7 @@ build_job:
     #     -t "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA" backend/
     # - docker push "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA"
 
-    - echo "push OK" >> "$LOG_FILE_NAME"
+    - echo "push OK"
     - echo "Building Completed"
 
 # ---------------------------------------------------------------------------
@@ -73,7 +70,7 @@ build_job:
 #     - docker info || true
 #   script:
 #     - echo "Lints Started"
-#     - echo "Lints in progress..." >> "$LOG_FILE_NAME"
+#     - echo "Lints in progress..."
 #     - echo "Lints Completed"
 
 # ---------------------------------------------------------------------------
@@ -88,7 +85,7 @@ build_job:
 #     - docker info || true
 #   script:
 #     - echo "Unit tests Started"
-#     - echo "Unit tests in progress..." >> "$LOG_FILE_NAME"
+#     - echo "Unit tests in progress..."
 #     - echo "Unit tests Completed"
 
 # e2e_tests:
@@ -100,7 +97,7 @@ build_job:
 #     - docker info || true
 #   script:
 #     - echo "E2E tests Started"
-#     - echo "E2E tests in progress..." >> "$LOG_FILE_NAME"
+#     - echo "E2E tests in progress..."
 #     - echo "E2E tests Completed"
 
 # ---------------------------------------------------------------------------
@@ -127,5 +124,4 @@ deploy:
 
     # - docker image prune -f || true
 
-    # - echo "Deploy to DEV Completed"
-    # - cat "$LOG_FILE_NAME"
+    - echo "Deploy to DEV Completed"
