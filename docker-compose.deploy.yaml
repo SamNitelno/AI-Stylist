@@ -12,10 +12,17 @@ x-health-check: &health-check
   timeout: 10s
   retries: 3
 
+x-backend-common: &backend-common
+  build: &backend-build
+    context: backend
+    dockerfile: build_config/.dockerfile
+  restart: unless-stopped
+
 services:
   # ------ БАЗЫ ДАННЫХ ------
 
   user-db:
+    container_name: user-db
     image: postgres:latest
     ports: ["5432:5432"]
     environment:
@@ -23,6 +30,7 @@ services:
       POSTGRES_DB: user
 
   wardrobe-db:
+    container_name: wardrobe-db
     image: postgres:latest
     ports: ["5433:5432"]
     environment:
@@ -30,78 +38,157 @@ services:
       POSTGRES_DB: wardrobe
 
   try-on-db:
+    container_name: try-on-db
     image: postgres:latest
     ports: ["5434:5432"]
     environment:
       <<: *db-common-env
       POSTGRES_DB: try_on
-  
-  catalog-db:
+
+  generation-db:
+    container_name: generation-db
     image: postgres:latest
     ports: ["5435:5432"]
     environment:
       <<: *db-common-env
-      POSTGRES_DB: catalog
-  
-  media-db:
+      POSTGRES_DB: generation
+
+  catalog-db:
+    container_name: catalog-db
     image: postgres:latest
     ports: ["5436:5432"]
     environment:
       <<: *db-common-env
+      POSTGRES_DB: catalog
+
+  media-db:
+    container_name: media-db
+    image: postgres:latest
+    ports: ["5437:5432"]
+    environment:
+      <<: *db-common-env
       POSTGRES_DB: media
 
-  # ------ СЕРВИСЫ БЭКЕНДА ------
+  #------ СЕРВИСЫ БЭКЕНДА ------
 
   user-service:
-    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/user-service:${TAG:-latest}
-    restart: unless-stopped
-    ports: ["8000:8000"]
-    environment:
-      <<: *backend-common-env
-    depends_on:
-      - user-db
+      container_name: user-service
+      <<: *backend-common
+      build:
+        <<: *backend-build
+        target: user_service
+      ports: ["8000:8000"]
+      environment:
+        <<: *backend-common-env
+      volumes:
+        - ./backend/services/user/app:/app/app
+      depends_on:
+        - user-db
 
   wardrobe-service:
-    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/wardrobe-service:${TAG:-latest}
-    restart: unless-stopped
+    container_name: wardrobe-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: wardrobe_service
     ports: ["8001:8000"]
     environment:
       <<: *backend-common-env
+    volumes:
+      - ./backend/services/wardrobe/app:/app/app
     depends_on:
       - wardrobe-db
 
   try-on-service:
-    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/try-on-service:${TAG:-latest}
-    restart: unless-stopped
+    container_name: try-on-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: try_on_service
     ports: ["8002:8000"]
     environment:
       <<: *backend-common-env
-      GENERATION_SERVICE_URL: "generation-service:8004"
+    volumes:
+      - ./backend/services/try_on/app:/app/app
     depends_on:
       - try-on-db
+      - kafka
       - generation-service
 
   generation-service:
-    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/generation-service:${TAG:-latest}
-    restart: unless-stopped
-    ports: ["8004:8000"]
+    container_name: generation-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: generation_service
     environment:
       <<: *backend-common-env
-    
+    depends_on:
+      - generation-db
+      - kafka
+    volumes:
+      - ./backend/services/generation/app:/app/app
+
   catalog-service:
-    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/catalog-service:${TAG:-latest}
-    restart: unless-stopped
+    container_name: catalog-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: catalog_service
     ports: ["8005:8000"]
     environment:
       <<: *backend-common-env
+    volumes:
+      - ./backend/services/catalog/app:/app/app
     depends_on:
       - catalog-db
 
   media-service:
-    image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/media-service:${TAG:-latest}
-    restart: unless-stopped
+    container_name: media-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: media_service
     ports: ["8006:8000"]
     environment:
       <<: *backend-common-env
+    volumes:
+      - ./backend/services/media/app:/app/app
     depends_on:
       - media-db
+
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka
+    ports:
+      - "29092:9092"
+    environment:
+      # ID узла в кластере
+      KAFKA_NODE_ID: 1
+      # В режиме KRaft узел может быть либо брокером (хранит данные), либо контроллером (управляет кластером), либо и тем и другим
+      KAFKA_PROCESS_ROLES: broker,controller
+      # ID всего кластера
+      CLUSTER_ID: 'qtYv_7p9Rt6MsspM1vEn7w'
+      # Первый порт брокера (он слушается контейнерами изнутри), второй для контроллера
+      # Тут указываем какие порты должна открыть Kafka
+      KAFKA_LISTENERS: PLAINTEXT_INTERNAL://:29092,PLAINTEXT://:9092,CONTROLLER://:9093
+      # Для доступа к брокеру вне контейнера и изнутри
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT_INTERNAL://kafka:29092,PLAINTEXT://localhost:9092
+      # Название для брокера изнутри
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      # Название для контроллера
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # Настройка безопасности для листенера
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      # Сообщает узлу кто главный в этом контейнере
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:29092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
