@@ -156,3 +156,39 @@ services:
       - ./backend/services/media/app:/app/app
     depends_on:
       - media-db
+
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka
+    ports:
+      - "29092:9092"
+    environment:
+      # ID узла в кластере
+      KAFKA_NODE_ID: 1
+      # В режиме KRaft узел может быть либо брокером (хранит данные), либо контроллером (управляет кластером), либо и тем и другим
+      KAFKA_PROCESS_ROLES: broker,controller
+      # ID всего кластера
+      CLUSTER_ID: 'qtYv_7p9Rt6MsspM1vEn7w'
+      # Первый порт брокера (он слушается контейнерами изнутри), второй для контроллера
+      # Тут указываем какие порты должна открыть Kafka
+      KAFKA_LISTENERS: PLAINTEXT_INTERNAL://:29092,PLAINTEXT://:9092,CONTROLLER://:9093
+      # Для доступа к брокеру вне контейнера и изнутри
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT_INTERNAL://kafka:29092,PLAINTEXT://localhost:9092
+      # Название для брокера изнутри
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      # Название для контроллера
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # Настройка безопасности для листенера
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      # Сообщает узлу кто главный в этом контейнере
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:29092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

@@ -6,10 +6,8 @@ stages:
   - deploy
 
 variables:
-  #GIT_DEPTH: "1"
-  #GET_SOURCES_ATTEMPTS: "5"
+  GET_SOURCES_ATTEMPTS: "3"
   COMPOSE_FILE: docker-compose.deploy.yaml
-  #DOCKER_HOST: tcp://docker:2375
   DOCKER_TLS_CERTDIR: ""
 
 default:
@@ -18,43 +16,13 @@ default:
     expire_in: 30 days
 
 # ---------------------------------------------------------------------------
-# Stage: build — docker executor без dind (проверяем /var/run/docker.sock)
+# Stage: build
 # ---------------------------------------------------------------------------
 build_job:
   stage: build
-  # image: docker:latest
-  # НЕТ services: docker:dind — используем хостовый docker.sock (если смонтирован)
-  # before_script:
-  #   - docker info || (echo "Docker daemon unavailable"; exit 1)
-  #   - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Building Started"
     - docker compose build
-
-    # - docker build -f backend/build_config/.dockerfile --target user_service
-    #     -t "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA" backend/
-    # - docker push "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA"
-
-    # - docker build -f backend/build_config/.dockerfile --target wardrobe_service
-    #     -t "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA" backend/
-    # - docker push "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA"
-
-    # - docker build -f backend/build_config/.dockerfile --target try_on_service
-    #     -t "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA" backend/
-    # - docker push "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA"
-
-    # - docker build -f backend/build_config/.dockerfile --target generation_service
-    #     -t "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA" backend/
-    # - docker push "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA"
-
-    # - docker build -f backend/build_config/.dockerfile --target catalog_service
-    #     -t "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA" backend/
-    # - docker push "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA"
-
-    # - docker build -f backend/build_config/.dockerfile --target media_service
-    #     -t "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA" backend/
-    # - docker push "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA"
-
     - echo "push OK"
     - echo "Building Completed"
 
@@ -105,23 +73,7 @@ build_job:
 # ---------------------------------------------------------------------------
 deploy:
   stage: deploy
-  # image: docker:latest
-  # before_script:
-  #   - docker info || (echo "Docker daemon unavailable"; exit 1)
-  #   - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Deploy to DEV Started"
     - docker compose up -d
-
-    # # Создаём .env с тегом
-    # - echo "TAG=$CI_COMMIT_SHORT_SHA" > "$CI_PROJECT_DIR/.env"
-    # - echo "REGISTRY=$CI_REGISTRY_IMAGE" >> "$CI_PROJECT_DIR/.env"
-    # - cat "$CI_PROJECT_DIR/.env"
-
-    # # Pull и запуск
-    # - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" pull
-    # - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" up -d
-
-    # - docker image prune -f || true
-
     - echo "Deploy to DEV Completed"
