@@ -29,44 +29,47 @@ services:
       <<: *db-common-env
       POSTGRES_DB: user
 
-  # wardrobe-db:
-  #   image: postgres:latest
-  #   ports: ["5433:5432"]
-  #   environment:
-  #     <<: *db-common-env
-  #     POSTGRES_DB: wardrobe
+  wardrobe-db:
+    container_name: wardrobe-db
+    image: postgres:latest
+    ports: ["5433:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: wardrobe
 
-  # try-on-db:
-  #   image: postgres:latest
-  #   ports: ["5434:5432"]
-  #   environment:
-  #     <<: *db-common-env
-  #     POSTGRES_DB: try_on
-  
-  # catalog-db:
-  #   image: postgres:latest
-  #   ports: ["5435:5432"]
-  #   environment:
-  #     <<: *db-common-env
-  #     POSTGRES_DB: catalog
-  
-  # media-db:
-  #   image: postgres:latest
-  #   ports: ["5436:5432"]
-  #   environment:
-  #     <<: *db-common-env
-  #     POSTGRES_DB: media
+  try-on-db:
+    container_name: try-on-db
+    image: postgres:latest
+    ports: ["5434:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: try_on
 
-  # ------ СЕРВИСЫ БЭКЕНДА ------
+  generation-db:
+    container_name: generation-db
+    image: postgres:latest
+    ports: ["5435:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: generation
 
-  # user-service:
-  #   image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/user-service:${TAG:-latest}
-  #   restart: unless-stopped
-  #   ports: ["8000:8000"]
-  #   environment:
-  #     <<: *backend-common-env
-  #   depends_on:
-  #     - user-db
+  catalog-db:
+    container_name: catalog-db
+    image: postgres:latest
+    ports: ["5436:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: catalog
+
+  media-db:
+    container_name: media-db
+    image: postgres:latest
+    ports: ["5437:5432"]
+    environment:
+      <<: *db-common-env
+      POSTGRES_DB: media
+
+  #------ СЕРВИСЫ БЭКЕНДА ------
 
   user-service:
       container_name: user-service
@@ -82,47 +85,74 @@ services:
       depends_on:
         - user-db
 
-  # wardrobe-service:
-  #   image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/wardrobe-service:${TAG:-latest}
-  #   restart: unless-stopped
-  #   ports: ["8001:8000"]
-  #   environment:
-  #     <<: *backend-common-env
-  #   depends_on:
-  #     - wardrobe-db
+  wardrobe-service:
+    container_name: wardrobe-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: wardrobe_service
+    ports: ["8001:8000"]
+    environment:
+      <<: *backend-common-env
+    volumes:
+      - ./backend/services/wardrobe/app:/app/app
+    depends_on:
+      - wardrobe-db
 
-  # try-on-service:
-  #   image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/try-on-service:${TAG:-latest}
-  #   restart: unless-stopped
-  #   ports: ["8002:8000"]
-  #   environment:
-  #     <<: *backend-common-env
-  #     GENERATION_SERVICE_URL: "generation-service:8004"
-  #   depends_on:
-  #     - try-on-db
-  #     - generation-service
+  try-on-service:
+    container_name: try-on-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: try_on_service
+    ports: ["8002:8000"]
+    environment:
+      <<: *backend-common-env
+    volumes:
+      - ./backend/services/try_on/app:/app/app
+    depends_on:
+      - try-on-db
+      - kafka
+      - generation-service
 
-  # generation-service:
-  #   image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/generation-service:${TAG:-latest}
-  #   restart: unless-stopped
-  #   ports: ["8004:8000"]
-  #   environment:
-  #     <<: *backend-common-env
-    
-  # catalog-service:
-  #   image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/catalog-service:${TAG:-latest}
-  #   restart: unless-stopped
-  #   ports: ["8005:8000"]
-  #   environment:
-  #     <<: *backend-common-env
-  #   depends_on:
-  #     - catalog-db
+  generation-service:
+    container_name: generation-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: generation_service
+    environment:
+      <<: *backend-common-env
+    depends_on:
+      - generation-db
+      - kafka
+    volumes:
+      - ./backend/services/generation/app:/app/app
 
-  # media-service:
-  #   image: ${REGISTRY:-codelab.tpu.ru:5050/ais83/ai-stylist}/media-service:${TAG:-latest}
-  #   restart: unless-stopped
-  #   ports: ["8006:8000"]
-  #   environment:
-  #     <<: *backend-common-env
-  #   depends_on:
-  #     - media-db
+  catalog-service:
+    container_name: catalog-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: catalog_service
+    ports: ["8005:8000"]
+    environment:
+      <<: *backend-common-env
+    volumes:
+      - ./backend/services/catalog/app:/app/app
+    depends_on:
+      - catalog-db
+
+  media-service:
+    container_name: media-service
+    <<: *backend-common
+    build:
+      <<: *backend-build
+      target: media_service
+    ports: ["8006:8000"]
+    environment:
+      <<: *backend-common-env
+    volumes:
+      - ./backend/services/media/app:/app/app
+    depends_on:
+      - media-db
