@@ -53,8 +53,24 @@ lints_job_backend:
   script:
     - cd backend
     - ruff version
-    - ruff check . --verbose --no-fix --statistics --output-format full
+    #Для более подробного вывода ошибок и форматирования нужно написать флаг --verbose
+    - ruff check . --no-fix --statistics --output-format full
     - ruff format --check --diff .
+
+lints_job_frontend:
+  stage: lints
+  image: node:25-alpine
+  before_script:
+    - cd frontend
+    - |
+      if [ -f package-lock.json ]; then
+        npm ci
+      else
+        npm install
+      fi
+  script:
+    - npm run lint
+    - npx eslint . --debug
 
 # unit_tests:
 #   stage: tests
