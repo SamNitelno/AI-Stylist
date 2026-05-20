@@ -23,17 +23,33 @@ build_job:
     - echo "push OK"
     - echo "Building Completed"
 
-# Линтер бэкенда: GitLab уже клонировал репозиторий в каталог джобы (аналог вашего локального cwd).
-# Можно при желании напечатать pwd; CI_PROJECT_DIR — только предопределённая переменная с абсолютным путём к клону, для cd не нужна.
 lints_job_backend:
   stage: lints
   image: python:3.12-slim-bookworm
   variables:
     PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    # Задаётся в GitLab CI/CD Settings -> Variables
+    RUFF_VERSION: ""
   before_script:
     - python -m ensurepip --upgrade || true
     - python -m pip install --upgrade pip setuptools wheel
-    - pip install --no-cache-dir ruff==0.15.12
+    - |
+      if [ -n "$RUFF_VERSION" ]; then
+        echo "Using RUFF_VERSION from CI variable: $RUFF_VERSION"
+      else
+        RUFF_VERSION="$(grep -hE '^ruff(==|~=|>=)' backend/services/*/requirements.txt | sed -E 's/^ruff(==|~=|>=)//' | sort -u)"
+        if [ -z "$RUFF_VERSION" ]; then
+          echo "ERROR: ruff version not found in backend/services/*/requirements.txt and RUFF_VERSION is empty"
+          exit 1
+        fi
+        if [ "$(echo "$RUFF_VERSION" | wc -l)" -ne 1 ]; then
+          echo "ERROR: multiple ruff versions found in requirements:"
+          echo "$RUFF_VERSION"
+          exit 1
+        fi
+        echo "Detected RUFF_VERSION from requirements: $RUFF_VERSION"
+      fi
+    - pip install --no-cache-dir "ruff==$RUFF_VERSION"
   script:
     - cd backend
     - ruff version
