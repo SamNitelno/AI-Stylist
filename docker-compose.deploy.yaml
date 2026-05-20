@@ -192,3 +192,15 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
+
+  frontend:
+    build: ./frontend
+    ports:
+      - 3000:80
+    depends_on:
+      - user-service
+      - wardrobe-service
+      - try-on-service
+      - generation-service
+      - catalog-service
+      - media-service
