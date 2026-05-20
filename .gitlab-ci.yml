@@ -1,6 +1,6 @@
 stages:
   - build
-  # - lints
+  - lints
   # - tests
   # - allure_report
   - deploy
@@ -15,9 +15,6 @@ default:
     when: on_success
     expire_in: 30 days
 
-# ---------------------------------------------------------------------------
-# Stage: build
-# ---------------------------------------------------------------------------
 build_job:
   stage: build
   script:
@@ -26,24 +23,20 @@ build_job:
     - echo "push OK"
     - echo "Building Completed"
 
-# ---------------------------------------------------------------------------
-# Stage: lints
-# ---------------------------------------------------------------------------
-# lints_job:
-#   stage: lints
-#   tags:
-#     - codelab-runner
-#   image: docker:latest
-#   before_script:
-#     - docker info || true
-#   script:
-#     - echo "Lints Started"
-#     - echo "Lints in progress..."
-#     - echo "Lints Completed"
+# Линтер бэкенда: GitLab уже клонировал репозиторий в каталог джобы (аналог вашего локального cwd).
+# Можно при желании напечатать pwd; CI_PROJECT_DIR — только предопределённая переменная с абсолютным путём к клону, для cd не нужна.
+lints_job_backend:
+  stage: lints
+  variables:
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  before_script:
+    - pip install --no-cache-dir ruff==0.15.12
+  script:
+    - cd backend
+    - ruff version
+    - ruff check . --verbose --no-fix --statistics --output-format full
+    - ruff format --check --diff .
 
-# ---------------------------------------------------------------------------
-# Stage: tests
-# ---------------------------------------------------------------------------
 # unit_tests:
 #   stage: tests
 #   tags:
@@ -56,21 +49,6 @@ build_job:
 #     - echo "Unit tests in progress..."
 #     - echo "Unit tests Completed"
 
-# e2e_tests:
-#   stage: tests
-#   tags:
-#     - codelab-runner
-#   image: docker:latest
-#   before_script:
-#     - docker info || true
-#   script:
-#     - echo "E2E tests Started"
-#     - echo "E2E tests in progress..."
-#     - echo "E2E tests Completed"
-
-# ---------------------------------------------------------------------------
-# Stage: deploy — docker executor без dind
-# ---------------------------------------------------------------------------
 deploy:
   stage: deploy
   script:
