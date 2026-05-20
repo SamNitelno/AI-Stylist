@@ -1,6 +1,6 @@
 stages:
   - build
-  # - lints
+  - lints
   # - tests
   # - allure_report
   - deploy
@@ -15,9 +15,6 @@ default:
     when: on_success
     expire_in: 30 days
 
-# ---------------------------------------------------------------------------
-# Stage: build
-# ---------------------------------------------------------------------------
 build_job:
   stage: build
   script:
@@ -26,24 +23,54 @@ build_job:
     - echo "push OK"
     - echo "Building Completed"
 
-# ---------------------------------------------------------------------------
-# Stage: lints
-# ---------------------------------------------------------------------------
-# lints_job:
-#   stage: lints
-#   tags:
-#     - codelab-runner
-#   image: docker:latest
-#   before_script:
-#     - docker info || true
-#   script:
-#     - echo "Lints Started"
-#     - echo "Lints in progress..."
-#     - echo "Lints Completed"
+lints_job_backend:
+  stage: lints
+  image: python:3.12-slim-bookworm
+  variables:
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    # Задаётся в GitLab CI/CD Settings -> Variables
+    RUFF_VERSION: ""
+  before_script:
+    - python -m ensurepip --upgrade || true
+    - python -m pip install --upgrade pip setuptools wheel
+    - |
+      if [ -n "$RUFF_VERSION" ]; then
+        echo "Using RUFF_VERSION from CI variable: $RUFF_VERSION"
+      else
+        RUFF_VERSION="$(grep -hE '^ruff(==|~=|>=)' backend/services/*/requirements.txt | sed -E 's/^ruff(==|~=|>=)//' | sort -u)"
+        if [ -z "$RUFF_VERSION" ]; then
+          echo "ERROR: ruff version not found in backend/services/*/requirements.txt and RUFF_VERSION is empty"
+          exit 1
+        fi
+        if [ "$(echo "$RUFF_VERSION" | wc -l)" -ne 1 ]; then
+          echo "ERROR: multiple ruff versions found in requirements:"
+          echo "$RUFF_VERSION"
+          exit 1
+        fi
+        echo "Detected RUFF_VERSION from requirements: $RUFF_VERSION"
+      fi
+    - pip install --no-cache-dir "ruff==$RUFF_VERSION"
+  script:
+    - cd backend
+    - ruff version
+    #Для более подробного вывода ошибок и форматирования нужно написать флаг --verbose
+    - ruff check . --no-fix --statistics --output-format full
+    - ruff format --check --diff .
 
-# ---------------------------------------------------------------------------
-# Stage: tests
-# ---------------------------------------------------------------------------
+lints_job_frontend:
+  stage: lints
+  image: node:25-alpine
+  before_script:
+    - cd frontend
+    - |
+      if [ -f package-lock.json ]; then
+        npm ci
+      else
+        npm install
+      fi
+  script:
+    - npx eslint . --debug
+
 # unit_tests:
 #   stage: tests
 #   tags:
@@ -56,21 +83,6 @@ build_job:
 #     - echo "Unit tests in progress..."
 #     - echo "Unit tests Completed"
 
-# e2e_tests:
-#   stage: tests
-#   tags:
-#     - codelab-runner
-#   image: docker:latest
-#   before_script:
-#     - docker info || true
-#   script:
-#     - echo "E2E tests Started"
-#     - echo "E2E tests in progress..."
-#     - echo "E2E tests Completed"
-
-# ---------------------------------------------------------------------------
-# Stage: deploy — docker executor без dind
-# ---------------------------------------------------------------------------
 deploy:
   stage: deploy
   script:
