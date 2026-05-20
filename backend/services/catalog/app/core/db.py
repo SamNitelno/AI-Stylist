@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import (
 from app.core.settings import settings
 from app.models.models import Base
 
-engine = create_async_engine(
+engine  =  create_async_engine(
     settings.DATABASE_URL,
     # echo=True,
     pool_size=10,
