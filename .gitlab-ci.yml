@@ -69,7 +69,6 @@ lints_job_frontend:
         npm install
       fi
   script:
-    - npm run lint
     - npx eslint . --debug
 
 # unit_tests:
