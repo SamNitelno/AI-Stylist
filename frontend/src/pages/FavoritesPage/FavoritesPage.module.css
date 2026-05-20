@@ -15,9 +15,11 @@
 
 /* ---------- общий контейнер страницы ---------- */
 .pageContainer {
-    width: 1450px;
-    margin: 0 auto;
-    padding: 40px 80px;
+    inline-size: 1450px;
+    margin-inline: auto;
+    margin-block: 0;
+    padding-block: 40px;
+    padding-inline: 80px;
     display: flex;
     flex-direction: column;
     gap: 40px;
@@ -28,7 +30,8 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 8px;
+    padding-block: 3px;
+    padding-inline: 8px;
     background: var(--Backgrounds-Primary);
     border-radius: 10px;
     border: 1px solid var(--Corners);
@@ -38,11 +41,12 @@
     font-weight: 500;
     text-decoration: none;
     line-height: 1;
+    inline-size: fit-content;
 }
 
 .backBtnIcon {
-    width: 15px;
-    height: 15px;
+    inline-size: 15px;
+    block-size: 15px;
     position: relative;
     display: inline-block;
 }
@@ -50,12 +54,12 @@
 .backBtnIcon::before {
     content: '';
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    border-left: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 10px;
+    block-size: 10px;
+    border-inline-start: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -78,7 +82,8 @@
 }
 
 .tabBtn {
-    padding: 8px 10px;
+    padding-block: 8px;
+    padding-inline: 10px;
     background: var(--Backgrounds-Primary);
     border-radius: 10px;
     border: 1px solid var(--Corners);
@@ -116,8 +121,8 @@
 
 /* ---------- карточка одежды ---------- */
 .clothingCard {
-    width: 240px;
-    height: 320px;
+    inline-size: 240px;
+    block-size: 320px;
     position: relative;
     border-radius: 20px;
     border: 1px solid var(--Corners);
@@ -126,22 +131,26 @@
 }
 
 .clothingCardImage {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
 }
 
 .clothingCardOverlay {
     position: absolute;
-    top: 15px;
-    left: 15px;
-    right: 15px;
+    inset-block-start: 15px;
+    inset-inline-start: 15px;
+    inset-inline-end: 15px;
     display: flex;
     justify-content: space-between;
 }
 
 .clothingCardTag {
-    padding: 1px 4px;
+    padding-block: 1px;
+    padding-inline: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background: var(--Backgrounds-Primary);
     border-radius: 10px;
     border: 1px solid var(--Corners);
@@ -152,8 +161,8 @@
 
 /* ---------- карточка комплекта ---------- */
 .outfitCard {
-    width: 240px;
-    height: 320px;
+    inline-size: 240px;
+    block-size: 320px;
     border-radius: 20px;
     overflow: hidden;
     background-size: cover;
@@ -166,13 +175,13 @@
 }
 
 .outfitCardBg {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     background-size: cover;
     background-position: center;
     position: absolute;
-    top: 0;
-    left: 0;
+    inset-block-start: 0;
+    inset-inline-start: 0;
     z-index: 0;
 }
 
@@ -181,12 +190,13 @@
     z-index: 1;
     display: flex;
     justify-content: space-between;
-    width: 100%;
+    inline-size: 100%;
     align-items: flex-start;
 }
 
 .outfitCardTag {
-    padding: 1px 5px;
+    padding-block: 1px;
+    padding-inline: 5px;
     background: var(--Backgrounds-Primary);
     border-radius: 10px;
     border: 1px solid var(--Corners);
@@ -197,7 +207,7 @@
 
 /* ---------- карточка примерки ---------- */
 .fittingCard {
-    width: 300px;
+    inline-size: 300px;
     border-radius: 20px;
     border: 1px solid var(--Corners);
     overflow: hidden;
@@ -205,7 +215,7 @@
 }
 
 .fittingCardImage {
-    height: 400px;
+    block-size: 400px;
     background-size: cover;
     background-position: center;
     padding: 20px;
@@ -215,7 +225,8 @@
 }
 
 .fittingCardInfo {
-    padding: 11px 9px;
+    padding-block: 11px;
+    padding-inline: 9px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -235,8 +246,8 @@
 
 /* ---------- кнопка избранного (сердечко) ---------- */
 .favoriteBtn {
-    width: 25px;
-    height: 25px;
+    inline-size: 25px;
+    block-size: 25px;
     background: var(--Pink);
     border-radius: 5px;
     border: none;
@@ -248,16 +259,16 @@
 }
 
 .favoriteBtnIcon {
-    width: 15px;
-    height: 15px;
-    background: var(--Red);
-    clip-path: polygon(50% 15%, 65% 5%, 85% 10%, 100% 30%, 92% 55%, 70% 80%, 50% 100%, 30% 80%, 8% 55%, 0% 30%, 15% 10%, 35% 5%);
+    inline-size: 15px;
+    block-size: 15px;
+    /*background: var(--Red);*/
+    /*clip-path: polygon(50% 15%, 65% 5%, 85% 10%, 100% 30%, 92% 55%, 70% 80%, 50% 100%, 30% 80%, 8% 55%, 0% 30%, 15% 10%, 35% 5%);*/
 }
 
 /* ---------- карточка добавления ---------- */
 .addCard {
-    width: 240px;
-    height: 320px;
+    inline-size: 240px;
+    block-size: 320px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -271,7 +282,8 @@
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: 64px;
+    padding-block: 64px;
+    padding-inline: 64px;
     background: none;
     border: none;
     cursor: pointer;
@@ -281,8 +293,8 @@
 }
 
 .addCardIcon {
-    width: 40px;
-    height: 40px;
+    inline-size: 40px;
+    block-size: 40px;
     position: relative;
 }
 
@@ -294,17 +306,17 @@
 }
 
 .addCardIcon::before {
-    width: 40px;
-    height: 2px;
-    left: 0;
-    top: 50%;
+    inline-size: 40px;
+    block-size: 2px;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
     transform: translateY(-50%);
 }
 
 .addCardIcon::after {
-    width: 2px;
-    height: 40px;
-    left: 50%;
-    top: 0;
+    inline-size: 2px;
+    block-size: 40px;
+    inset-inline-start: 50%;
+    inset-block-start: 0;
     transform: translateX(-50%);
 }

@@ -1,4 +1,5 @@
 import styles from './FavoritesPage.module.css'
+import heartIconSmall from "@/assets/icons/FavoritesIconSmall.svg";
 
 interface OutfitCardProps {
     image: string
@@ -12,7 +13,7 @@ export default function OutfitCard({ image, tag }: OutfitCardProps) {
             <div className={styles.outfitCardContent}>
                 <span className={styles.outfitCardTag}>{tag}</span>
                 <button className={styles.favoriteBtn} aria-label="Удалить из избранного">
-                    <span className={styles.favoriteBtnIcon}></span>
+                    <img src={heartIconSmall} alt="Like" className={styles.favoriteBtnIcon} />
                 </button>
             </div>
         </li>
