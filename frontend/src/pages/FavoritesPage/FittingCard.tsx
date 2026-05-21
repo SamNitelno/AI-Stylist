@@ -1,4 +1,5 @@
 import styles from './FavoritesPage.module.css'
+import heartIconSmall from "@/assets/icons/FavoritesIconSmall.svg";
 
 interface FittingCardProps {
     image: string
@@ -11,7 +12,7 @@ export default function FittingCard({ image, name, date }: FittingCardProps) {
         <li className={styles.fittingCard}>
             <div className={styles.fittingCardImage} style={{ backgroundImage: `url(${image})` }}>
                 <button className={styles.favoriteBtn} aria-label="Удалить из избранного">
-                    <span className={styles.favoriteBtnIcon}></span>
+                    <img src={heartIconSmall} alt="Like" className={styles.favoriteBtnIcon} />
                 </button>
             </div>
             <div className={styles.fittingCardInfo}>

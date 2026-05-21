@@ -1,7 +1,8 @@
 /* ===== КОНТЕЙНЕР СТРАНИЦЫ ===== */
 .pageContainer {
-    width: 100%;
-    padding: 40px 80px;
+    inline-size: 100%;
+    padding-block: 40px;
+    padding-inline: 80px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -28,8 +29,8 @@
 }
 
 .backButtonIcon {
-    width: 15px;
-    height: 15px;
+    inline-size: 15px;
+    block-size: 15px;
     position: relative;
     display: inline-block;
 }
@@ -37,12 +38,12 @@
 .backButtonIcon::before {
     content: '';
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    border-left: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 10px;
+    block-size: 10px;
+    border-inline-start: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -66,7 +67,7 @@
 
 /* ===== КАРТОЧКА ПРИМЕРКИ ===== */
 .tryOnCard {
-    width: 300px;
+    inline-size: 300px;
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
     overflow: hidden;
@@ -75,8 +76,8 @@
 }
 
 .tryOnImage {
-    width: 100%;
-    height: 400px;
+    inline-size: 100%;
+    block-size: 400px;
     object-fit: cover;
     display: block;
 }
@@ -88,7 +89,7 @@
     flex-direction: column;
     justify-content: space-between;
     flex: 1;
-    min-height: 70px;
+    min-block-size: 70px;
 }
 
 .tryOnName {
@@ -105,7 +106,7 @@
     font-family: 'Newsreader', serif;
     font-weight: 400;
     line-height: 1.2;
-    margin-top: auto;
+    margin-block-start: auto;
 }
 
 /* ===== КАРТОЧКА ДОБАВЛЕНИЯ ===== */
@@ -114,9 +115,9 @@
 }
 
 .addTryOnArea {
-    height: 400px;
+    block-size: 400px;
     background: var(--White, #ffffff);
-    border-radius: 20px 20px 0 0;
+    border-radius: 20px 20px 20px 20px;
     border: 2px solid var(--Corners, #A4A4A4);
     display: flex;
     align-items: center;
@@ -128,7 +129,8 @@
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: 64px;
+    padding-block: 64px;
+    padding-inline: 64px;
     background: none;
     border: none;
     cursor: pointer;
@@ -145,8 +147,8 @@
 }
 
 .addTryOnIcon {
-    width: 40px;
-    height: 40px;
+    inline-size: 40px;
+    block-size: 40px;
     position: relative;
     display: block;
 }
@@ -159,23 +161,23 @@
 }
 
 .addTryOnIcon::before {
-    width: 40px;
-    height: 2px;
-    left: 0;
-    top: 50%;
+    inline-size: 40px;
+    block-size: 2px;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
     transform: translateY(-50%);
 }
 
 .addTryOnIcon::after {
-    width: 2px;
-    height: 40px;
-    left: 50%;
-    top: 0;
+    inline-size: 2px;
+    block-size: 40px;
+    inset-inline-start: 50%;
+    inset-block-start: 0;
     transform: translateX(-50%);
 }
 
 .addTryOnInfoEmpty {
     background: var(--White, #ffffff);
-    min-height: 70px;
+    min-block-size: 70px;
     border-radius: 0 0 20px 20px;
 }
