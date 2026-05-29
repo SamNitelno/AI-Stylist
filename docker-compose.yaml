@@ -1,16 +1,19 @@
 x-db-common-env: &db-common-env
   POSTGRES_USER: postgres
   POSTGRES_PASSWORD: password
+  POSTGRES_DB: main
 
 x-backend-common-env: &backend-common-env
   DB_USER: postgres
   DB_PASSWORD: password
+  DB_NAME: main
 
-x-health-check: &health-check
-  test: ["CMD-SHELL", "if [ -f /tmp/healthy; then exit 0; else curl -f http://localhost:$${PORT}/health && touch /tmp/healthy; fi"]
-  interval: 2s
-  timeout: 10s
-  retries: 3
+x-db-common: &db-common
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -d main"]
+    interval: 5s
+    timeout: 5s
+    retries: 5
 
 x-backend-common: &backend-common
   build: &backend-build
@@ -18,56 +21,63 @@ x-backend-common: &backend-common
     dockerfile: build_config/.dockerfile
   restart: unless-stopped
 
+x-healthcheck-backend: &backend-healthcheck
+  test: ["CMD-SHELL", "if [ -f /tmp/healthy; then exit 0; else curl -f http://localhost:$${PORT} && touch /tmp/healthy; fi"]
+  interval: 5s
+  timeout: 10s
+  retries: 5
+
+
 services:
   # ------ БАЗЫ ДАННЫХ ------
 
   user-db:
+    <<: *db-common
     container_name: user-db
     image: postgres:latest
     ports: ["5432:5432"]
     environment:
       <<: *db-common-env
-      POSTGRES_DB: user
 
   wardrobe-db:
+    <<: *db-common
     container_name: wardrobe-db
     image: postgres:latest
     ports: ["5433:5432"]
     environment:
       <<: *db-common-env
-      POSTGRES_DB: wardrobe
 
   try-on-db:
+    <<: *db-common
     container_name: try-on-db
     image: postgres:latest
     ports: ["5434:5432"]
     environment:
       <<: *db-common-env
-      POSTGRES_DB: try_on
 
   generation-db:
+    <<: *db-common
     container_name: generation-db
     image: postgres:latest
     ports: ["5435:5432"]
     environment:
       <<: *db-common-env
-      POSTGRES_DB: generation
 
   catalog-db:
+    <<: *db-common
     container_name: catalog-db
     image: postgres:latest
     ports: ["5436:5432"]
     environment:
       <<: *db-common-env
-      POSTGRES_DB: catalog
 
   media-db:
+    <<: *db-common
     container_name: media-db
     image: postgres:latest
     ports: ["5437:5432"]
     environment:
       <<: *db-common-env
-      POSTGRES_DB: media
 
   # ------ СЕРВИСЫ БЭКЕНДА ------
 
@@ -78,16 +88,21 @@ services:
       <<: *backend-build
       target: user_service
     ports: ["8000:8000"]
+    healthcheck:
+      <<: *backend-healthcheck
     environment:
       <<: *backend-common-env
     volumes:
       - ./backend/services/user/app:/app/app
     depends_on:
-      - user-db
+      user-db:
+        condition: service_healthy
 
   wardrobe-service:
     container_name: wardrobe-service
     <<: *backend-common
+    healthcheck:
+      <<: *backend-healthcheck
     build:
       <<: *backend-build
       target: wardrobe_service
@@ -97,11 +112,14 @@ services:
     volumes:
       - ./backend/services/wardrobe/app:/app/app
     depends_on:
-      - wardrobe-db
+      wardrobe-db:
+        condition: service_healthy
 
   try-on-service:
     container_name: try-on-service
     <<: *backend-common
+    healthcheck:
+      <<: *backend-healthcheck
     build:
       <<: *backend-build
       target: try_on_service
@@ -111,9 +129,12 @@ services:
     volumes:
       - ./backend/services/try_on/app:/app/app
     depends_on:
-      - try-on-db
-      - kafka
-      - generation-service
+      try-on-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      generation-service:
+        condition: service_started
 
   generation-service:
     container_name: generation-service
@@ -124,14 +145,18 @@ services:
     environment:
       <<: *backend-common-env
     depends_on:
-      - generation-db
-      - kafka
+      generation-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
     volumes:
       - ./backend/services/generation/app:/app/app
 
   catalog-service:
     container_name: catalog-service
     <<: *backend-common
+    healthcheck:
+      <<: *backend-healthcheck
     build:
       <<: *backend-build
       target: catalog_service
@@ -141,11 +166,14 @@ services:
     volumes:
       - ./backend/services/catalog/app:/app/app
     depends_on:
-      - catalog-db
+      catalog-db:
+        condition: service_healthy
 
   media-service:
     container_name: media-service
     <<: *backend-common
+    healthcheck:
+      <<: *backend-healthcheck
     build:
       <<: *backend-build
       target: media_service
@@ -155,7 +183,8 @@ services:
     volumes:
       - ./backend/services/media/app:/app/app
     depends_on:
-      - media-db
+      media-db:
+        condition: service_healthy
 
   kafka:
     image: apache/kafka:latest
@@ -186,12 +215,13 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
     healthcheck:
-      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:29092", "--list"]
-      interval: 10s
-      timeout: 10s
+      test: ["CMD-SHELL", "nc -z localhost 29092 || exit 1"]
+      interval: 7s
+      timeout: 5s
       retries: 5
-      start_period: 30s
+      start_period: 15s
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -203,16 +233,23 @@ services:
       KAFKA_CLUSTERS_0_NAME: local-cluster
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
     depends_on:
-      - kafka
+      kafka:
+        condition: service_healthy
 
   frontend:
     build: ./frontend
     ports:
       - 3000:80
     depends_on:
-      - user-service
-      - wardrobe-service
-      - try-on-service
-      - generation-service
-      - catalog-service
-      - media-service
+      user-service:
+        condition: service_started
+      wardrobe-service:
+        condition: service_started
+      try-on-service:
+        condition: service_started
+      generation-service:
+        condition: service_started
+      catalog-service:
+        condition: service_started
+      media-service:
+        condition: service_started
