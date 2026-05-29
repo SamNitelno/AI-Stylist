@@ -78,6 +78,9 @@ async def run_worker():
                 # 2. Отправляем запрос во внешний сервис
                 try:
                     generation = await start_generation(request)
+                    logger.info(
+                        f"Генерация запущена: {generation.original_id=} {generation.status=}"
+                    )
                 # 3. В случае ошибки отправляем ответ со статусом failed (и делаем коммит)
                 except HTTPError as e:
                     await respond_with_error(
@@ -93,6 +96,9 @@ async def run_worker():
                 try:
                     async for data in request_status(generation.original_id):
                         status = data.get("status")
+                        logger.info(
+                            f"Статус генерации: {generation.original_id=} {status=}"
+                        )
                         if status == "completed":
                             try:
                                 response = KafkaResponse(

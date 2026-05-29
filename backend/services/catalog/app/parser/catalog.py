@@ -38,8 +38,8 @@ class WBParseCatalog:
         self.price_descending = price_descending
         self.api_url = "https://www.wildberries.ru/__internal/u-search/exactmatch/ru/common/v18/search"
         self.cookies = {
-            "x_wbaas_token": "1.1000.55c2cd4ba6da4a028745525cb7db9f5b.MHw2Mi42OC4xMzAuNHxNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0OyBydjoxNDkuMCkgR2Vja28vMjAxMDAxMDEgRmlyZWZveC8xNDkuMHwxNzc2OTU0NTgyfHJldXNhYmxlfDJ8ZXlKb1lYTm9Jam9pSW4wPXwwfDN8MTc3NjM0OTc4Mnwx.MEQCIF0pDAUtXZHelVuGoK/nZJhQWrihpgWaSGWMrcve0hzGAiA9U86C/7PXFhO9kF4faF+A33lYBQVbEK4E0VAQvNnsjw==",
-            "_wbauid": "8600245571775744990",
+            "x_wbaas_token": "1.1000.4ea9838d5ca042678b572053c1600f13.MTV8MzEuMTI4LjQyLjE4M3xNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0OyBydjoxNTEuMCkgR2Vja28vMjAxMDAxMDEgRmlyZWZveC8xNTEuMHwxNzc5NjM1MTg4fHJldXNhYmxlfDJ8ZXlKb1lYTm9Jam9pSW4wPXwwfDN8MTc3OTUwNTU4OHwx.MEQCIENFZD9Z2ZWExlhZrIsTH85lYP/bWEg9RiXoEoTW7/l0AiACWP4BKNcL/Bg/sBM9ZxmRFVtzYL30rKet6ZIjJ/+Flg==",
+            "_wbauid": "1395471581776252699",
         }
         self.headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0",

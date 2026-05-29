@@ -14,7 +14,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
-class GenderCaregory(enum.Enum):
+class Gender(enum.Enum):
     MALE = "Мужской"
     FEMALE = "Женский"
     UNISEX = "Унисекс"
@@ -49,9 +49,7 @@ class BaseItem(Base):
     category_id: Mapped[int] = mapped_column(
         ForeignKey("categories.id"), nullable=True
     )
-    gender: Mapped[enum.Enum] = mapped_column(
-        Enum(GenderCaregory), nullable=True
-    )
+    gender: Mapped[enum.Enum] = mapped_column(Enum(Gender), nullable=True)
     body_part: Mapped[enum.Enum] = mapped_column(Enum(BodyPart), nullable=True)
     manufacturing_country: Mapped[int] = mapped_column(
         ForeignKey("countries.id"), nullable=True
@@ -92,10 +90,10 @@ class ItemVariant(Base):
     )
     # colors: Mapped[dict] = mapped_column(JSONB)
     colors: Mapped[list[str]] = mapped_column(ARRAY(String))
-    sizes: Mapped[dict] = mapped_column(JSONB)
+    sizes: Mapped[dict] = mapped_column(JSONB, nullable=True)
     price: Mapped[float] = mapped_column(Float)
-    image_urls: Mapped[list[str]] = mapped_column(ARRAY(String))
     article: Mapped[int] = mapped_column(Integer)
+    url: Mapped[str] = mapped_column(String)
     is_available: Mapped[bool] = mapped_column(default=True)
     meta_data: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
