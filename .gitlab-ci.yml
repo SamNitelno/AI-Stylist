@@ -1,130 +1,91 @@
 stages:
   - build
   - lints
-  - tests
-  - allure_report
+  # - tests
+  # - allure_report
   - deploy
 
 variables:
-  LOG_FILE_NAME: "$CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt"
-  GIT_DEPTH: "1"
-  GET_SOURCES_ATTEMPTS: "5"
+  GET_SOURCES_ATTEMPTS: "3"
+  COMPOSE_FILE: docker-compose.deploy.yaml
+  DOCKER_TLS_CERTDIR: ""
 
 default:
   artifacts:
     when: on_success
     expire_in: 30 days
-    paths:
-      - "$LOG_FILE_NAME"
 
-# ---------------------------------------------------------------------------
-# Stage: build — docker executor без dind (проверяем /var/run/docker.sock)
-# ---------------------------------------------------------------------------
 build_job:
   stage: build
-  tags:
-    - codelab-runner
-  image: docker:latest
-  # НЕТ services: docker:dind — используем хостовый docker.sock (если смонтирован)
-  before_script:
-    - docker info || (echo "Docker daemon unavailable"; exit 1)
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Building Started"
-
-    - docker build -f backend/build_config/.dockerfile --target user_service
-        -t "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA" backend/
-    - docker push "$CI_REGISTRY_IMAGE/user-service:$CI_COMMIT_SHORT_SHA"
-
-    - docker build -f backend/build_config/.dockerfile --target wardrobe_service
-        -t "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA" backend/
-    - docker push "$CI_REGISTRY_IMAGE/wardrobe-service:$CI_COMMIT_SHORT_SHA"
-
-    - docker build -f backend/build_config/.dockerfile --target try_on_service
-        -t "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA" backend/
-    - docker push "$CI_REGISTRY_IMAGE/try-on-service:$CI_COMMIT_SHORT_SHA"
-
-    - docker build -f backend/build_config/.dockerfile --target generation_service
-        -t "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA" backend/
-    - docker push "$CI_REGISTRY_IMAGE/generation-service:$CI_COMMIT_SHORT_SHA"
-
-    - docker build -f backend/build_config/.dockerfile --target catalog_service
-        -t "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA" backend/
-    - docker push "$CI_REGISTRY_IMAGE/catalog-service:$CI_COMMIT_SHORT_SHA"
-
-    - docker build -f backend/build_config/.dockerfile --target media_service
-        -t "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA" backend/
-    - docker push "$CI_REGISTRY_IMAGE/media-service:$CI_COMMIT_SHORT_SHA"
-
-    - echo "push OK" >> "$LOG_FILE_NAME"
+    - docker compose build
+    - echo "push OK"
     - echo "Building Completed"
 
-# ---------------------------------------------------------------------------
-# Stage: lints
-# ---------------------------------------------------------------------------
-lints_job:
+lints_job_backend:
   stage: lints
-  tags:
-    - codelab-runner
-  image: docker:latest
+  image: python:3.12-slim-bookworm
+  variables:
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    # Задаётся в GitLab CI/CD Settings -> Variables
+    RUFF_VERSION: ""
   before_script:
-    - docker info || true
+    - python -m ensurepip --upgrade || true
+    - python -m pip install --upgrade pip setuptools wheel
+    - |
+      if [ -n "$RUFF_VERSION" ]; then
+        echo "Using RUFF_VERSION from CI variable: $RUFF_VERSION"
+      else
+        RUFF_VERSION="$(grep -hE '^ruff(==|~=|>=)' backend/services/*/requirements.txt | sed -E 's/^ruff(==|~=|>=)//' | sort -u)"
+        if [ -z "$RUFF_VERSION" ]; then
+          echo "ERROR: ruff version not found in backend/services/*/requirements.txt and RUFF_VERSION is empty"
+          exit 1
+        fi
+        if [ "$(echo "$RUFF_VERSION" | wc -l)" -ne 1 ]; then
+          echo "ERROR: multiple ruff versions found in requirements:"
+          echo "$RUFF_VERSION"
+          exit 1
+        fi
+        echo "Detected RUFF_VERSION from requirements: $RUFF_VERSION"
+      fi
+    - pip install --no-cache-dir "ruff==$RUFF_VERSION"
   script:
-    - echo "Lints Started"
-    - echo "Lints in progress..." >> "$LOG_FILE_NAME"
-    - echo "Lints Completed"
+    - cd backend
+    - ruff version
+    #Для более подробного вывода ошибок и форматирования нужно написать флаг --verbose
+    - ruff check . --no-fix --statistics --output-format full
+    - ruff format --check --diff .
 
-# ---------------------------------------------------------------------------
-# Stage: tests
-# ---------------------------------------------------------------------------
-unit_tests:
-  stage: tests
-  tags:
-    - codelab-runner
-  image: docker:latest
+lints_job_frontend:
+  stage: lints
+  image: node:25-alpine
   before_script:
-    - docker info || true
+    - cd frontend
+    - |
+      if [ -f package-lock.json ]; then
+        npm ci
+      else
+        npm install
+      fi
   script:
-    - echo "Unit tests Started"
-    - echo "Unit tests in progress..." >> "$LOG_FILE_NAME"
-    - echo "Unit tests Completed"
+    - npx eslint . --debug
 
-e2e_tests:
-  stage: tests
-  tags:
-    - codelab-runner
-  image: docker:latest
-  before_script:
-    - docker info || true
-  script:
-    - echo "E2E tests Started"
-    - echo "E2E tests in progress..." >> "$LOG_FILE_NAME"
-    - echo "E2E tests Completed"
+# unit_tests:
+#   stage: tests
+#   tags:
+#     - codelab-runner
+#   image: docker:latest
+#   before_script:
+#     - docker info || true
+#   script:
+#     - echo "Unit tests Started"
+#     - echo "Unit tests in progress..."
+#     - echo "Unit tests Completed"
 
-# ---------------------------------------------------------------------------
-# Stage: deploy — docker executor без dind
-# ---------------------------------------------------------------------------
 deploy:
   stage: deploy
-  tags:
-    - codelab-runner
-  image: docker:latest
-  before_script:
-    - docker info || (echo "Docker daemon unavailable"; exit 1)
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
   script:
     - echo "Deploy to DEV Started"
-
-    # Создаём .env с тегом
-    - echo "TAG=$CI_COMMIT_SHORT_SHA" > "$CI_PROJECT_DIR/.env"
-    - echo "REGISTRY=$CI_REGISTRY_IMAGE" >> "$CI_PROJECT_DIR/.env"
-    - cat "$CI_PROJECT_DIR/.env"
-
-    # Pull и запуск
-    - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" pull
-    - docker-compose -f "$CI_PROJECT_DIR/docker-compose.deploy.yaml" up -d
-
-    - docker image prune -f || true
-
+    - docker compose up -d
     - echo "Deploy to DEV Completed"
-    - cat "$LOG_FILE_NAME"

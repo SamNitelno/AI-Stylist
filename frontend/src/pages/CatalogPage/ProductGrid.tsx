@@ -1,5 +1,6 @@
 import styles from './CatalogPage.module.css'
 import ProductCard from './ProductCard'
+import modesIcon from '@/assets/icons/ModesIcon.svg'
 
 const products = Array.from({ length: 8 }, () => ({
     image: 'https://placehold.co/187x261',
@@ -14,7 +15,7 @@ export default function ProductGrid() {
         <section className={styles.catalog}>
             <div className={styles.catalogControls}>
                 <div className={styles.search}>
-                    <span className={styles.searchIcon}></span>
+                    <img src={modesIcon} alt="Поиск" className={styles.searchIcon} />
                     <input type="search" placeholder="Поиск по коллекции..." className={styles.searchInput} />
                 </div>
                 <div className={styles.sorting}>

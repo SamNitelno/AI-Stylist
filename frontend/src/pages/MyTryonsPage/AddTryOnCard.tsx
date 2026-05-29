@@ -9,7 +9,7 @@ export default function AddTryOnCard() {
                     <span>Создать примерку</span>
                 </button>
             </div>
-            <div className={`${styles.tryOnInfo} ${styles.addTryOnInfoEmpty}`} />
+            {/*<div className={`${styles.tryOnInfo} ${styles.addTryOnInfoEmpty}`} />*/}
         </li>
     )
 }
