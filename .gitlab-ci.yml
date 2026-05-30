@@ -7,7 +7,7 @@ stages:
 
 variables:
   GET_SOURCES_ATTEMPTS: "3"
-  COMPOSE_FILE: docker-compose.deploy.yaml
+  COMPOSE_FILE: docker-compose.yaml
   DOCKER_TLS_CERTDIR: ""
 
 default:
@@ -71,7 +71,7 @@ lints_job_frontend:
   script:
     - npx eslint . --debug
 
-# unit_tests:
+# unit_tests_backend:
 #   stage: tests
 #   tags:
 #     - codelab-runner
