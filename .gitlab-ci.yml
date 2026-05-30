@@ -7,7 +7,7 @@ stages:
 
 variables:
   GET_SOURCES_ATTEMPTS: "3"
-  COMPOSE_FILE: docker-compose.yaml
+  COMPOSE_FILE: docker-compose.deploy.yaml
   DOCKER_TLS_CERTDIR: ""
 
 default:
