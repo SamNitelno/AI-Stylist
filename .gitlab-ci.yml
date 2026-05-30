@@ -1,7 +1,7 @@
 stages:
   - build
   - lints
-  # - tests
+  - tests
   # - allure_report
   - deploy
 
@@ -73,17 +73,71 @@ lints_job_frontend:
   script:
     - npx eslint . --debug
 
-# unit_tests_backend:
-#   stage: tests
-#   tags:
-#     - codelab-runner
-#   image: docker:latest
-#   before_script:
-#     - docker info || true
-#   script:
-#     - echo "Unit tests Started"
-#     - echo "Unit tests in progress..."
-#     - echo "Unit tests Completed"
+unit_tests_backend:
+  stage: tests
+  image: python:3.14-slim-bookworm
+  variables:
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    # Заглушки для обязательных env-переменных (Settings валидирует при импорте)
+    DB_USER: "test"
+    DB_PASSWORD: "test"
+    DB_NAME: "test"
+    DB_HOST: "localhost"
+    DB_PORT: "5432"
+    EMAIL_USERNAME: "test@test.com"
+    EMAIL_PASSWORD: "test"
+    GOOGLE_CLIENT_ID: "test"
+    GOOGLE_CLIENT_SECRET: "test"
+    GOOGLE_AUTH_SECRET: "test"
+    RESET_PASSWORD_SECRET: "test"
+    VERIFICATION_SECRET: "test"
+  before_script:
+    - python -m ensurepip --upgrade || true
+    - python -m pip install --upgrade pip setuptools wheel
+  script:
+    - |
+      failed=0
+      for service_dir in backend/services/*; do
+        if [ ! -d "$service_dir/tests" ]; then
+          continue
+        fi
+        service_name=$(basename "$service_dir")
+        echo "========================================"
+        echo " SERVICE: $service_name"
+        echo "========================================"
+
+        cd "$service_dir"
+
+        # Зависимости проекта
+        if [ -f "requirements.txt" ]; then
+          pip install --no-cache-dir -r requirements.txt
+        fi
+
+        # Тестовые зависимости
+        if [ -f "tests/requirements-test.txt" ]; then
+          pip install --no-cache-dir -r tests/requirements-test.txt
+        fi
+
+        # Прогон тестов с JUnit-отчётом
+        python -m pytest tests/ -v --tb=short --junitxml="test-results.xml" || exit_code=$?
+        if [ -n "$exit_code" ] && [ "$exit_code" -ne 0 ]; then
+          failed=$((failed + 1))
+        fi
+
+        cd "$CI_PROJECT_DIR"
+      done
+
+      if [ "$failed" -gt 0 ]; then
+        echo "========================================"
+        echo " FAILURES: $failed service(s)"
+        echo "========================================"
+        exit 1
+      fi
+  artifacts:
+    when: always
+    reports:
+      junit: backend/services/*/test-results.xml
+    expire_in: 1 week
 
 deploy:
   stage: deploy
