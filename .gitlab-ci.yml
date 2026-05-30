@@ -56,7 +56,7 @@ lints_job_backend:
     - cd backend
     - ruff version
     #Для более подробного вывода ошибок и форматирования нужно написать флаг --verbose
-    - ruff check . --no-fix --statistics --output-format full
+    - ruff check . --no-fix --verbose --statistics --output-format full
     - ruff format --check --diff .
 
 lints_job_frontend:
