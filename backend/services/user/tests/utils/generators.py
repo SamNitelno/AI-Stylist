@@ -78,4 +78,6 @@ def fake_user_read(
 
 def fake_token() -> str:
     """Return a fake JWT-like string."""
-    return f"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.{fake.uuid4()}.{fake.uuid4()}"
+    return (
+        f"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.{fake.uuid4()}.{fake.uuid4()}"
+    )

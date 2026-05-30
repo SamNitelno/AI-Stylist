@@ -1,10 +1,10 @@
 """API tests for customer profile endpoints (/api/v1/customers/me)."""
 
-import pytest
-from httpx import AsyncClient
 from unittest.mock import AsyncMock
 
 from app.api.v1 import info as info_module
+from httpx import AsyncClient
+
 from tests.utils.generators import fake_info_payload
 from tests.utils.helpers import (
     auth_headers,
@@ -144,7 +144,9 @@ class TestGetCustomerInfo:
         """Retrieve completed customer info."""
         setup_customer_dependencies(active_user, completed_customer)
         mock_get_completed = AsyncMock(return_value=completed_customer)
-        monkeypatch.setattr(info_module, "get_customer_completed", mock_get_completed)
+        monkeypatch.setattr(
+            info_module, "get_customer_completed", mock_get_completed
+        )
 
         try:
             response = await async_client.get(
@@ -169,10 +171,15 @@ class TestGetCustomerInfo:
         """Incomplete profile returns 422 CUSTOMER_INFO_NOT_COMPLETED."""
         setup_customer_dependencies(active_user)
         from fastapi import HTTPException
+
         mock_get_completed = AsyncMock(
-            side_effect=HTTPException(status_code=422, detail="CUSTOMER_INFO_NOT_COMPLETED")
+            side_effect=HTTPException(
+                status_code=422, detail="CUSTOMER_INFO_NOT_COMPLETED"
+            )
         )
-        monkeypatch.setattr(info_module, "get_customer_completed", mock_get_completed)
+        monkeypatch.setattr(
+            info_module, "get_customer_completed", mock_get_completed
+        )
 
         try:
             response = await async_client.get(

@@ -1,7 +1,7 @@
 import asyncio
 import os
 from collections.abc import AsyncGenerator
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import MagicMock
 from uuid import uuid4
 
 # Set test environment variables BEFORE importing app modules
@@ -37,7 +37,9 @@ def event_loop():
 async def async_client() -> AsyncGenerator[AsyncClient, None]:
     """Async HTTP client for API tests."""
     transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as client:
+    async with AsyncClient(
+        transport=transport, base_url="http://test"
+    ) as client:
         yield client
 
 

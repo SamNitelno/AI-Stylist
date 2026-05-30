@@ -10,20 +10,26 @@ from app.services.user.user import current_active_user
 
 def override_current_active_user(user: User):
     """Override the current_active_user dependency."""
+
     async def _get_user():
         return user
+
     return _get_user
 
 
 def override_get_async_session():
     """Override get_async_session with a mock session."""
+
     async def _get_session():
         mock_session = AsyncMock()
         yield mock_session
+
     return _get_session
 
 
-def setup_customer_dependencies(active_user: User, customer: Customer | None = None):
+def setup_customer_dependencies(
+    active_user: User, customer: Customer | None = None
+):
     """Override dependencies for /api/v1/customers/* endpoints.
 
     Usage inside a test:
@@ -31,7 +37,9 @@ def setup_customer_dependencies(active_user: User, customer: Customer | None = N
         # ... run test ...
         teardown_customer_dependencies()
     """
-    app.dependency_overrides[current_active_user] = override_current_active_user(active_user)
+    app.dependency_overrides[current_active_user] = (
+        override_current_active_user(active_user)
+    )
     app.dependency_overrides[get_async_session] = override_get_async_session()
 
     # Attach customer_profile to the user mock if provided
