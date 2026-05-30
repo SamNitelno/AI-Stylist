@@ -1,28 +1,52 @@
+import logging
 from pathlib import Path
 from typing import Annotated
-from uuid import UUID
 
 import jwt
 from app.core.settings import settings
 from app.schemas.users import User
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from jwt.exceptions import (
+    DecodeError,
+    ExpiredSignatureError,
+    InvalidAudienceError,
+    InvalidIssuerError,
+    InvalidSignatureError,
+    PyJWTError,
+)
 
+
+def read_public_key(path: str):
+    with open(path) as key:
+        return key.read()
+
+
+logger = logging.getLogger(__name__)
 security = HTTPBearer()
-
-current_dir = Path(__file__).parent
-
-with open(current_dir / "public.pem") as key:
-    PUBLIC_KEY = key.read()
+PUBLIC_KEY = read_public_key(Path(__file__).parent / "public.pem")
 
 
 async def decode_jwt_token(token: str):
     try:
         payload = jwt.decode(
-            token, PUBLIC_KEY, algorithms=[settings.JWT_SIGNING_ALGORITHM]
+            token,
+            PUBLIC_KEY,
+            algorithms=[settings.JWT_SIGNING_ALGORITHM],
+            audience="fastapi-users:auth",
         )
         return payload
-    except jwt.PyJWTError:
+    except ExpiredSignatureError:
+        logger.warning("JWT expired")
+        return None
+    except InvalidSignatureError:
+        logger.error("JWT signature invalid. Check key/algorithm match.")
+        return None
+    except (DecodeError, InvalidAudienceError, InvalidIssuerError) as e:
+        logger.error(f"JWT validation failed: {e}")
+        return None
+    except PyJWTError as e:
+        print(f"Unexpected JWT error: {e}")
         return None
 
 
@@ -30,6 +54,7 @@ async def get_current_user(
     credentials: Annotated[HTTPAuthorizationCredentials, Depends(security)],
 ) -> User:
     token = credentials.credentials
+
     payload = await decode_jwt_token(token)
 
     if payload is None:
@@ -44,10 +69,10 @@ async def get_current_user(
 
 
 async def get_current_active_user(
-    user: Annotated[UUID, Depends(get_current_user)],
+    user: Annotated[User, Depends(get_current_user)],
 ) -> User:
 
-    if user.id is None:
+    if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Не авторизован. Предоставьте валидный Bearer токен.",

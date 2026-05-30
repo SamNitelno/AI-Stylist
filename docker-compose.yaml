@@ -93,7 +93,7 @@ services:
     environment:
       <<: *backend-common-env
     volumes:
-      - ./backend/services/user/app:/app/app
+      - ./backend/microservices/user/app:/app/app
     depends_on:
       user-db:
         condition: service_healthy
@@ -110,7 +110,7 @@ services:
     environment:
       <<: *backend-common-env
     volumes:
-      - ./backend/services/wardrobe/app:/app/app
+      - ./backend/microservices/wardrobe/app:/app/app
     depends_on:
       wardrobe-db:
         condition: service_healthy
@@ -127,7 +127,7 @@ services:
     environment:
       <<: *backend-common-env
     volumes:
-      - ./backend/services/try_on/app:/app/app
+      - ./backend/microservices/try_on/app:/app/app
     depends_on:
       try-on-db:
         condition: service_healthy
@@ -150,7 +150,7 @@ services:
       kafka:
         condition: service_healthy
     volumes:
-      - ./backend/services/generation/app:/app/app
+      - ./backend/microservices/generation/app:/app/app
 
   catalog-service:
     container_name: catalog-service
@@ -164,7 +164,7 @@ services:
     environment:
       <<: *backend-common-env
     volumes:
-      - ./backend/services/catalog/app:/app/app
+      - ./backend/microservices/catalog/app:/app/app
     depends_on:
       catalog-db:
         condition: service_healthy
@@ -181,7 +181,7 @@ services:
     environment:
       <<: *backend-common-env
     volumes:
-      - ./backend/services/media/app:/app/app
+      - ./backend/microservices/media/app:/app/app
     depends_on:
       media-db:
         condition: service_healthy

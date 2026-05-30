@@ -1,31 +1,20 @@
 import enum
 import uuid
+from datetime import datetime
 
+from app.common.enums import BodyPart, Gender
 from sqlalchemy import (  # ,ForeignKey
     ARRAY,
     UUID,
     VARCHAR,
+    DateTime,
     Enum,
     Integer,
     String,
+    func,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-
-
-class Gender(enum.Enum):
-    MALE = "мужской"
-    FEMALE = "женский"
-    UNISEX = "унисекс"
-
-
-class BodyPart(enum.Enum):
-    HEAD = "голова"
-    TOP = "верх"
-    BOTTOM = "низ"
-    SHOES = "обувь"
-    ACCESSORY = "аксессуар"
-    OTHER = "другое"
 
 
 class Base(DeclarativeBase):
@@ -33,7 +22,7 @@ class Base(DeclarativeBase):
 
 
 class Item(Base):
-    __tablename__ = "base_items"
+    __tablename__ = "items"
 
     id: Mapped[int] = mapped_column(
         Integer,
@@ -45,7 +34,6 @@ class Item(Base):
     description: Mapped[str] = mapped_column(String, nullable=True)
     # sizes: Mapped[dict] = mapped_column(JSONB)
     colors: Mapped[list[str]] = mapped_column(ARRAY(String))
-    image_urls: Mapped[list[str]] = mapped_column(ARRAY(String))
     # brand_id: Mapped[int] = mapped_column(
     #     ForeignKey("brands.id"), nullable=True
     # )
@@ -58,9 +46,17 @@ class Item(Base):
     #     ForeignKey("countries.id"), nullable=True
     # )
     meta_data: Mapped[dict] = mapped_column(JSONB, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
 
     def __str__(self):
-        return f"{self.__class__.name}: {self.name}"
+        return f"{self.__class__.__name__}: {self.name}"
 
 
 # class Outfit(Base):
