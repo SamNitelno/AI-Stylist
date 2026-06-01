@@ -29,12 +29,12 @@ class ItemsRepository:
         self,
         user_id: UUID,
         limit: int,
-        last_item_updated_at: datetime | None = None,
+        datetime_limit: datetime | None = None,
     ) -> list[Item]:
         stmt = select(Item).where(Item.user_id == user_id)
 
-        if last_item_updated_at:
-            stmt = stmt.where(Item.updated_at < last_item_updated_at)
+        if datetime_limit:
+            stmt = stmt.where(Item.updated_at < datetime_limit)
 
         items = (
             (
@@ -47,11 +47,11 @@ class ItemsRepository:
         )
         return items
 
-    async def get_item(self, item_id: int):
+    async def get_item(self, item_id: int) -> Item | None:
         item = (
             await self.db.execute(select(Item).where(Item.id == item_id))
         ).scalar_one_or_none()
         return item
 
-    async def delete(self, item: Item):
+    async def delete(self, item: Item) -> None:
         await self.db.delete(item)
