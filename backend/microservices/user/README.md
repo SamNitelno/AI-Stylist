@@ -83,14 +83,14 @@ ID гугл клиента, постоянный и не изменяется
 Файлы private.pem и public.pem в формате .pem помещаются в папку /services/user  
 В остальных сервисах публичный ключ должен лежать в папке /services
 
-**Генерируются командой (bash)**  
+**Генерируются командой (bash) - выполняется автоматически при каждом bilde Docker**  
 Для приватного ключа:
 ```bash
-openssl ecparam -name prime256v1 -genkey -noout -out private.pem
+openssl ecparam -name prime256v1 -genkey -noout -out /app/microservices/user/app/services/private.pem
 ```
 Публичный ключ из приватного: 
 ```bash 
-openssl ec -in private.pem -pubout -out public.pem
+openssl ec -in /app/microservices/user/app/services/private.pem -pubout -out /app/microservices/user/app/services/public.pem
 ```
 
 

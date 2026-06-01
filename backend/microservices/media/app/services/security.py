@@ -10,9 +10,10 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 security = HTTPBearer()
 
-current_dir = Path(__file__).parent
+# Load public key from services directory
+public_key_path = Path(__file__).parent / "public.pem"
 
-with open(current_dir / "public.pem") as key:
+with open(public_key_path) as key:
     PUBLIC_KEY = key.read()
 
 
