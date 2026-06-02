@@ -6,6 +6,7 @@ from app.core.settings import settings
 from app.schemas.user import UserCreate, UserRead, UserUpdate
 from app.services.user.user import auth_backend, fastapi_users
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from httpx_oauth.clients.google import GoogleOAuth2
 
 
@@ -17,11 +18,18 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 google_oauth_client = GoogleOAuth2(
     client_id=settings.GOOGLE_CLIENT_ID,
     client_secret=settings.GOOGLE_CLIENT_SECRET,
 )
-
 
 app.include_router(
     fastapi_users.get_auth_router(auth_backend, requires_verification=True),

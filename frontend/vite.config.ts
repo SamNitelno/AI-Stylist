@@ -10,4 +10,20 @@ export default defineConfig({
             '@': path.resolve(__dirname, './src'),
         },
     },
+    server: {
+        proxy: {
+            '/api/v1/auth': {
+                target: 'http://localhost:8000',
+                changeOrigin: true,
+            },
+            '/api/v1/users': {
+                target: 'http://localhost:8000',
+                changeOrigin: true,
+            },
+            '/api/v1/customers': {
+                target: 'http://localhost:8000',
+                changeOrigin: true,
+            },
+        },
+    },
 })

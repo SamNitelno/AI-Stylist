@@ -14,6 +14,7 @@ const MyTryonsPage = lazy(() => import('@/pages/MyTryonsPage/MyTryonsPage'))
 const MyOutfitsPage = lazy(() => import('@/pages/MyOutfitsPage/MyOutfitsPage'))
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage/FavoritesPage'))
 const TokensPage = lazy(() => import('@/pages/TokensPage/TokensPage'))
+const ConfirmPage = lazy(() => import('@/pages/ConfirmPage/ConfirmPage'))
 
 export default function AppRoutes() {
     return (
@@ -31,6 +32,7 @@ export default function AppRoutes() {
                     <Route path="/tokens" element={<TokensPage />} />
                     <Route path="/create-outfit" element={<CreateOutfitPage />} />
                 </Route>
+                <Route path="/confirm" element={<ConfirmPage />} />
             </Routes>
         </Suspense>
     )

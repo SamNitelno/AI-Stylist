@@ -49,3 +49,11 @@
     background: var(--Black);
     color: var(--White);
 }
+
+.userEmail {
+    font-size: 12px;
+    font-family: 'Manrope', sans-serif;
+    color: var(--Grays-Gray, #8E8E93);
+    text-align: center;
+    word-break: break-all;
+}
