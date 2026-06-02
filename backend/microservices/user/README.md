@@ -20,12 +20,12 @@ uvicorn
 Все переменные являются обязательными
 
 Секреты, если это написано генерируются командой (cmd):
+
 ```cmd
 python -c "import secrets;print(secrets.token_urlsafe(32))"
 ```
 
-
-## Ссылки  
+## Ссылки
 
 **DATABASE_URL**
 
@@ -74,23 +74,24 @@ ID гугл клиента, постоянный и не изменяется
 Генерируются командой выше
 
 - **RESET_PASSWORD_SECRET**  
-Секрет для сброса пароля
+  Секрет для сброса пароля
 
 - **VERIFICATION_SECRET**  
-Секрет для верификации
+  Секрет для верификации
 
-**Приватный и публичный ключи для JWT**:   
+**Приватный и публичный ключи для JWT**:  
 Файлы private.pem и public.pem в формате .pem помещаются в папку /services/user  
 В остальных сервисах публичный ключ должен лежать в папке /services
 
 **Генерируются командой (bash)**  
 Для приватного ключа:
+
 ```bash
 openssl ecparam -name prime256v1 -genkey -noout -out private.pem
 ```
-Публичный ключ из приватного: 
-```bash 
+
+Публичный ключ из приватного:
+
+```bash
 openssl ec -in private.pem -pubout -out public.pem
 ```
-
-
