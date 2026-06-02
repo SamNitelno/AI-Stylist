@@ -20,8 +20,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     const [successMessage, setSuccessMessage] = useState('')
     const [isSubmitting, setIsSubmitting] = useState(false)
     const modalRef = useRef<HTMLDivElement>(null)
+    const prevOpenRef = useRef(isOpen)
 
-    function resetForm() {
+    if (isOpen && !prevOpenRef.current) {
+        prevOpenRef.current = true
         setEmail('')
         setPassword('')
         setConfirmPassword('')
@@ -29,10 +31,12 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
         setSuccessMessage('')
         setMode('login')
     }
+    if (!isOpen && prevOpenRef.current) {
+        prevOpenRef.current = false
+    }
 
     useEffect(() => {
         if (!isOpen) return
-        resetForm()
         const handleClickOutside = (e: MouseEvent) => {
             if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
                 onClose()
