@@ -45,8 +45,6 @@ async def get_items(
 
     items = items[:limit]
 
-    print(items)
-
     return ItemGetResponse(
         items=items,
         count=len(items),
@@ -55,7 +53,7 @@ async def get_items(
     )
 
 
-@items_router.delete("/items")
+@items_router.delete("/items/{item_id}")
 async def delete_item(
     item_id: int,
     user: Annotated[User, Depends(get_current_active_user)],

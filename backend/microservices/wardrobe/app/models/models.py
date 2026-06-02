@@ -59,32 +59,38 @@ class Item(Base):
         return f"{self.__class__.__name__}: {self.name}"
 
 
-# class Outfit(Base):
-#     __tablename__ = "outfits"
+class Outfit(Base):
+    __tablename__ = "outfits"
 
-#     outfit_id: Mapped[int] = mapped_column(
-#         "id",
-#         Integer,
-#         primary_key=True,
-#         index=True,
-#     )
-#     name: Mapped[str] = mapped_column(VARCHAR(50))
-#     author_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("customers.id"))
-#     is_public: Mapped[bool] = mapped_column(default=False)
-#     items: Mapped[json] = mapped_column(JSONB)
-#     tags: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=True)
-#     created_at: Mapped[datetime] = mapped_column(DateTime)
-#     updated_at: Mapped[datetime] = mapped_column(DateTime)
+    outfit_id: Mapped[int] = mapped_column(
+        "id",
+        Integer,
+        primary_key=True,
+        index=True,
+    )
+    name: Mapped[str] = mapped_column(VARCHAR(50))
+    author_id: Mapped[uuid.UUID] = mapped_column(UUID)
+    is_public: Mapped[bool] = mapped_column(default=False)
+    items: Mapped[list[dict]] = mapped_column(ARRAY(JSONB))
+    tags: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
 
-#     customers_liked: Mapped["Customer"] = relationship(
-#         # Название поля в таблице customers
-#         back_populates="liked_outfits",
-#         # Название промежуточной таблицы M:M
-#         secondary="liked_outfits",
-#     )
+    # customers_liked: Mapped["Customer"] = relationship(
+    #     # Название поля в таблице customers
+    #     back_populates="liked_outfits",
+    #     # Название промежуточной таблицы M:M
+    #     secondary="liked_outfits",
+    # )
 
-#     def __str__(self):
-#         return f"{self.__class__.name}: {self.name}"
+    def __str__(self):
+        return f"{self.__class__.name}: {self.name}"
 
 
 # class LikedOutfits(Base):

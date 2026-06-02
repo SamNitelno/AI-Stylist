@@ -16,7 +16,7 @@ from fastapi_users.authentication import (
 )
 from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase
 
-current_dir = Path(__file__).parent
+current_dir = Path(__file__).parent.parent
 
 with open(current_dir / "private.pem", encoding="utf-8") as key:
     PRIVATE_KEY = key.read()
