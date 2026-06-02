@@ -3,6 +3,10 @@
     padding: 0;
     box-sizing: border-box;
 }
+html {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
 body {
     font-family: 'Manrope', 'Newsreader', 'Sofia Sans', sans-serif;
     background: var(--Backgrounds-Secondary);

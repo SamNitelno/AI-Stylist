@@ -2,10 +2,15 @@
     inline-size: 100%;
     margin-block: 0;
     margin-inline: 0;
+    min-block-size: 100dvh;
     background: var(--Backgrounds-Secondary);
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.page > .mainContent {
+    flex: 1;
 }
 
 .mainContent {
@@ -18,20 +23,66 @@
 
 /* Шапка */
 .header {
-    inline-size: 100vw;
+    inline-size: 100%;
     padding-block: 24px;
     padding-inline: 48px;
     background: var(--White);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .headerLogo {
-    border-block-end: 2px solid var(--Purple-blue);
     display: flex;
     align-items: center;
     text-decoration: none;
+    position: relative;
+    padding-block-end: 4px;
+    transition: transform 0.2s;
+}
+
+.headerLogo:hover,
+.headerLogo:focus-visible {
+    transform: scale(1.05);
+}
+
+.headerLogo:active {
+    transform: scale(1.1);
+    transition-duration: 0.05s;
+}
+
+.headerLogo::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    inline-size: 100%;
+    block-size: 2px;
+    background: black;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s;
+}
+
+.headerLogo:hover::after,
+.headerLogo:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.headerLogo:focus-visible {
+    outline: none;
+}
+
+.headerLogoHome::after {
+    background: var(--Purple-blue);
+    transform: scaleX(1);
+}
+
+.headerLogoPlain::after {
+    background: black;
 }
 
 .headerLogoPart {
@@ -39,6 +90,7 @@
     font-family: 'Sofia Sans', sans-serif;
     font-weight: 500;
     line-height: 32px;
+    transition: color 0.2s;
 }
 .headerLogoPartAccent {
     color: var(--Purple-blue);
@@ -63,6 +115,51 @@
     letter-spacing: 1.1px;
     cursor: pointer;
     text-decoration: none;
+    position: relative;
+    padding-block-end: 4px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.headerNavItem:hover,
+.headerNavItem:focus-visible {
+    transform: scale(1.05);
+}
+
+.headerNavItem:active {
+    transform: scale(1.1);
+    transition-duration: 0.05s;
+}
+
+.headerNavItem::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    inline-size: 100%;
+    block-size: 2px;
+    background: black;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s;
+}
+
+.headerNavItem:hover,
+.headerNavItem:focus-visible {
+    outline: none;
+}
+
+.headerNavItem:hover::after,
+.headerNavItem:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.headerNavItemActive {
+    color: var(--Purple-blue);
+}
+
+.headerNavItemActive::after {
+    background: var(--Purple-blue);
+    transform: scaleX(1);
 }
 
 .headerActions {
@@ -90,18 +187,80 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    transition: background 0.2s, color 0.2s, outline 0.2s, transform 0.2s;
+}
+
+.headerOutfitBtn:hover,
+.headerOutfitBtn:focus-visible {
+    transform: scale(1.05);
+}
+
+.headerOutfitBtn:active {
+    transform: scale(1.1);
+    transition-duration: 0.05s;
+}
+
+.headerOutfitBtn::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 16px;
+    inline-size: calc(100% - 32px);
+    block-size: 1px;
+    background: #5F2DFB;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s;
+}
+
+.headerOutfitBtn:hover::after,
+.headerOutfitBtn:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.headerOutfitBtn:focus-visible {
+    outline: none;
+}
+
+.headerOutfitBtnActive {
+    background: #5F2DFB;
+    color: var(--White);
+    outline-color: #5F2DFB;
+}
+
+.headerOutfitBtnActive::after {
+    transform: scaleX(0);
 }
 
 .headerIcon {
     inline-size: 32px;
     block-size: 32px;
     position: relative;
-    /*overflow: hidden;*/
     margin-inline-start: 24px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.headerIconFavorites {
+    color: black;
+    transition: transform 0.2s;
+}
+
+.headerIconFavorites:hover,
+.headerIconFavorites:focus-visible {
+    transform: scale(1.1);
+}
+
+.headerIconFavorites:active {
+    transform: scale(1.2);
+    transition-duration: 0.05s;
+}
+
+.headerIconFavoritesActive svg {
+    color: var(--Purple-blue);
 }
 
 .headerIconShapeMenu {
@@ -116,7 +275,7 @@
 
 /* Футер */
 .footer {
-    inline-size: 100vw;
+    inline-size: 100%;
     padding-block: 20px;
     padding-inline: 40px;
     background: var(--Backgrounds-Primary, white);
@@ -173,6 +332,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.2s;
+}
+
+.profileButton:hover,
+.profileButton:focus-visible {
+    transform: scale(1.1);
+}
+
+.profileButton:active {
+    transform: scale(1.2);
+    transition-duration: 0.05s;
 }
 
 .profileIcon {
