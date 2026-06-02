@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <defs>
+
+        <!-- Обрезка по форме favicon -->
+        <clipPath id="iconClip">
+            <rect x="0" y="0" width="64" height="64" rx="16"/>
+        </clipPath>
+
+        <!-- Фон -->
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1B1B1B"/>
+            <stop offset="100%" stop-color="#090909"/>
+        </linearGradient>
+
+        <!-- Текстура буквы -->
+        <linearGradient id="letterGradient"
+                        x1="0%"
+                        y1="0%"
+                        x2="0%"
+                        y2="100%">
+            <stop offset="0%" stop-color="#8664FF"/>
+            <stop offset="50%" stop-color="#520FEF"/>
+            <stop offset="100%" stop-color="#4310C4"/>
+        </linearGradient>
+
+        <!-- Блик -->
+        <linearGradient id="shine"
+                        x1="0%"
+                        y1="0%"
+                        x2="0%"
+                        y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+
+        <!-- Дальнее свечение -->
+        <filter id="outerGlow"
+                x="-150%"
+                y="-150%"
+                width="400%"
+                height="400%">
+            <feGaussianBlur stdDeviation="4.5"/>
+        </filter>
+
+        <!-- Ближнее свечение -->
+        <filter id="innerGlow"
+                x="-100%"
+                y="-100%"
+                width="300%"
+                height="300%">
+            <feGaussianBlur stdDeviation="2"/>
+        </filter>
+
+        <!-- Свечение звездочки -->
+        <radialGradient id="starGlow">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+            <stop offset="45%" stop-color="#B79BFF" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#520FEF" stop-opacity="0"/>
+        </radialGradient>
+
+    </defs>
+
+    <g clip-path="url(#iconClip)">
+
+        <!-- Фон -->
+        <rect width="64"
+              height="64"
+              rx="16"
+              fill="url(#bg)"/>
+
+        <!-- Верхний блик -->
+        <path
+                d="M0 0H64V22C50 17 40 14 32 14C24 14 14 17 0 22Z"
+                fill="url(#shine)"
+        />
+
+        <!-- Свечение звездочки -->
+        <circle
+                cx="49"
+                cy="23"
+                r="11"
+                fill="url(#starGlow)"
+        />
+
+        <!-- Дальний ореол буквы -->
+        <path
+                d="M32 14L18 50H25L28 42H36L39 50H46L32 14ZM30.5 35L32 30L33.5 35H30.5Z"
+                fill="none"
+                stroke="#520FEF"
+                stroke-width="4"
+                opacity="0.10"
+                filter="url(#outerGlow)"
+        />
+
+        <!-- Ближний ореол буквы -->
+        <path
+                d="M32 14L18 50H25L28 42H36L39 50H46L32 14ZM30.5 35L32 30L33.5 35H30.5Z"
+                fill="none"
+                stroke="#520FEF"
+                stroke-width="2.8"
+                opacity="0.24"
+                filter="url(#innerGlow)"
+        />
+
+        <!-- Буква A -->
+        <path
+                d="M32 14L18 50H25L28 42H36L39 50H46L32 14ZM30.5 35L32 30L33.5 35H30.5Z"
+                fill="url(#letterGradient)"
+        />
+
+        <!-- AI-звездочка -->
+        <path
+                d="M49 15L51 21L57 23L51 25L49 31L47 25L41 23L47 21Z"
+                fill="#FFFFFF"
+        />
+
+    </g>
+
+</svg>

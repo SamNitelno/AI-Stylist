@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useAuth } from '@/contexts/AuthContext'
+import { useAuth } from '@/shared/hooks/useAuth'
 import styles from './ProfileMenuPopup.module.css'
 
 interface ProfileMenuPopupProps {

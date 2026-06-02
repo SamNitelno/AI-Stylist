@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { useAuth } from '@/contexts/AuthContext'
+import { useAuth } from '@/shared/hooks/useAuth'
 import styles from './AuthModal.module.css'
 import googleLogo from '@/assets/images/GoogleLogo.png'
 import vkLogo from '@/assets/images/VKLogo.png'
@@ -21,6 +21,15 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const modalRef = useRef<HTMLDivElement>(null)
 
+    function resetForm() {
+        setEmail('')
+        setPassword('')
+        setConfirmPassword('')
+        setError('')
+        setSuccessMessage('')
+        setMode('login')
+    }
+
     useEffect(() => {
         if (!isOpen) return
         const handleClickOutside = (e: MouseEvent) => {
@@ -39,15 +48,6 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
             resetForm()
         }
     }, [isAuthenticated, onClose])
-
-    function resetForm() {
-        setEmail('')
-        setPassword('')
-        setConfirmPassword('')
-        setError('')
-        setSuccessMessage('')
-        setMode('login')
-    }
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
