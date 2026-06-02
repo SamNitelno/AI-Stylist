@@ -1,18 +1,10 @@
-import { createContext, useState, useEffect, useCallback, type ReactNode } from 'react'
+import { useState, useEffect, useCallback, type ReactNode } from 'react'
 import type { User, LoginRequest, RegisterRequest } from '@/shared/types/user'
 import { getToken, setToken as saveToken } from '@/shared/api/client'
 import * as authApi from '@/shared/api/auth'
+import { AuthContext } from './AuthContextBase'
 
-export interface AuthContextValue {
-    user: User | null
-    isLoading: boolean
-    isAuthenticated: boolean
-    login: (data: LoginRequest) => Promise<void>
-    register: (data: RegisterRequest) => Promise<void>
-    logout: () => Promise<void>
-}
-
-export const AuthContext = createContext<AuthContextValue | null>(null)
+export { AuthContext }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<User | null>(null)

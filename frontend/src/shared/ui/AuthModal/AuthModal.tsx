@@ -32,10 +32,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
     useEffect(() => {
         if (!isOpen) return
+        resetForm()
         const handleClickOutside = (e: MouseEvent) => {
             if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
                 onClose()
-                resetForm()
             }
         }
         document.addEventListener('mousedown', handleClickOutside)
@@ -45,7 +45,6 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     useEffect(() => {
         if (isAuthenticated) {
             onClose()
-            resetForm()
         }
     }, [isAuthenticated, onClose])
 
