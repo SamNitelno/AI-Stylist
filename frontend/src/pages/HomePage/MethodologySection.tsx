@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import styles from './HomePage.module.css'
 import uploadIcon from '@/assets/icons/UploadOutfitIcon.svg'
 import digitalIcon from '@/assets/icons/DigitalWardrobeIcon.svg'
@@ -44,17 +45,49 @@ const cards = [
     },
 ]
 
+const containerVariants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.2,
+        },
+    },
+}
+
+const cardVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.6, ease: 'easeOut' as const },
+    },
+}
+
 export default function MethodologySection() {
     return (
-        <section className={styles.methodology}>
-            <div className={styles.methodologyHeader}>
+        <motion.section
+            className={styles.methodology}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.8 }}
+        >
+            <motion.div
+                className={styles.methodologyHeader}
+                variants={{
+                    hidden: { opacity: 0, y: 30 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' as const } },
+                }}
+            >
                 <div className={styles.methodologyLabel}>МЕТОДОЛОГИЯ</div>
                 <h2 className={styles.methodologyTitle}>Как работает Стилист</h2>
-            </div>
+            </motion.div>
 
-            <div className={styles.methodologyCards}>
+            <motion.div
+                className={styles.methodologyCards}
+                variants={containerVariants}
+            >
                 {cards.map((card, idx) => (
-                    <div className={styles.methodologyCard} key={idx}>
+                    <motion.div className={styles.methodologyCard} key={idx} variants={cardVariants}>
                         <div className={styles.methodologyCardIcon}>
                             <img
                                 src={card.icon}
@@ -64,9 +97,9 @@ export default function MethodologySection() {
                         </div>
                         <h3 className={styles.methodologyCardTitle}>{card.title}</h3>
                         <p className={styles.methodologyCardText}>{card.text}</p>
-                    </div>
+                    </motion.div>
                 ))}
-            </div>
-        </section>
+            </motion.div>
+        </motion.section>
     )
 }
