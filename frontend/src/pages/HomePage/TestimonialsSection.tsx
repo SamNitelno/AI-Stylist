@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import styles from './HomePage.module.css'
 
 interface Testimonial {
@@ -28,17 +29,46 @@ const testimonials: Testimonial[] = [
     },
 ]
 
+const containerVariants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.15,
+        },
+    },
+}
+
+const cardVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.6, ease: 'easeOut' as const },
+    },
+}
+
 export default function TestimonialsSection() {
     return (
-        <section className={styles.testimonials}>
-            <div className={styles.testimonialsHeader}>
+        <motion.section
+            className={styles.testimonials}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.8 }}
+        >
+            <motion.div
+                className={styles.testimonialsHeader}
+                variants={{
+                    hidden: { opacity: 0, y: 30 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' as const } },
+                }}
+            >
                 <h2 className={styles.testimonialsTitle}>Отзывы сообщества</h2>
                 <p className={styles.testimonialsSubtitle}>Мнения наших первых пользователей.</p>
-            </div>
+            </motion.div>
 
-            <div className={styles.testimonialsList}>
+            <motion.div className={styles.testimonialsList} variants={containerVariants}>
                 {testimonials.map((t, i) => (
-                    <div className={styles.testimonialCard} key={i}>
+                    <motion.div className={styles.testimonialCard} key={i} variants={cardVariants}>
                         <div className={styles.testimonialAvatar}>
                             <img src={t.avatar} alt={t.name} />
                         </div>
@@ -47,9 +77,9 @@ export default function TestimonialsSection() {
                             <span className={styles.testimonialName}>{t.name}</span>
                             <span className={styles.testimonialRole}>{t.role}</span>
                         </div>
-                    </div>
+                    </motion.div>
                 ))}
-            </div>
-        </section>
+            </motion.div>
+        </motion.section>
     )
 }
