@@ -1,10 +1,11 @@
 /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
 .pageContainer {
-    width: 100%;
+    inline-size: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 40px 80px;
+    padding-block: 40px;
+    padding-inline: 80px;
     gap: 40px;
 }
 
@@ -12,8 +13,10 @@
 .backButton {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
     gap: 5px;
-    padding: 3px 8px;
+    padding-block: 3px;
+    padding-inline: 8px;
     background: var(--White, #ffffff);
     border-radius: 10px;
     border: 1px solid var(--Corners, #A4A4A4);
@@ -28,8 +31,8 @@
 }
 
 .backButtonIcon {
-    width: 15px;
-    height: 15px;
+    inline-size: 15px;
+    block-size: 15px;
     position: relative;
     display: inline-block;
 }
@@ -37,12 +40,12 @@
 .backButtonIcon::before {
     content: '';
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    border-left: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 10px;
+    block-size: 10px;
+    border-inline-start: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -51,6 +54,7 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
+    align-self: flex-start;
 }
 
 .pageTitle {
@@ -71,13 +75,15 @@
 
 /* ===== КОНСТРУКТОР ОБРАЗА ===== */
 .outfitBuilder {
-    width: 100%;
-    max-width: 1200px;
-    padding: 30px 60px;
+    inline-size: 50vw;
+    min-inline-size: 650px;
+    max-inline-size: 750px;
+    padding-block: 30px;
+    padding-inline: 60px;
     background: var(--White, #ffffff);
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
-    background-size: cover;
+    background-size: auto 100%;
     background-position: center;
     background-repeat: no-repeat;
     display: flex;
@@ -88,8 +94,8 @@
 
 /* ===== СЛОТ ОДЕЖДЫ ===== */
 .outfitSlot {
-    width: 123px;
-    height: 164px;
+    inline-size: 123px;
+    block-size: 164px;
     background: rgba(255, 255, 255, 0.80);
     border-radius: 20px;
     border: 2px solid var(--Corners, #A4A4A4);
@@ -110,8 +116,8 @@
 }
 
 .slotIcon {
-    width: 30px;
-    height: 30px;
+    inline-size: 30px;
+    block-size: 30px;
     position: relative;
     display: block;
 }
@@ -124,18 +130,18 @@
 }
 
 .slotIcon::before {
-    width: 40px;
-    height: 2px;
-    left: 50%;
-    top: 50%;
+    inline-size: 40px;
+    block-size: 2px;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
     transform: translate(-50%, -50%);
 }
 
 .slotIcon::after {
-    width: 2px;
-    height: 40px;
-    left: 50%;
-    top: 50%;
+    inline-size: 2px;
+    block-size: 40px;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
     transform: translate(-50%, -50%);
 }
 
@@ -157,13 +163,14 @@
 }
 
 .slotRowBottoms {
-    width: 286px;
+    inline-size: 286px;
     justify-content: space-between;
 }
 
 /* ===== КНОПКА СОЗДАТЬ КОМПЛЕКТ ===== */
 .createButton {
-    padding: 5px 25px;
+    padding-block: 5px;
+    padding-inline: 25px;
     background: var(--Black, #000000);
     border-radius: 10px;
     border: none;
@@ -181,8 +188,8 @@
 
 /* ===== ИСТОРИЯ КОМПЛЕКТОВ ===== */
 .historySection {
-    width: 100%;
-    max-width: 1200px;
+    inline-size: 100%;
+    max-inline-size: 1200px;
     display: flex;
     flex-direction: column;
     gap: 30px;
@@ -203,8 +210,8 @@
 .historyList {
     display: flex;
     gap: 10px;
-    overflow-x: auto;
-    padding-bottom: 10px;
+    overflow-x: hidden;
+    padding-block-end: 10px;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
 }
@@ -212,7 +219,7 @@
 /* ===== КАРТОЧКА КОМПЛЕКТА ===== */
 .historyCard {
     flex: 0 0 240px;
-    height: 320px;
+    block-size: 320px;
     position: relative;
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
@@ -222,17 +229,18 @@
 }
 
 .historyCardImage {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
     display: block;
 }
 
 .historyCardTag {
     position: absolute;
-    top: 15px;
-    left: 15px;
-    padding: 1px 5px;
+    inset-block-start: 15px;
+    inset-inline-start: 15px;
+    padding-block: 1px;
+    padding-inline: 5px;
     background: var(--Backgrounds-Primary, #ffffff);
     border-radius: 10px;
     border: 1px solid var(--Corners, #A4A4A4);
@@ -245,10 +253,10 @@
 /* ===== СТРЕЛКИ КАРУСЕЛИ ===== */
 .historyArrow {
     position: absolute;
-    top: 50%;
+    inset-block-start: 50%;
     transform: translateY(-50%);
-    width: 30px;
-    height: 30px;
+    inline-size: 30px;
+    block-size: 30px;
     background: var(--Backgrounds-Primary, #ffffff);
     border-radius: 100px;
     border: 1px solid var(--Corners, #A4A4A4);
@@ -263,14 +271,14 @@
 .historyArrow::before {
     content: '';
     display: block;
-    width: 12px;
-    height: 12px;
-    border-right: 2px solid var(--Grays-Black, #000000);
-    border-top: 2px solid var(--Grays-Black, #000000);
+    inline-size: 12px;
+    block-size: 12px;
+    border-inline-end: 2px solid var(--Grays-Black, #000000);
+    border-block-start: 2px solid var(--Grays-Black, #000000);
 }
 
 .arrowLeft {
-    left: 10px;
+    inset-inline-start: 10px;
 }
 
 .arrowLeft::before {
@@ -278,9 +286,128 @@
 }
 
 .arrowRight {
-    right: 10px;
+    inset-inline-end: 10px;
 }
 
 .arrowRight::before {
     transform: rotate(45deg);
+}
+
+/* Add Item Dialog */
+.dialogOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.dialog {
+    width: 400px;
+    padding: 30px 40px;
+    background: var(--White, #FFFFFF);
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.dialogTitle {
+    align-self: stretch;
+    color: var(--Black, #282828);
+    font-size: 20px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.dialogOptions {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: stretch;
+    padding: 0;
+    margin: 0;
+}
+
+.dialogOptionBtn {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 10px 30px;
+    border-radius: 10px;
+    border: 1px solid var(--Corners, #A4A4A4);
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.dialogOptionBtn:hover {
+    background-color: #f9f9f9;
+    border-color: var(--Black, #282828);
+}
+
+.dialogOptionIcon {
+    flex-shrink: 0;
+    inline-size: 35px;
+    block-size: 35px;
+}
+
+.dialogOptionIconFav {
+    filter: brightness(0);
+}
+
+.dialogOptionIconCatalog {
+    width: 35px;
+    height: 35px;
+}
+
+.dialogOptionIconFavorites {
+    width: 31px;
+    height: 31px;
+    background: #0C0C0C;
+    border: 1px solid var(--Black, #282828);
+}
+
+.dialogOptionIconUpload {
+    width: 31px;
+    height: 31px;
+    background: var(--Black, #282828);
+    border-radius: 50% 50% 10% 10% / 30% 30% 70% 70%;
+    position: relative;
+}
+
+.dialogOptionText {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+}
+
+.dialogOptionLabel {
+    color: var(--Black, #282828);
+    font-size: 16px;
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.dialogOptionDesc {
+    color: var(--Dark-grey, rgba(14, 14, 14, 0.70));
+    font-size: 12px;
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.dialogOptionDesc strong {
+    font-weight: 500;
 }
