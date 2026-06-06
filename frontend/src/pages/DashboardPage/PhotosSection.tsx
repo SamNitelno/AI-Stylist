@@ -1,4 +1,5 @@
 import styles from './DashboardPage.module.css'
+import ProductActions from '../../shared/components/ProductActions/ProductActions'
 
 const photos = [
     'https://placehold.co/300x400',
@@ -15,7 +16,10 @@ export default function PhotosSection() {
             </div>
             <div className={`${styles.gallery} ${styles.photoGallery}`}>
                 {photos.map((src, idx) => (
-                    <img key={idx} className={styles.photoGalleryItem} src={src} alt={`Фото ${idx + 1}`} />
+                    <div key={idx} className={styles.photoGalleryItem}>
+                        <img className={styles.photoGalleryItemImg} src={src} alt={`Фото ${idx + 1}`} />
+                        <ProductActions variant="photo" />
+                    </div>
                 ))}
                 <div className={styles.galleryAddPhoto}>
                     <div className={styles.galleryAddIcon}>

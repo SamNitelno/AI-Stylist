@@ -3,6 +3,7 @@ import styles from './CreateOutfitPage.module.css'
 import OutfitSlot from './OutfitSlot'
 import AddItemDialog from './AddItemDialog'
 import bodyImage from '@/assets/images/BodyImage.png'
+import tryOnIcon from '@/assets/icons/TryOnIcon.svg'
 
 export default function OutfitBuilder() {
     const [activeSlot, setActiveSlot] = useState<string | null>(null)
@@ -33,8 +34,18 @@ export default function OutfitBuilder() {
                 {/* Обувь */}
                 <OutfitSlot label="Обувь" onClick={() => setActiveSlot('Обувь')} />
 
-                {/* Кнопка создания */}
-                <button className={styles.createButton}>Создать комплект</button>
+                {/* Кнопки действий */}
+                <div className={styles.actionButtons}>
+                    <button className={styles.actionBtn} disabled>Сохранить комплект</button>
+                    <button className={`${styles.actionBtn} ${styles.actionBtnTryon}`} onClick={() => setActiveSlot('tryon')}>
+                        <img className={styles.actionBtnIcon} aria-hidden="true" src={tryOnIcon}/>
+                        <span className={styles.actionBtnText}>
+                            <span className={styles.actionBtnTextLg}>Примерить</span>
+                            <span className={styles.actionBtnTextSm}> </span>
+                            <span className={styles.actionBtnTextLg}>комплект</span>
+                        </span>
+                    </button>
+                </div>
             </div>
 
             {activeSlot && (

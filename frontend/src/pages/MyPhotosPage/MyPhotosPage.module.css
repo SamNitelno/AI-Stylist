@@ -1,7 +1,7 @@
 /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
 .pageContainer {
     inline-size: 100%;
-    block-size: calc(100vh - 82px - 102px);
+    min-block-size: calc(100vh - 82px - 102px);
     padding: 40px 80px;
     display: flex;
     flex-direction: column;
@@ -72,6 +72,19 @@
     border: 1px solid var(--Corners, #A4A4A4);
     overflow: hidden;
     background: #f0f0f0;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.photoGridItem:hover,
+.photoGridItem:focus-within {
+    transform: scale(1.02);
+}
+
+.photoGridItem:hover :global(.product-actions-overlay),
+.photoGridItem:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .photoGridImage {

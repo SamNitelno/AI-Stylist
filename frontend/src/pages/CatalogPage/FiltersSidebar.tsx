@@ -9,12 +9,22 @@ export default function FiltersSidebar() {
                 <fieldset className={styles.filterGroup}>
                     <legend className={styles.filterGroupLabel}>КАТЕГОРИИ</legend>
                     <div className={styles.checkboxList}>
-                        {['Верхняя одежда', 'Низ', 'Обувь', 'Аксессуары'].map((cat, idx) => (
-                            <label className={styles.checkboxItem} key={idx}>
-                                <input type="checkbox" name="category" defaultChecked={idx === 0} />
-                                <span className={styles.checkboxItemText}>{cat}</span>
-                            </label>
-                        ))}
+                        <label className={styles.checkboxItem}>
+                            <input type="checkbox" name="category" value="outerwear" />
+                            <span className={styles.checkboxItemText}>Верхняя одежда</span>
+                        </label>
+                        <label className={styles.checkboxItem}>
+                            <input type="checkbox" name="category" value="bottoms" defaultChecked />
+                            <span className={styles.checkboxItemText}>Низ</span>
+                        </label>
+                        <label className={styles.checkboxItem}>
+                            <input type="checkbox" name="category" value="shoes" />
+                            <span className={styles.checkboxItemText}>Обувь</span>
+                        </label>
+                        <label className={styles.checkboxItem}>
+                            <input type="checkbox" name="category" value="accessories" />
+                            <span className={styles.checkboxItemText}>Аксессуары</span>
+                        </label>
                     </div>
                 </fieldset>
 
@@ -31,16 +41,22 @@ export default function FiltersSidebar() {
                 {/* Размеры */}
                 <fieldset className={styles.filterGroup}>
                     <legend className={styles.filterGroupLabel}>РАЗМЕРЫ</legend>
-                    <div className={styles.sizeOptions}>
-                        {['38', '40', '42'].map((size, idx) => (
-                            <label
-                                className={`${styles.sizeBtn} ${idx === 1 ? styles.sizeBtnActive : ''}`}
-                                key={size}
-                            >
-                                <input type="radio" name="size" value={size} defaultChecked={idx === 1} />
-                                <span>EU {size}</span>
-                            </label>
-                        ))}
+                    <div className={styles.sizeOptions} role="radiogroup" aria-label="EU размеры">
+                        <label className={styles.sizeBtn}>
+                            <input type="radio" name="size" value="38" />
+                            <span>EU 38</span>
+                        </label>
+                        <label className={`${styles.sizeBtn} ${styles.sizeBtnActive}`}>
+                            <input type="radio" name="size" value="40" defaultChecked />
+                            <span>EU 40</span>
+                        </label>
+                        <label className={styles.sizeBtn}>
+                            <input type="radio" name="size" value="42" />
+                            <span>EU 42</span>
+                        </label>
+                    </div>
+                    <div className={styles.scrollIndicator}>
+                        <div className={styles.scrollIndicatorThumb}></div>
                     </div>
                 </fieldset>
 
@@ -59,30 +75,36 @@ export default function FiltersSidebar() {
                 {/* Цветовая палитра */}
                 <fieldset className={styles.filterGroup}>
                     <legend className={styles.filterGroupLabel}>ЦВЕТОВАЯ ПАЛИТРА</legend>
-                    <ul className={styles.colorList}>
-                        {['#0E0E0E', '#FFFFFF', '#3E2723', '#263238'].map((color, idx) => (
-                            <li
-                                key={idx}
-                                className={styles.colorListItem}
-                                style={{ backgroundColor: color }}
-                            ></li>
-                        ))}
+                    <ul className={styles.colorSwatchList}>
+                        <li><button className={styles.colorSwatch} style={{ backgroundColor: '#282828' }} aria-label="Чёрный"></button></li>
+                        <li><button className={styles.colorSwatch} style={{ backgroundColor: '#FFFFFF' }} aria-label="Белый"></button></li>
+                        <li><button className={styles.colorSwatch} style={{ backgroundColor: '#684741' }} aria-label="Коричневый"></button></li>
+                        <li><button className={styles.colorSwatch} style={{ backgroundColor: '#218DC3' }} aria-label="Синий"></button></li>
                     </ul>
+                    <div className={styles.scrollIndicator}>
+                        <div className={styles.scrollIndicatorThumb}></div>
+                    </div>
                 </fieldset>
 
                 {/* Пол */}
                 <fieldset className={styles.filterGroup}>
                     <legend className={styles.filterGroupLabel}>ПОЛ</legend>
-                    <div className={styles.genderOptions}>
-                        {['Мужской', 'Унисекс', 'Женский'].map((gender, idx) => (
-                            <label
-                                className={`${styles.genderBtn} ${idx === 1 ? styles.genderBtnActive : ''}`}
-                                key={gender}
-                            >
-                                <input type="radio" name="gender" defaultChecked={idx === 1} />
-                                <span>{gender}</span>
-                            </label>
-                        ))}
+                    <div className={styles.genderOptions} role="radiogroup" aria-label="Выбор пола">
+                        <label className={styles.genderBtn}>
+                            <input type="radio" name="gender" value="male" />
+                            <span>Мужской</span>
+                        </label>
+                        <label className={`${styles.genderBtn} ${styles.genderBtnActive}`}>
+                            <input type="radio" name="gender" value="unisex" defaultChecked />
+                            <span>Унисекс</span>
+                        </label>
+                        <label className={styles.genderBtn}>
+                            <input type="radio" name="gender" value="female" />
+                            <span>Женский</span>
+                        </label>
+                    </div>
+                    <div className={`${styles.scrollIndicator} ${styles.scrollIndicatorSmall}`}>
+                        <div className={styles.scrollIndicatorThumb}></div>
                     </div>
                 </fieldset>
 

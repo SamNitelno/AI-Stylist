@@ -38,13 +38,15 @@ export default function ProfileMenuPopup({ onLoginClick, onClose }: ProfileMenuP
 
     return (
         <div className={styles.popup}>
-            <Link
-                to="/dashboard"
+            <button
                 className={`${styles.link} ${styles.linkPrimary}`}
-                onClick={onClose}
+                onClick={() => {
+                    onClose()
+                    onLoginClick()
+                }}
             >
                 Личный кабинет
-            </Link>
+            </button>
             <button
                 className={`${styles.link} ${styles.linkSecondary}`}
                 onClick={() => {

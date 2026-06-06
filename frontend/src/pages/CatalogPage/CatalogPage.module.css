@@ -10,6 +10,7 @@
     --Purple-blue-dark: #520FEF;
     --Black: #0E0E0E;
     --Grey: rgba(14, 14, 14, 0.40);
+    --Dark-grey: rgba(14, 14, 14, 0.70);
     --Corners: #A4A4A4;
     --Text-Primary: #323233;
     --Text-Secondary: #5F5F5F;
@@ -173,7 +174,7 @@
 }
 
 .filtersTitle {
-    color: var(--Text-Primary);
+    color: var(--Black);
     font-size: 20px;
     font-family: 'Newsreader', serif;
     font-weight: 400;
@@ -195,7 +196,7 @@
 }
 
 .filterGroupLabel {
-    color: var(--Text-Secondary);
+    color: var(--Dark-grey);
     font-size: 11px;
     font-weight: 400;
     text-transform: uppercase;
@@ -215,16 +216,13 @@
     align-items: center;
     gap: 12px;
     cursor: pointer;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--Text-Primary);
 }
 
 .checkboxItem input[type="checkbox"] {
     appearance: none;
     inline-size: 16px;
     block-size: 16px;
-    border: 1px solid var(--Text-Muted);
+    border: 1px solid var(--Grey);
     border-radius: 12px;
     background: var(--White);
     flex-shrink: 0;
@@ -235,18 +233,24 @@
 
 .checkboxItem input[type="checkbox"]:checked {
     background: var(--Purple-blue);
-    border-color: var(--Purple-blue);
+    border-color: var(--Black);
 }
 
 .checkboxItem input[type="checkbox"]:checked::after {
     content: '';
     position: absolute;
-    inset-inline-start: 3px;
-    inset-block-start: 4px;
-    inline-size: 8.99px;
+    left: 3.52px;
+    top: 4.5px;
+    inline-size: 9px;
     block-size: 7px;
-    background: white;
+    background: var(--White);
     clip-path: polygon(0 50%, 40% 100%, 100% 0);
+}
+
+.checkboxItemText {
+    color: var(--Black);
+    font-size: 14px;
+    line-height: 20px;
 }
 
 /* Диапазон цен */
@@ -254,31 +258,29 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    inline-size: 251px;
+    inline-size: 251px
 }
 
 .priceInput {
-    box-sizing: border-box;
-    min-inline-size: 0;
-    flex: 1 1 0;
+    flex: 1;
     padding: 8px;
     background: var(--Backgrounds-Primary);
     border-radius: 12px;
     border: 1px solid var(--Corners);
     font-size: 14px;
-    color: var(--Input-Placeholder);
+    color: var(--Dark-grey);
     outline: none;
+    inline-size: 100%;
 }
 
 .priceInput::placeholder {
-    color: var(--Input-Placeholder);
+    color: var(--Dark-grey);
 }
 
 .priceRangeSeparator {
-    color: var(--Text-Muted);
+    color: var(--Grey);
     font-size: 16px;
     line-height: 24px;
-    flex-shrink: 0;
 }
 
 /* Размеры */
@@ -299,7 +301,7 @@
     cursor: pointer;
     font-size: 12px;
     line-height: 16px;
-    color: var(--Text-Primary);
+    color: var(--Black);
     transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
@@ -309,9 +311,30 @@
 
 .sizeBtnActive,
 .sizeBtn:has(input:checked) {
-    background: #E6DEFF;
+    background: var(--White);
     border-color: var(--Purple-blue);
-    color: var(--Purple-blue-dark);
+    color: var(--Purple-blue);
+}
+
+/* Индикатор прокрутки */
+.scrollIndicator {
+    block-size: 10px;
+    background: var(--White);
+    border-radius: 5px;
+    border: 1px solid var(--Corners);
+    overflow: hidden;
+    position: relative;
+}
+
+.scrollIndicatorSmall {
+    block-size: 5px;
+}
+
+.scrollIndicatorThumb {
+    inline-size: 60px;
+    block-size: 100%;
+    background: var(--Dark-grey);
+    border-radius: 5px;
 }
 
 /* Пол */
@@ -325,11 +348,11 @@
     padding-block: 8px;
     padding-inline: 12px;
     border-radius: 12px;
-    border: 1px solid rgba(178, 178, 177, 0.30);
+    border: 1px solid var(--Corners);
     cursor: pointer;
     font-size: 12px;
     line-height: 16px;
-    color: var(--Text-Primary);
+    color: var(--Black);
     text-align: center;
     transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -340,24 +363,32 @@
 
 .genderBtnActive,
 .genderBtn:has(input:checked) {
-    background: #E6DEFF;
+    background: var(--White);
     border-color: var(--Purple-blue);
-    color: var(--Purple-blue-dark);
+    color: var(--Purple-blue);
 }
 
 /* Цветовая палитра */
-.colorList {
+.colorSwatchList {
+    list-style: none;
     display: flex;
     gap: 8px;
-    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.colorListItem {
+.colorSwatch {
     inline-size: 24px;
     block-size: 24px;
     border-radius: 50%;
-    border: 1px solid rgba(178, 178, 177, 0.20);
+    border: 1px solid var(--Corners);
     cursor: pointer;
+    padding: 0;
+    transition: transform 0.1s;
+}
+
+.colorSwatch:hover {
+    transform: scale(1.1);
 }
 
 /* Кастомный селект */
@@ -376,7 +407,7 @@
     border: 1px solid var(--Corners);
     font-size: 14px;
     line-height: 20px;
-    color: var(--Text-Primary);
+    color: var(--Black);
     appearance: none;
     cursor: pointer;
     outline: none;
@@ -385,13 +416,13 @@
 .selectWrapper::after {
     content: '';
     position: absolute;
-    inset-inline-end: 16px;
+    inset-inline-end: 12px;
     inset-block-start: 50%;
-    transform: translateY(-50%) rotate(-45deg);
-    inline-size: 8.4px;
-    block-size: 4.2px;
-    border-inline-start: 1.57px solid #6B7280;
-    border-block-end: 1.57px solid #6B7280;
+    transform: translateY(-50%) rotate(45deg);
+    inline-size: 8px;
+    block-size: 8px;
+    border-inline-end: 1.5px solid var(--Dark-grey);
+    border-block-end: 1.5px solid var(--Dark-grey);
     pointer-events: none;
 }
 
@@ -591,7 +622,7 @@
 .btnLoadMore {
     padding-block: 16px;
     padding-inline: 48px;
-    background: #EAE8E7;
+    background: white;
     border-radius: 12px;
     border: none;
     color: var(--Text-Primary);

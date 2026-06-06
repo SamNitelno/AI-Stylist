@@ -1,4 +1,5 @@
 import styles from './DashboardPage.module.css'
+import ProductActions from '../../shared/components/ProductActions/ProductActions'
 
 const history = [
     { img: 'https://placehold.co/300x400', name: 'Джинсовая куртка', date: '8 марта' },
@@ -21,6 +22,7 @@ export default function HistorySection() {
                             <div className={styles.historyCardName}>{item.name}</div>
                             <div className={styles.historyCardDate}>{item.date}</div>
                         </div>
+                        <ProductActions variant="fitting" />
                     </div>
                 ))}
                 <div className={`${styles.historyArrow} ${styles.historyArrowLeft}`}>

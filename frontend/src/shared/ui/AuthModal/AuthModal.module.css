@@ -147,3 +147,36 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* ---------- spinner ---------- */
+.spinner {
+    inline-size: 20px;
+    block-size: 20px;
+    border: 2px solid rgba(95, 45, 251, 0.2);
+    border-block-start-color: #5F2DFB;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- confirm dialog ---------- */
+.confirmContent {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.confirmText {
+    color: var(--Black);
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    text-align: center;
+    line-height: 1.4;
+    width: 100%;
+}
