@@ -73,6 +73,19 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.tryOnCard:hover,
+.tryOnCard:focus-within {
+    transform: scale(1.02);
+}
+
+.tryOnCard:hover :global(.product-actions-overlay),
+.tryOnCard:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .tryOnImage {

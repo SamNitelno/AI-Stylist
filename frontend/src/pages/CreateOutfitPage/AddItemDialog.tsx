@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from './CreateOutfitPage.module.css'
 import catalogBlack from '@/assets/icons/CatalogBlack.svg'
 import favoritesItem from '@/assets/icons/FavoritesIconSmall.svg'
 import loadBlack from '@/assets/icons/LoadBlack.svg'
+import PhotoRequirementsDialog from './PhotoRequirementsDialog'
 
 interface AddItemDialogProps {
     onClose: () => void
@@ -10,6 +12,11 @@ interface AddItemDialogProps {
 
 export default function AddItemDialog({ onClose }: AddItemDialogProps) {
     const navigate = useNavigate()
+    const [showUpload, setShowUpload] = useState(false)
+
+    if (showUpload) {
+        return <PhotoRequirementsDialog onClose={onClose} onBack={() => setShowUpload(false)} />
+    }
 
     return (
         <div className={styles.dialogOverlay} onClick={onClose}>
@@ -35,7 +42,7 @@ export default function AddItemDialog({ onClose }: AddItemDialogProps) {
                         </button>
                     </li>
                     <li className={styles.dialogOption}>
-                        <button className={styles.dialogOptionBtn} type="button">
+                        <button className={styles.dialogOptionBtn} type="button" onClick={() => setShowUpload(true)}>
                             <img className={styles.dialogOptionIcon} src={loadBlack} alt="" />
                             <span className={styles.dialogOptionText}>
                                 <span className={styles.dialogOptionLabel}>Загрузить свою вещь</span>

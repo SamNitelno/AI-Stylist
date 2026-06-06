@@ -1,4 +1,5 @@
 import styles from './DashboardPage.module.css'
+import ProductActions from '../../shared/components/ProductActions/ProductActions'
 
 const outfits = [
     'https://placehold.co/240x320',
@@ -21,6 +22,7 @@ export default function OutfitsSection() {
                         <div className={styles.outfitsItem} key={idx}>
                             <img className={styles.outfitsItemImg} src={src} alt={`Комплект ${idx + 1}`} />
                             <div className={styles.outfitsItemLabel}>Комплект</div>
+                            <ProductActions />
                         </div>
                     ))}
                     <div className={`${styles.outfitsArrow} ${styles.outfitsArrowRight}`}>

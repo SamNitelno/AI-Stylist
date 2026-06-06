@@ -1,7 +1,7 @@
 /* ===== КОНТЕЙНЕР СТРАНИЦЫ ===== */
 .pageContainer {
     inline-size: 100%;
-    block-size: calc(100vh - 82px - 102px);
+    min-block-size: calc(100vh - 82px - 102px);
     padding-block: 40px;
     padding-inline: 80px;
     display: flex;
@@ -75,6 +75,18 @@
     border: 1px solid var(--Corners, #A4A4A4);
     overflow: hidden;
     background: #f0f0f0;
+    transition: transform 0.2s;
+}
+
+.clothingCard:hover,
+.clothingCard:focus-within {
+    transform: scale(1.02);
+}
+
+.clothingCard:hover :global(.product-actions-overlay),
+.clothingCard:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .clothingCardImage {

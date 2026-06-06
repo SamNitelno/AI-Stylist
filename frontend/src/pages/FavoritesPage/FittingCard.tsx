@@ -1,5 +1,6 @@
 import styles from './FavoritesPage.module.css'
 import heartIconSmall from "@/assets/icons/FavoritesIconSmall.svg";
+import ProductActions from '../../shared/components/ProductActions/ProductActions'
 
 interface FittingCardProps {
     image: string
@@ -19,6 +20,7 @@ export default function FittingCard({ image, name, date }: FittingCardProps) {
                 <span className={styles.fittingCardName}>{name}</span>
                 <time className={styles.fittingCardDate} dateTime="2026-03-08">{date}</time>
             </div>
+            <ProductActions variant="fitting" />
         </li>
     )
 }

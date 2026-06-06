@@ -73,6 +73,18 @@
     border: 1px solid var(--Corners, #A4A4A4);
     overflow: hidden;
     background: #f0f0f0;
+    transition: transform 0.2s;
+}
+
+.outfitCard:hover,
+.outfitCard:focus-within {
+    transform: scale(1.02);
+}
+
+.outfitCard:hover :global(.product-actions-overlay),
+.outfitCard:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .outfitCardImage {

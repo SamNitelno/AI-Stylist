@@ -1,0 +1,54 @@
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 2;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0 16px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 25px;
+    block-size: 24px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--White, #FFFFFF);
+    background: #1A1A1A;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btnDelete {
+    inline-size: 210px;
+    padding: 5px 15px;
+    background: linear-gradient(0deg, rgba(14, 14, 14, 0.40) 0%, rgba(14, 14, 14, 0.40) 100%), #FF0000;
+}
+
+.btnIcon {
+    flex-shrink: 0;
+    inline-size: 14px;
+    block-size: 14px;
+}

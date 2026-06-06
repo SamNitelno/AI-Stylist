@@ -1,5 +1,6 @@
 import styles from './FavoritesPage.module.css'
 import heartIconSmall from "@/assets/icons/FavoritesIconSmall.svg";
+import ProductActions from '../../shared/components/ProductActions/ProductActions'
 
 interface OutfitCardProps {
     image: string
@@ -16,6 +17,7 @@ export default function OutfitCard({ image, tag }: OutfitCardProps) {
                     <img src={heartIconSmall} alt="Like" className={styles.favoriteBtnIcon} />
                 </button>
             </div>
+            <ProductActions />
         </li>
     )
 }

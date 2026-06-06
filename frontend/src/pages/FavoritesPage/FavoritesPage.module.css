@@ -128,6 +128,18 @@
     border: 1px solid var(--Corners);
     overflow: hidden;
     background: var(--Backgrounds-Primary);
+    transition: transform 0.2s;
+}
+
+.clothingCard:hover,
+.clothingCard:focus-within {
+    transform: scale(1.02);
+}
+
+.clothingCard:hover :global(.product-actions-overlay),
+.clothingCard:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .clothingCardImage {
@@ -172,6 +184,18 @@
     justify-content: space-between;
     padding: 15px;
     align-items: flex-start;
+    transition: transform 0.2s;
+}
+
+.outfitCard:hover,
+.outfitCard:focus-within {
+    transform: scale(1.02);
+}
+
+.outfitCard:hover :global(.product-actions-overlay),
+.outfitCard:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .outfitCardBg {
@@ -212,6 +236,19 @@
     border: 1px solid var(--Corners);
     overflow: hidden;
     background: var(--Backgrounds-Primary);
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.fittingCard:hover,
+.fittingCard:focus-within {
+    transform: scale(1.02);
+}
+
+.fittingCard:hover :global(.product-actions-overlay),
+.fittingCard:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .fittingCardImage {
@@ -275,6 +312,12 @@
     border: 2px solid var(--Corners);
     border-radius: 20px;
     background: var(--Backgrounds-Primary);
+    transition: transform 0.2s;
+}
+
+.addCard:hover,
+.addCard:focus-within {
+    transform: scale(1.02);
 }
 
 .addCardBtn {

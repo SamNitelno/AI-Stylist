@@ -211,7 +211,7 @@
 .statCard {
     max-inline-size: 300px;
     inline-size: calc(100% / 4 - 20px);
-    block-size: 225px;
+    aspect-ratio: 1 / 1;
     padding-block: 20px;
     padding-inline: 20px;
     position: relative;
@@ -454,7 +454,7 @@
     flex-direction: column;
     flex-wrap: wrap;
     gap: 30px;
-    overflow: hidden;
+    overflow: visible;
     inline-size: 100%;
 }
 
@@ -493,9 +493,8 @@
     /*justify-content: space-between;*/
     inline-size: 100%;
     min-block-size: 267px;
-    max-block-size: 400px;
     gap: 25px;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .galleryItem {
@@ -509,14 +508,33 @@
 
 .photoGalleryItem {
     flex: 1 1 0;
-    /*inline-size: calc(100% / 4 - 75px / 4);*/
     max-inline-size: 300px;
     min-inline-size: 100px;
-    /*block-size: 100%;*/
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
-    object-fit: cover;
+    overflow: auto;
     flex-shrink: 0;
+    position: relative;
+    transition: transform 0.2s;
+    aspect-ratio: 3 / 4;
+}
+
+.photoGalleryItem:hover,
+.photoGalleryItem:focus-within {
+    transform: scale(1.02);
+}
+
+.photoGalleryItem:hover :global(.product-actions-overlay),
+.photoGalleryItem:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.photoGalleryItemImg {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .galleryAdd {
@@ -536,6 +554,12 @@
     overflow: hidden;
     flex-shrink: 0;
     cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.galleryAdd:hover,
+.galleryAdd:focus-within {
+    transform: scale(1.02);
 }
 
 .galleryAddPhoto {
@@ -556,6 +580,12 @@
     overflow: hidden;
     flex-shrink: 0;
     cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.galleryAddPhoto:hover,
+.galleryAddPhoto:focus-within {
+    transform: scale(1.02);
 }
 
 .galleryAddIcon {
@@ -600,17 +630,15 @@
     /*justify-content: space-between;*/
     inline-size: 100%;
     min-block-size: 200px;
-    max-block-size: 320px;
     gap: 25px;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .wardrobeItem {
     flex: 1 1 150px;
     /*min-inline-size: 150px;*/
     max-inline-size: 240px;
-    min-block-size: 200px;
-    max-block-size: 320px;
+    aspect-ratio: 3 / 4;
     position: relative;
     border-radius: 20px;
     outline: 1px solid var(--Corners, #A4A4A4);
@@ -620,6 +648,18 @@
     flex-direction: column;
     align-items: flex-start;
     flex-shrink: 1;
+    transition: transform 0.2s;
+}
+
+.wardrobeItem:hover,
+.wardrobeItem:focus-within {
+    transform: scale(1.02);
+}
+
+.wardrobeItem:hover :global(.product-actions-overlay),
+.wardrobeItem:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .wardrobeItemImg {
@@ -665,17 +705,22 @@
     overflow: hidden;
     flex-shrink: 1;
     cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.galleryAddWardrobe:hover,
+.galleryAddWardrobe:focus-within {
+    transform: scale(1.02);
 }
 
 /* Комплекты с каруселью */
 .outfitsGallery {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     align-items: stretch;
     /*justify-content: space-between;*/
     inline-size: 100%;
     min-block-size: 200px;
-    max-block-size: 330px;
 }
 
 .outfitsItem {
@@ -690,12 +735,24 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    transition: transform 0.2s;
+    aspect-ratio: 3 / 4;
+}
+
+.outfitsItem:hover,
+.outfitsItem:focus-within {
+    transform: scale(1.02);
+}
+
+.outfitsItem:hover :global(.product-actions-overlay),
+.outfitsItem:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .outfitsItemImg {
-    flex: 1 1 0;
-    /*min-inline-size: 150px;*/
-    min-block-size: 200px;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
 }
 
@@ -770,8 +827,8 @@
     /*justify-content: space-between;*/
     inline-size: 100%;
     min-block-size: 267px;
-    max-block-size: 400px;
     gap: 25px;
+    overflow: visible;
 }
 
 .historyCard {
@@ -786,12 +843,25 @@
     flex-direction: column;
     align-items: center;
     flex-shrink: 0;
+    position: relative;
+    transition: transform 0.2s;
+    aspect-ratio: 3 / 4;
+}
+
+.historyCard:hover,
+.historyCard:focus-within {
+    transform: scale(1.02);
+}
+
+.historyCard:hover :global(.product-actions-overlay),
+.historyCard:focus-within :global(.product-actions-overlay) {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .historyCardImg {
     inline-size: 100%;
-    /*min-block-size: 267px;*/
-    max-block-size: 400px;
+    block-size: 100%;
     object-fit: cover;
 }
 

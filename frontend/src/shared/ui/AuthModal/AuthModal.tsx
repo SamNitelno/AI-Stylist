@@ -17,8 +17,8 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     const [password, setPassword] = useState('')
     const [confirmPassword, setConfirmPassword] = useState('')
     const [error, setError] = useState('')
-    const [successMessage, setSuccessMessage] = useState('')
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [showConfirmDialog, setShowConfirmDialog] = useState(false)
     const modalRef = useRef<HTMLDivElement>(null)
     const prevOpenRef = useRef(isOpen)
 
@@ -28,7 +28,6 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
         setPassword('')
         setConfirmPassword('')
         setError('')
-        setSuccessMessage('')
         setMode('login')
     }
     if (!isOpen && prevOpenRef.current) {
@@ -55,7 +54,6 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
         setError('')
-        setSuccessMessage('')
         setIsSubmitting(true)
 
         try {
@@ -68,8 +66,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                     return
                 }
                 await register({ email, password })
-                setSuccessMessage('Регистрация прошла успешно! Проверьте почту для подтверждения.')
-                setMode('login')
+                setShowConfirmDialog(true)
             }
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Произошла ошибка')
@@ -78,12 +75,32 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
         }
     }
 
+    function handleConfirmClose() {
+        setShowConfirmDialog(false)
+        setMode('login')
+    }
+
     if (!isOpen) return null
 
     return (
         <div className={styles.overlay}>
             <div ref={modalRef} className={styles.modal}>
-                {mode === 'login' ? (
+                {showConfirmDialog ? (
+                    <div className={styles.confirmContent}>
+                        <h2 className={styles.title}>Подтверждение регистрации</h2>
+                        <p className={styles.confirmText}>
+                            На вашу почту отправлено письмо для подтверждения регистрации.
+                            Пожалуйста, проверьте почтовый ящик.
+                        </p>
+                        <button
+                            type="button"
+                            className={styles.submitBtn}
+                            onClick={handleConfirmClose}
+                        >
+                            Хорошо
+                        </button>
+                    </div>
+                ) : mode === 'login' ? (
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <h2 className={styles.title}>Введите ваш логин и пароль</h2>
                         <div className={styles.field}>
@@ -109,12 +126,12 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                         </div>
                         {error && <p className={styles.error}>{error}</p>}
                         <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
-                            {isSubmitting ? 'Вход...' : 'Войти'}
+                            {isSubmitting ? <span className={styles.spinner} /> : 'Войти'}
                         </button>
                         <button
                             type="button"
                             className={styles.switchLink}
-                            onClick={() => { setMode('register'); setError(''); setSuccessMessage('') }}
+                            onClick={() => { setMode('register'); setError('') }}
                         >
                             Ещё не зарегистрированы?
                         </button>
@@ -153,9 +170,8 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                             />
                         </div>
                         {error && <p className={styles.error}>{error}</p>}
-                        {successMessage && <p className={styles.success}>{successMessage}</p>}
                         <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
-                            {isSubmitting ? 'Регистрация...' : 'Зарегистрироваться'}
+                            {isSubmitting ? <span className={styles.spinner} /> : 'Зарегистрироваться'}
                         </button>
                         <div className={styles.socialBlock}>
                             <button type="button" className={styles.socialBtn}>
@@ -174,7 +190,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                         <button
                             type="button"
                             className={styles.switchLink}
-                            onClick={() => { setMode('login'); setError(''); setSuccessMessage('') }}
+                            onClick={() => { setMode('login'); setError('') }}
                         >
                             Уже есть аккаунт? Войти
                         </button>
