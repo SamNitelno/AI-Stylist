@@ -24,6 +24,16 @@ export default defineConfig({
                 target: 'http://localhost:8000',
                 changeOrigin: true,
             },
+            '/api/try-on': {
+                target: 'http://localhost:8002',
+                changeOrigin: true,
+                rewrite: (path) => path.replace(/^\/api\/try-on/, '/api/v1'),
+            },
+            '/api/media': {
+                target: 'http://localhost:8006',
+                changeOrigin: true,
+                rewrite: (path) => path.replace(/^\/api\/media/, '/api/v1'),
+            },
         },
     },
 })

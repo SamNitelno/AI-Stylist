@@ -8,14 +8,21 @@ import PhotoRequirementsDialog from './PhotoRequirementsDialog'
 
 interface AddItemDialogProps {
     onClose: () => void
+    onItemSelect?: (url: string) => void
 }
 
-export default function AddItemDialog({ onClose }: AddItemDialogProps) {
+export default function AddItemDialog({ onClose, onItemSelect }: AddItemDialogProps) {
     const navigate = useNavigate()
     const [showUpload, setShowUpload] = useState(false)
 
     if (showUpload) {
-        return <PhotoRequirementsDialog onClose={onClose} onBack={() => setShowUpload(false)} />
+        return (
+            <PhotoRequirementsDialog
+                onClose={onClose}
+                onBack={() => setShowUpload(false)}
+                onItemSelect={(url) => { onItemSelect?.(url); onClose() }}
+            />
+        )
     }
 
     return (
