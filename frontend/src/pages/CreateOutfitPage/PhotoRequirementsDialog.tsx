@@ -1,13 +1,40 @@
-import { useRef } from 'react'
+import { useState, useRef } from 'react'
 import styles from './CreateOutfitPage.module.css'
+import { uploadImage } from '../../shared/api/tryOn'
 
 interface PhotoRequirementsDialogProps {
     onClose: () => void
     onBack: () => void
+    onItemSelect: (url: string) => void
+    entityType?: string
 }
 
-export default function PhotoRequirementsDialog({ onClose, onBack }: PhotoRequirementsDialogProps) {
+export default function PhotoRequirementsDialog({
+    onClose,
+    onBack,
+    onItemSelect,
+    entityType = 'item_image',
+}: PhotoRequirementsDialogProps) {
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
     const fileInputRef = useRef<HTMLInputElement>(null)
+
+    async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0]
+        if (!file) return
+
+        setLoading(true)
+        setError('')
+
+        try {
+            const result = await uploadImage(file, entityType, 1)
+            onItemSelect(result.url)
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Ошибка загрузки')
+        } finally {
+            setLoading(false)
+        }
+    }
 
     return (
         <div className={styles.dialogOverlay} onClick={onClose}>
@@ -51,16 +78,19 @@ export default function PhotoRequirementsDialog({ onClose, onBack }: PhotoRequir
                     </ul>
                 </div>
 
+                {error && <p className={styles.photoReqError}>{error}</p>}
+
                 <div className={styles.photoReqActions}>
-                    <button type="button" className={styles.btnCancel} onClick={onBack}>Отмена</button>
-                    <button type="button" className={styles.btnUpload} onClick={() => fileInputRef.current?.click()}>
-                        Загрузить фото
+                    <button type="button" className={styles.btnCancel} onClick={onBack} disabled={loading}>Отмена</button>
+                    <button type="button" className={styles.btnUpload} onClick={() => fileInputRef.current?.click()} disabled={loading}>
+                        {loading ? 'Загрузка...' : 'Загрузить фото'}
                     </button>
                     <input
                         ref={fileInputRef}
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         className={styles.visuallyHidden}
+                        onChange={handleFileChange}
                     />
                 </div>
             </div>
