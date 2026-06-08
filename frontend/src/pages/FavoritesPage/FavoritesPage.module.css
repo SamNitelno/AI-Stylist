@@ -95,7 +95,7 @@
 }
 
 .tabBtnActive {
-    background: #e6e6e6;
+    background: var(--Grey);
 }
 
 /* ---------- секции избранного ---------- */

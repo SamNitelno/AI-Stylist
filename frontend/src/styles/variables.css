@@ -11,4 +11,35 @@
     --Grays-Black: black;
     --Black: #0E0E0E;
     --Grey: rgba(14, 14, 14, 0.40);
+    --Red: #FF0000;
+    --Pink: #FFC4D5;
+    --Blue-accent: #0093FE;
+    --Purple-accent: #CD29EE;
+    --Green-accent: #42D685;
+    --Dark-grey: #FFFFFF;
+    --Always-white: #FFFFFF;
+    --Always-black: #0E0E0E;
+    --Icon-bg: #E6DEFF;
+}
+
+[data-theme="dark"] {
+    --Backgrounds-Secondary: #000000;
+    --White: #282828;
+    --Purple-blue: #8B6DF6;
+    --Grays-Gray-2: #AEAEB2;
+    --Backgrounds-Primary: #282828;
+    --Corners: #48484A;
+    --Grays-Gray: #8E8E93;
+    --Labels---Vibrant-Primary: #F2F2F7;
+    --Grays-White: #000000;
+    --Grays-Black: #FFFFFF;
+    --Black: #FFFFFF;
+    --Grey: rgba(255, 255, 255, 0.40);
+    --Red: #FF0000;
+    --Pink: #FFC4D5;
+    --Blue-accent: #0093FE;
+    --Purple-accent: #CD29EE;
+    --Green-accent: #42D685;
+    --Dark-grey: #0A0A0A;
+    --Icon-bg: rgba(139, 109, 246, 0.20);
 }

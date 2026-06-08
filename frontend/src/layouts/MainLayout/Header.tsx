@@ -2,8 +2,11 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import styles from './styles.module.css'
 import accountIcon from '@/assets/icons/AccountIcon.svg'
+import moonIcon from '@/assets/icons/Moon.svg'
+import sunIcon from '@/assets/icons/Sun.svg'
 import ProfileMenuPopup from './ProfileMenuPopup/ProfileMenupopup.tsx'
 import { useAuth } from '@/shared/hooks/useAuth'
+import { useTheme } from '@/contexts/ThemeContext'
 
 const NAV_ITEMS = [
     { to: '/catalog', label: 'КАТАЛОГ' },
@@ -21,6 +24,7 @@ export default function Header({ onLoginClick }: HeaderProps) {
     const { pathname } = useLocation()
     const isHome = pathname === '/'
     const { isAuthenticated } = useAuth()
+    const { theme, toggleTheme } = useTheme()
     const profileRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
@@ -73,6 +77,13 @@ export default function Header({ onLoginClick }: HeaderProps) {
                         </svg>
                     </Link>
                 )}
+                <button
+                    className={styles.themeToggle}
+                    onClick={toggleTheme}
+                    aria-label={theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}
+                >
+                    <img src={theme === 'light' ? moonIcon : sunIcon} alt="" />
+                </button>
                 <div ref={profileRef} className={`${styles.headerIcon} ${styles.profileIcon}`}>
                     <button
                         className={styles.profileButton}

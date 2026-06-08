@@ -139,5 +139,5 @@
 }
 
 .pro .planTitle {
-    color: #fff;
+    color: var(--Always-white);
 }

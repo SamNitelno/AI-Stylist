@@ -71,7 +71,7 @@
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
     overflow: hidden;
-    background: #f0f0f0;
+    background: var(--White);
     position: relative;
     transition: transform 0.2s;
 }

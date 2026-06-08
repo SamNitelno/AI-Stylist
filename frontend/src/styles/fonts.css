@@ -1,0 +1,27 @@
+@font-face {
+    font-family: 'Manrope';
+    src: url('../assets/fonts/Manrope/Manrope-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Newsreader';
+    src: url('../assets/fonts/Newsreader/Newsreader-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 100 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Newsreader';
+    src: url('../assets/fonts/Newsreader/Newsreader-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 100 800;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Sofia Sans';
+    src: url('../assets/fonts/Sofia_Sans/SofiaSans-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}

@@ -166,7 +166,7 @@ export default function OutfitBuilder() {
         <>
             <div
                 className={styles.outfitBuilder}
-                style={{ backgroundImage: `url(${userImage || bodyImage})` }}
+                style={{ backgroundImage: `url(${bodyImage})` }}
             >
                 {SLOTS.slice(0, 1).map((slot) => (
                     slotItems[slot.key] ? (
@@ -227,26 +227,27 @@ export default function OutfitBuilder() {
                     )
                 ))}
 
-                {/* Загрузка фото пользователя */}
-                <div className={styles.userPhotoArea}>
+                {/* Моё фото — под Аксессуар 2, на уровне Обувь */}
+                <div className={styles.userPhotoSlot}>
                     {userImage ? (
-                        <button className={styles.userPhotoBtn} onClick={() => { setUserImage(null) }}>
-                            Удалить фото
-                        </button>
+                        <div
+                            className={styles.filledSlot}
+                            style={{ backgroundImage: `url("${userImage}")` }}
+                            onClick={() => setUserImage(null)}
+                        />
                     ) : (
-                        <>
-                            <button className={styles.userPhotoBtn} onClick={() => fileInputRef.current?.click()}>
-                                Загрузить своё фото
-                            </button>
-                            <input
-                                ref={fileInputRef}
-                                type="file"
-                                accept="image/jpeg,image/png,image/webp"
-                                className={styles.visuallyHidden}
-                                onChange={handleUserPhotoUpload}
-                            />
-                        </>
+                        <button className={styles.outfitSlot} onClick={() => fileInputRef.current?.click()}>
+                            <span className={styles.slotIcon} />
+                            <span className={styles.slotLabel}>Моё фото</span>
+                        </button>
                     )}
+                    <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className={styles.visuallyHidden}
+                        onChange={handleUserPhotoUpload}
+                    />
                 </div>
 
                 {/* Кнопки действий */}
