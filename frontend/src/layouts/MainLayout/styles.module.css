@@ -26,7 +26,7 @@
     inline-size: 100%;
     padding-block: 24px;
     padding-inline: 48px;
-    background: var(--White);
+    background: var(--Dark-grey);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -61,7 +61,7 @@
     left: 0;
     inline-size: 100%;
     block-size: 2px;
-    background: black;
+    background: var(--Black);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.2s;
@@ -82,7 +82,7 @@
 }
 
 .headerLogoPlain::after {
-    background: black;
+    background: var(--Black);
 }
 
 .headerLogoPart {
@@ -96,7 +96,7 @@
     color: var(--Purple-blue);
 }
 .headerLogoPartDark {
-    color: black;
+    color: var(--Grays-Black);
 }
 
 .headerNav {
@@ -106,7 +106,7 @@
 }
 
 .headerNavItem {
-    color: rgba(14, 14, 14, 0.60);
+    color: var(--Grey);
     font-size: 11px;
     font-family: 'Manrope', sans-serif;
     font-weight: 700;
@@ -137,7 +137,7 @@
     left: 0;
     inline-size: 100%;
     block-size: 2px;
-    background: black;
+    background: var(--Black);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.2s;
@@ -171,11 +171,11 @@
     padding-block: 8px;
     padding-inline: 16px;
     border-radius: 6px;
-    outline: 1px solid #5F2DFB;
+    outline: 1px solid var(--Purple-blue);
     outline-offset: -1px;
     background: transparent;
     border: none;
-    color: #5F2DFB;
+    color: var(--Purple-blue);
     font-size: 11px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -208,7 +208,7 @@
     left: 16px;
     inline-size: calc(100% - 32px);
     block-size: 1px;
-    background: #5F2DFB;
+    background: var(--Purple-blue);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.2s;
@@ -224,9 +224,9 @@
 }
 
 .headerOutfitBtnActive {
-    background: #5F2DFB;
+    background: var(--Purple-blue);
     color: var(--White);
-    outline-color: #5F2DFB;
+    outline-color: var(--Purple-blue);
 }
 
 .headerOutfitBtnActive::after {
@@ -245,7 +245,7 @@
 }
 
 .headerIconFavorites {
-    color: black;
+    color: var(--Grays-Black);
     transition: transform 0.2s;
 }
 
@@ -278,7 +278,7 @@
     inline-size: 100%;
     padding-block: 20px;
     padding-inline: 40px;
-    background: var(--Backgrounds-Primary, white);
+    background: var(--Dark-grey);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -327,6 +327,30 @@
     opacity: 0.7;
 }
 
+.themeToggle {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 32px;
+    block-size: 32px;
+    margin-inline-start: 24px;
+    transition: transform 0.2s;
+}
+
+.themeToggle:hover,
+.themeToggle:focus-visible {
+    transform: scale(1.1);
+}
+
+.themeToggle:active {
+    transform: scale(1.2);
+    transition-duration: 0.05s;
+}
+
 .profileButton {
     background: none;
     border: none;
@@ -351,6 +375,15 @@
 .profileIcon {
     position: relative;
     z-index: 10;
+}
+
+[data-theme="dark"] .headerNavItem {
+    color: var(--Grays-Black);
+}
+
+[data-theme="dark"] .profileButton img,
+[data-theme="dark"] .themeToggle img {
+    filter: brightness(0) invert(1);
 }
 
 @media (max-width: 890px) {

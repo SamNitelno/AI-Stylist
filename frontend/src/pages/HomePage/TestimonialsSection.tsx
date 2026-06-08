@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion'
 import styles from './HomePage.module.css'
+import elenaM from '@/assets/images/ElenaM.png'
+import julianV from '@/assets/images/JulianV.png'
+import sashaK from '@/assets/images/SahaK.png'
 
 interface Testimonial {
     avatar: string
@@ -10,19 +13,19 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
     {
-        avatar: 'https://placehold.co/64x64',
+        avatar: elenaM,
         name: 'ЕЛЕНА МОРЕТТИ',
         role: 'КРЕАТИВНЫЙ ДИРЕКТОР, МИЛАН',
         text: '«Нейронная примерка предложила такие сочетания, которые я бы никогда не решилась попробовать сама, но они ощущались более моим стилем, чем что-либо еще».',
     },
     {
-        avatar: 'https://placehold.co/64x64',
+        avatar: julianV,
         name: 'ДЖУЛИАН ВЭНС',
         role: 'АРХИТЕКТОР, НЬЮ-ЙОРК',
         text: '«Наконец-то цифровой гардероб, который не похож на таблицу. Это похоже на галерею моих собственных возможностей».',
     },
     {
-        avatar: 'https://placehold.co/64x64',
+        avatar: sashaK,
         name: 'САША К.',
         role: 'СТИЛИСТ, ЛОНДОН',
         text: '«Это полностью изменило мой подход к покупкам. Теперь я покупаю только то, что вписывается в созданный ИИ мудборд».',

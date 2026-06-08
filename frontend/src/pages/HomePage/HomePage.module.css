@@ -49,7 +49,7 @@
 }
 
 .heroTitleLine {
-    color: #0E0E0E;
+    color: var(--Black);
     font-size: 100px;
     font-family: 'Newsreader', serif;
     font-weight: 400;
@@ -64,7 +64,7 @@
 }
 
 .heroSubtitle {
-    color: #5F5F5F;
+    color: var(--Grays-Gray);
     font-size: 20px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -82,7 +82,7 @@
     padding-block: 20px;
     padding-inline: 40px;
     position: relative;
-    background: #5F2DFB;
+    background: var(--Purple-blue);
     border-radius: 12px;
     border: none;
     cursor: pointer;
@@ -103,7 +103,7 @@
 }
 
 .heroCtaText {
-    color: #FBF6FF;
+    color: var(--Always-white);
     font-size: 16px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -113,7 +113,7 @@
 
 .heroLink {
     margin-inline-start: 24px;
-    color: #5F2DFB;
+    color: var(--Purple-blue);
     font-size: 16px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -166,7 +166,7 @@
 }
 
 .methodologyLabel {
-    color: #5F2DFB;
+    color: var(--Purple-blue);
     font-size: 10px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -176,7 +176,7 @@
 }
 
 .methodologyTitle {
-    color: #0E0E0E;
+    color: var(--Black);
     font-size: 60px;
     font-family: 'Newsreader', serif;
     font-weight: 400;
@@ -192,7 +192,7 @@
 .methodologyCard {
     flex: 1;
     padding: 48px;
-    background: white;
+    background: var(--White);
     border-radius: 12px;
     outline: 1px solid rgba(178, 178, 177, 0.10);
     outline-offset: -1px;
@@ -204,7 +204,7 @@
 .methodologyCardIcon {
     inline-size: 48px;
     block-size: 48px;
-    background: #E6DEFF;
+    background: var(--Icon-bg);
     border-radius: 9999px;
     display: flex;
     justify-content: center;
@@ -212,7 +212,7 @@
 }
 
 .methodologyCardIconShape {
-    background: #520FEF;
+    background: var(--Purple-blue);
 }
 .upload {
     inline-size: 22px;
@@ -229,7 +229,7 @@
 
 .methodologyCardTitle {
     padding-block-start: 16px;
-    color: #0E0E0E;
+    color: var(--Black);
     font-size: 20px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -237,7 +237,7 @@
 }
 
 .methodologyCardText {
-    color: #5F5F5F;
+    color: var(--Grays-Gray);
     font-size: 16px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -263,7 +263,7 @@
 .galleryItem {
     border-radius: 12px;
     overflow: hidden;
-    background: #EAE8E7;
+    background: var(--White);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -318,7 +318,7 @@
 }
 
 .galleryOverlayTitle {
-    color: #FBF6FF;
+    color: var(--Always-white);
     font-size: 36px;
     font-family: 'Newsreader', serif;
     font-style: italic;
@@ -328,7 +328,7 @@
 
 .galleryOverlaySub {
     padding-block-start: 8px;
-    color: rgba(251, 246, 255, 0.80);
+    color: var(--Always-white);
     font-size: 16px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -337,9 +337,9 @@
 
 .galleryQuote {
     padding: 48px;
-    background: rgba(230, 222, 255, 0.20);
+    background: var(--White);
     border-radius: 12px;
-    outline: 1px solid rgba(95, 45, 251, 0.05);
+    outline: 1px solid var(--Corners);
     outline-offset: -1px;
     display: flex;
     flex-direction: column;
@@ -352,7 +352,7 @@
 
 .galleryQuoteText {
     text-align: center;
-    color: #0E0E0E;
+    color: var(--Black);
     font-size: 48px;
     font-family: 'Newsreader', serif;
     font-style: italic;
@@ -361,7 +361,7 @@
 }
 
 .galleryQuoteSource {
-    color: #5F2DFB;
+    color: var(--Purple-blue);
     font-size: 12px;
     font-family: 'Manrope', sans-serif;
     font-weight: 700;
@@ -389,7 +389,7 @@
 }
 
 .testimonialsTitle {
-    color: #0E0E0E;
+    color: var(--Black);
     font-size: 72px;
     font-family: 'Newsreader', serif;
     font-weight: 400;
@@ -398,7 +398,7 @@
 }
 
 .testimonialsSubtitle {
-    color: #5F5F5F;
+    color: var(--Grays-Gray);
     font-size: 16px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -436,7 +436,7 @@
 }
 
 .testimonialText {
-    color: #0E0E0E;
+    color: var(--Black);
     font-size: 24px;
     font-family: 'Newsreader', serif;
     font-style: italic;
@@ -451,7 +451,7 @@
 }
 
 .testimonialName {
-    color: #0E0E0E;
+    color: var(--Black);
     font-size: 12px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -461,7 +461,7 @@
 }
 
 .testimonialRole {
-    color: #5F5F5F;
+    color: var(--Grays-Gray);
     font-size: 11px;
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
@@ -475,7 +475,7 @@
     inline-size: 100vw;
     padding-block: 128px;
     padding-inline: 48px;
-    background: #0E0E0E;
+    background: var(--Always-black);
 }
 
 .ctaInner {
@@ -489,7 +489,7 @@
 }
 
 .ctaTitle {
-    color: #FCF9F8;
+    color: var(--Always-white);
     font-size: 96px;
     font-family: 'Newsreader', serif;
     font-style: italic;
@@ -501,10 +501,10 @@
 .ctaButton {
     padding-block: 24px;
     padding-inline: 48px;
-    background: #5F2DFB;
+    background: var(--Purple-blue);
     border-radius: 12px;
     border: none;
-    color: #FBF6FF;
+    color: var(--Always-white);
     font-size: 24px;
     font-family: 'Manrope', sans-serif;
     font-weight: 700;

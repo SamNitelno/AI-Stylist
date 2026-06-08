@@ -1,5 +1,4 @@
 /* Подключение шрифтов */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Newsreader:ital,wght@0,400;1,400&family=Sofia+Sans:wght@500&display=swap');
 
 /* Переменные дизайн-системы */
 :root {
@@ -68,7 +67,7 @@
 .navLink {
     display: inline-flex;
     align-items: center;
-    color: rgba(14, 14, 14, 0.60);
+    color: var(--Grey);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -133,7 +132,7 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    background-color: #000;
+    background-color: var(--Black);
 }
 
 .iconNotifications {
@@ -297,7 +296,7 @@
     padding-block: 8px;
     padding-inline: 23px;
     border-radius: 12px;
-    border: 1px solid #8E8E93;
+    border: 1px solid var(--Grays-Gray);
     cursor: pointer;
     font-size: 12px;
     line-height: 16px;
@@ -515,7 +514,7 @@
 
 .productCardImageWrapper {
     position: relative;
-    background: #EAE8E7;
+    background: var(--White);
     border-radius: 8px 8px 0 0;
     overflow: hidden;
 }
@@ -622,7 +621,7 @@
 .btnLoadMore {
     padding-block: 16px;
     padding-inline: 48px;
-    background: white;
+    background: var(--Backgrounds-Primary);
     border-radius: 12px;
     border: none;
     color: var(--Text-Primary);
@@ -636,7 +635,7 @@
 }
 
 .btnLoadMore:hover {
-    background: #dcd9d8;
+    background: var(--Grey);
 }
 
 /* ------------- FOOTER ------------- */

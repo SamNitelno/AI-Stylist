@@ -93,13 +93,14 @@
     background: var(--White, #ffffff);
     border-radius: 20px;
     border: 1px solid var(--Corners, #A4A4A4);
-    background-size: cover;
-    background-position: center;
+    background-size: 40%;
+    background-position: center 30%;
     background-repeat: no-repeat;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 30px;
+    position: relative;
 }
 
 /* ===== СЛОТ ОДЕЖДЫ ===== */
@@ -497,11 +498,7 @@
 }
 
 .dialogOptionDesc {
-    color: var(--Dark-grey, rgba(14, 14, 14, 0.70));
-    font-size: 12px;
-    font-family: 'Newsreader', serif;
-    font-weight: 400;
-    line-height: 1.3;
+    color: var(--Grays-Gray);
 }
 
 .dialogOptionDesc strong {
@@ -537,7 +534,7 @@
 .photoReqIntro {
     font-size: 14px;
     font-weight: 300;
-    color: var(--Dark-grey, rgba(14, 14, 14, 0.70));
+    color: var(--Grays-Gray);
     font-family: 'Newsreader', serif;
     line-height: 1.5;
 }
@@ -576,7 +573,7 @@
 .requirementsListNote {
     font-size: 14px;
     font-weight: 300;
-    color: var(--Dark-grey, rgba(14, 14, 14, 0.70));
+    color: var(--Grays-Gray);
     margin-top: 4px;
     display: block;
     font-family: 'Newsreader', serif;
@@ -709,34 +706,11 @@
     transition-duration: 0.05s;
 }
 
-/* ===== ЗАГРУЗКА ФОТО ПОЛЬЗОВАТЕЛЯ ===== */
-.userPhotoArea {
-    display: flex;
-    justify-content: center;
-}
-
-.userPhotoBtn {
-    padding: 5px 15px;
-    border-radius: 10px;
-    border: 1px solid var(--Corners, #A4A4A4);
-    background: var(--White, #ffffff);
-    color: var(--Black, #000000);
-    font-family: 'Newsreader', serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.2s;
-}
-
-.userPhotoBtn:hover,
-.userPhotoBtn:focus-visible {
-    opacity: 0.7;
-    transform: scale(1.05);
-}
-
-.userPhotoBtn:active {
-    transform: scale(1.1);
-    transition-duration: 0.05s;
+/* ===== СЛОТ ФОТО ПОЛЬЗОВАТЕЛЯ ===== */
+.userPhotoSlot {
+    position: absolute;
+    left: calc(50% + 183px);
+    top: calc(30px + (164px + 30px) * 3);
 }
 
 /* ===== ОВЕРЛЕЙ ГЕНЕРАЦИИ ===== */
