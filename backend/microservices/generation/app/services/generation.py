@@ -68,11 +68,17 @@ async def request_status(original_id: str) -> AsyncGenerator[None, None, dict]:
     try:
         async with AsyncClient(headers=settings.POLZA_HEADERS) as client:
             while True:
-                yield (
+                data = (
                     await client.get(
                         f"{settings.POLZA_POST_MEDIA_URL}/{original_id}"
                     )
                 ).json()
+
+                logger.info(
+                    f"Статус генерации: {original_id=} {data["status"]=}"
+                )
+
+                yield data
                 await asyncio_sleep(settings.POLZA_POLLING_INTERVAL)
     except HTTPError as e:
         logger.error(f"Ошибка при запросе статуса от внешнего сервиса: {e}")
