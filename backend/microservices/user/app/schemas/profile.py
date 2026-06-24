@@ -36,7 +36,7 @@ FootSize = Annotated[int, AfterValidator(check_foot_size)]
 ClothingSize = Annotated[int, AfterValidator(check_clothing_size)]
 
 
-class Info(BaseModel):
+class ProfileInfo(BaseModel):
     gender: bool | None
     age: Age | None = None
     foot_size: FootSize | None = None

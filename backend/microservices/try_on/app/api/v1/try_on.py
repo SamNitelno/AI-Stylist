@@ -2,7 +2,11 @@ from typing import Annotated
 from uuid import UUID
 
 from app.core.websocket import manager
-from app.schemas.try_on import TryOnRequest, TryOnResponse
+from app.schemas.try_on import (
+    TryOnGetResponse,
+    TryOnPostRequest,
+    TryOnPostResponse,
+)
 from app.schemas.user import User
 from app.services.producer import publish_generation
 from app.services.repository import TryOnRepository, get_try_on_repository
@@ -12,10 +16,10 @@ from fastapi import APIRouter, Depends, Request, WebSocket, WebSocketDisconnect
 try_on_router = APIRouter()
 
 
-@try_on_router.post("/try-on", response_model=TryOnResponse)
-async def try_on(
+@try_on_router.post("/try-on", response_model=TryOnPostResponse)
+async def start_try_on(
     request: Request,
-    try_on: TryOnRequest,
+    try_on: TryOnPostRequest,
     user: Annotated[User, Depends(get_current_active_user)],
     try_on_repository: Annotated[
         TryOnRepository, Depends(get_try_on_repository)
@@ -38,7 +42,20 @@ async def try_on(
         data,
     )
 
-    return TryOnResponse(id=try_on_id)
+    return TryOnPostResponse(id=try_on_id)
+
+
+@try_on_router.get("/try-on/{try_on_id}", response_model=TryOnGetResponse)
+async def get_try_on_history(
+    user: Annotated[User, Depends(get_current_active_user)],
+    try_on_repository: Annotated[
+        TryOnRepository, Depends(get_try_on_repository)
+    ],
+    limit: int = 10,
+    last_id: UUID | None = None,
+):
+
+    try_on_repository.get_history(user.id, limit, last_id)
 
 
 @try_on_router.websocket("/ws/{user_id}")

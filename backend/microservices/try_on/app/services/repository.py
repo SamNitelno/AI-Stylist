@@ -104,3 +104,26 @@ class TryOnRepository:
             raise ValueError
 
         return UUID(str(user_id))
+
+    async def get_history(
+        self, user_id: UUID, limit: int, last_id: UUID
+    ) -> list[TryOn]:
+        try:
+            stmt = select(TryOn).where(TryOn.user_id == user_id)
+
+            if last_id:
+                last_id_updated_at = (
+                    await self.db.execute(
+                        select(TryOn.updated_at).where(TryOn.id == last_id)
+                    )
+                ).scalar()
+
+                stmt.where(TryOn.updated_at < last_id_updated_at)
+
+            try_on_list = (
+                (await self.db.execute(stmt.limit(limit))).scalars().all()
+            )
+
+            return try_on_list if try_on_list else []
+        except Exception as e:
+            logger.error(f"Ошибка при попытке получить историю примерок: {e}")
