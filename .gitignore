@@ -210,3 +210,7 @@ __marimo__/
 .idea/
 *.pem
 test-kafka/
+.env
+
+# User service tests (generated)
+backend/microservices/user/tests/

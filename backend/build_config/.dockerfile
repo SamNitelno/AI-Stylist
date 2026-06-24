@@ -56,9 +56,12 @@ RUN pip install --no-cache-dir -r requirements.txt && \
     rm ./requirements.txt
 
 COPY microservices/user/app ./app
+COPY microservices/user/tests ./tests
+RUN pip install --no-cache-dir pytest pytest-asyncio httpx faker
 
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD python -m pytest tests/ -v --tb=short --junitxml=test-results.xml && \
+    uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 
 FROM base AS wardrobe_service

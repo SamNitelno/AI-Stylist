@@ -18,6 +18,7 @@ from jwt.exceptions import (
 
 
 def read_public_key(path: str):
+
     with open(path) as key:
         return key.read()
 

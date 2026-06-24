@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
 
-from app.api.v1.info import info_router
+from app.api.v1.favorites import favorites_router
+from app.api.v1.profile import info_router
 from app.core.db import create_db_and_tables
 from app.core.settings import settings
 from app.schemas.user import UserCreate, UserRead, UserUpdate
-from app.services.user.user import auth_backend, fastapi_users
+from app.services.user.security import auth_backend, fastapi_users
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from httpx_oauth.clients.google import GoogleOAuth2
@@ -67,4 +68,9 @@ app.include_router(
     info_router,
     prefix="/api/v1/customers",
     tags=["customers"],
+)
+app.include_router(
+    favorites_router,
+    prefix="/api/v1/favorites",
+    tags=["favorites"],
 )

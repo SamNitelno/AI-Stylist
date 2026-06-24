@@ -1,4 +1,6 @@
+import enum
 import uuid
+from datetime import datetime
 from typing import Optional
 
 from fastapi_users_db_sqlalchemy import (
@@ -9,9 +11,12 @@ from sqlalchemy import (
     ARRAY,
     VARCHAR,
     Boolean,
+    DateTime,
+    Enum,
     ForeignKey,
     Integer,
     String,
+    func,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncAttrs
@@ -36,7 +41,7 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     )
     role: Mapped[str] = mapped_column(String, default="customer")
 
-    customer_profile: Mapped[Optional["Customer"]] = relationship(
+    customer_profile: Mapped[Optional["CustomerProfile"]] = relationship(
         back_populates="user", uselist=False
     )
     admin_profile: Mapped[Optional["Admin"]] = relationship(
@@ -52,10 +57,10 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
         return self.role == "admin"
 
 
-class Customer(Base):
+class CustomerProfile(Base):
     """Профиль клиента"""
 
-    __tablename__ = "customer"
+    __tablename__ = "customer_profile"
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("user.id"), primary_key=True, index=True
@@ -85,10 +90,10 @@ class Customer(Base):
         )
 
 
-class Admin(Base):
+class AdminProfile(Base):
     """Профиль администратора"""
 
-    __tablename__ = "admin"
+    __tablename__ = "admin_profile"
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("user.id"), primary_key=True, index=True
@@ -96,3 +101,26 @@ class Admin(Base):
     granted_access: Mapped[dict] = mapped_column(JSONB, nullable=True)
 
     user: Mapped["User"] = relationship(back_populates="admin_profile")
+
+
+class EntityType(enum.Enum):
+    USER_ITEM = "user_item"
+    CATALOG_ITEM = "catalog_item"
+    OUTFIT = "outfit"
+
+
+class Favorites(Base):
+    """Избранные вещи из каталога, гардероба, образы"""
+
+    __tablename__ = "favorites"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("user.id"), primary_key=True, index=True
+    )
+    entity_type: Mapped[EntityType] = mapped_column(Enum(EntityType))
+    entity_id: Mapped[str] = mapped_column(
+        String, primary_key=True, index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.now()
+    )
